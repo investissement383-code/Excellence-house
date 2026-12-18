@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXCELLENCE HOUSE — Bénin</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --border: rgba(212, 175, 55, 0.35);
+      --text: #f5f3ec;
+      --muted: #b5b0a1;
+      --danger: #e05252;
+      --ok: #38b778;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: 84px;
+    }
+
+    /* En-tête visible, contrasté et sans chevauchement */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(11, 11, 13, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--gold);
+      text-align: left;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .city-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Navigation publique (sans onglet Admin) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #101014;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .main-view {
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #191712, #121216);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b0b0d;
+      border-color: var(--gold);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blurred-media {
+      height: 150px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.45), #25222c 65%, #121216);
+      filter: blur(8px);
+      transform: scale(1.06);
+      margin-bottom: 12px;
+    }
+
+    .lock-overlay {
+      position: relative;
+      margin-top: -115px;
+      height: 103px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .lock-badge {
+      background: rgba(11, 11, 13, 0.88);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
+    .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .notice.err { border-color: var(--danger); color: #ff9c9c; }
+    .notice.ok { border-color: var(--ok); color: #8ff0be; }
+
+    .hidden { display: none !important; }
+
+    /* Modale Admin cachée */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <button type="button" id="brandTrigger" class="brand-trigger" aria-label="EXCELLENCE HOUSE">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#d4af37" stroke-width="1.5" />
+          <path d="M6 21L9 11L16 17L23 10L26 21H6Z" fill="#d4af37" />
+        </svg>
+        <div>
+          <div class="brand-title">EXCELLENCE HOUSE</div>
+          <div class="brand-sub">Salon • Résidence • Conciergerie</div>
+        </div>
+      </button>
+
+      <select id="citySelect" class="city-select" aria-label="Choisir une ville">
+        <option value="Cotonou">Cotonou</option>
+        <option value="Abomey">Abomey</option>
+        <option value="Bohicon">Bohicon</option>
+        <option value="Djougou">Djougou</option>
+        <option value="Glazoué">Glazoué</option>
+        <option value="Parakou">Parakou</option>
+        <option value="Natitingou">Natitingou</option>
+      </select>
+    </header>
+
+    <main class="main-view">
+      <!-- VUE ACCUEIL -->
+      <section id="view-home">
+        <div class="hero">
+          <div class="pill">Bénin • 7 villes disponibles</div>
+          <h1>L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCity">Cotonou</span></h1>
+          <p class="lead">
+            Réservez vos chambres de passage, tables de boissons, massages et accédez aux profils vérifiés
+            Escortes &amp; Bizzi Girls avec mise en relation sécurisée par l'administrateur.
+          </p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-gold" data-go="services">Explorer les services</button>
+            <button type="button" class="btn" data-go="profiles">Voir les profils</button>
+            <button type="button" class="btn" data-go="member">Inscription / Connexion</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Nos 6 Services</h2>
+            <p class="section-sub">Disponibles sur 3 créneaux : La matinée, L'après-midi, La soirée/nuit</p>
+          </div>
+        </div>
+        <div id="homeServicesGrid" class="grid"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>Profils en vedette</h2>
+            <p class="section-sub">Réservés aux membres inscrits — Numéros WhatsApp protégés</p>
+          </div>
+          <button type="button" class="btn" data-go="profiles">Tout voir</button>
+        </div>
+        <div id="featuredProfilesGrid" class="grid"></div>
+      </section>
+
+      <!-- VUE SERVICES -->
+      <section id="view-services" class="hidden">
+        <div class="panel">
+          <h2>Réserver un service</h2>
+          <form id="bookingForm">
+            <div class="field">
+              <label for="serviceType">Type de service</label>
+              <select id="serviceType" required>
+                <option value="chambre">Chambre de passage</option>
+                <option value="table_boisson">Table de boissons</option>
+                <option value="massage">Massage</option>
+                <option value="escorte_fille">Escorte Femme</option>
+                <option value="escorte_homme">Escorte Homme</option>
+                <option value="bizzi_girl">Bizzi Girl</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookingDate">Date</label>
+              <input id="bookingDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="timeSlot">Créneau</label>
+              <select id="timeSlot" required>
+                <option value="matinee">La matinée</option>
+                <option value="apres_midi">L'après-midi</option>
+                <option value="soiree_nuit">La soirée/nuit</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold">Envoyer la demande</button>
+            <div id="bookingStatus" class="notice hidden"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE PROFILS -->
+      <section id="view-profiles" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2>Profils vérifiés</h2>
+            <p class="section-sub">Aperçu verrouillé tant que le compte ou le pass n'est pas validé.</p>
+          </div>
+        </div>
+        <div id="profilesGrid" class="grid"></div>
+
+        <div id="unlockPanel" class="panel hidden">
+          <h3>Demande de déblocage payante</h3>
+          <form id="unlockForm">
+            <input type="hidden" id="unlockTargetId" />
+            <div class="field">
+              <label for="unlockPlan">Formule</label>
+              <select id="unlockPlan">
+                <option value="pass_simple">Pass Contact Simple (2 000 FCFA)</option>
+                <option value="pass_vip_24h">Pass VIP 24h (5 000 FCFA)</option>
+                <option value="pass_direct">Pass Direct + Prioritaire (10 000 FCFA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="paymentMethod">Moyen de paiement</label>
+              <select id="paymentMethod">
+                <option value="MTN MoMo">MTN MoMo</option>
+                <option value="Celtiis Cash">Celtiis Cash</option>
+                <option value="Sebpay">Sebpay</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="paymentRef">Référence transaction</label>
+              <input id="paymentRef" type="text" required placeholder="Ex: TXN-984512" />
+            </div>
+            <div class="field">
+              <label for="proofFile">Preuve de paiement (bucket payment-proofs)</label>
+              <input id="proofFile" type="file" accept="image/*" />
+            </div>
+            <button type="submit" class="btn btn-gold">Soumettre la preuve</button>
+            <div id="unlockStatus" class="notice hidden"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE MEMBRE (sans boutons de démonstration) -->
+      <section id="view-member" class="hidden">
+        <div class="panel">
+          <h2>Connexion / Inscription Membre</h2>
+          <form id="authForm">
+            <div class="field">
+              <label for="authEmail">Adresse e-mail</label>
+              <input id="authEmail" type="email" required placeholder="membre@exemple.com" />
+            </div>
+            <div class="field">
+              <label for="authPassword">Mot de passe</label>
+              <input id="authPassword" type="password" required minlength="6" />
+            </div>
+            <div class="field">
+              <label for="authRole">Rôle (inscription)</label>
+              <select id="authRole">
+                <option value="client">Client</option>
+                <option value="escorte_fille">Escorte Femme</option>
+                <option value="escorte_homme">Escorte Homme</option>
+                <option value="bizzi_girl">Bizzi Girl</option>
+                <option value="residence">Résidence / Bar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="authBirthDate">Date de naissance (18+)</label>
+              <input id="authBirthDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="authWhatsapp">Numéro WhatsApp (protégé)</label>
+              <input id="authWhatsapp" type="tel" placeholder="+229 01 98 24 62 59" />
+            </div>
+            <div class="field">
+              <label for="avatarFile">Photo de profil (bucket Avatar)</label>
+              <input id="avatarFile" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="fullPhotoFile">Photo complète (bucket full-body-photos)</label>
+              <input id="fullPhotoFile" type="file" accept="image/*" />
+            </div>
+            <div class="cta-row">
+              <button type="submit" id="loginBtn" class="btn btn-gold">Connexion</button>
+              <button type="button" id="signupBtn" class="btn">Créer un compte</button>
+              <button type="button" id="logoutBtn" class="btn hidden">Déconnexion</button>
+            </div>
+            <div id="authStatus" class="notice hidden"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VUE ADMIN CACHÉE (accessible via 5 clics sur le logo ou #admin) -->
+      <section id="view-admin" class="hidden">
+        <div class="panel">
+          <div class="section-head" style="margin-top:0">
+            <div>
+              <h2>Administration privée</h2>
+              <p class="section-sub">Validation des demandes de déblocage et réservations</p>
+            </div>
+            <button type="button" id="exitAdminBtn" class="btn">Fermer / Déconnexion Admin</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Demande</th>
+                  <th>Formule</th>
+                  <th>Réf.</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminRequestsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALE CONNEXION ADMIN -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0">Accès Administrateur</h3>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminEmail">E-mail admin</label>
+          <input id="adminEmail" type="email" required value="Jaures153@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="adminPassword">Mot de passe</label>
+          <input id="adminPassword" type="password" required />
+        </div>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold">Valider</button>
+          <button type="button" id="closeAdminModalBtn" class="btn">Annuler</button>
+        </div>
+        <div id="adminModalStatus" class="notice hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button type="button" class="nav-btn active" data-go="home">Accueil</button>
+    <button type="button" class="nav-btn" data-go="services">Services</button>
+    <button type="button" class="nav-btn" data-go="profiles">Profils</button>
+    <button type="button" class="nav-btn" data-go="member">Membre</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://zttelfvmhqieyqbsmsdm.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const STORAGE_BUCKETS = {
+      avatar: "Avatar",
+      fullBody: "full-body-photos",
+      paymentProofs: "payment-proofs"
+    };
+
+    const SERVICES = [
+      { id: "chambre", label: "Chambre de passage", desc: "Séjours courts discrets" },
+      { id: "table_boisson", label: "Table de boissons", desc: "Salon & bar privé" },
+      { id: "massage", label: "Massage", desc: "Détente sur rendez-vous" },
+      { id: "escorte_fille", label: "Escorte Femme", desc: "Profils vérifiés" },
+      { id: "escorte_homme", label: "Escorte Homme", desc: "Profils vérifiés" },
+      { id: "bizzi_girl", label: "Bizzi Girl", desc: "Mise en relation encadrée" }
+    ];
+
+    let activeCity = "Cotonou";
+    let currentUser = null;
+
+    function setNotice(el, message, type = "") {
+      el.textContent = message;
+      el.className = `notice ${type}`.trim();
+      el.classList.remove("hidden");
+    }
+
+    function showView(name) {
+      ["home", "services", "profiles", "member", "admin"].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.go === name);
+      });
+      if (name === "profiles") loadProfiles();
+      if (name === "admin") loadAdminRequests();
+    }
+
+    function renderServices() {
+      const html = SERVICES.map((s) => `
+        <div class="card">
+          <div class="card-title">${s.label}</div>
+          <div class="card-meta">${s.desc} • ${activeCity}</div>
+          <button type="button" class="btn" data-go="services">Réserver</button>
+        </div>
+      `).join("");
+      document.getElementById("homeServicesGrid").innerHTML = html;
+    }
+
+    function renderBlurredTeaserCards(count = 4) {
+      const html = Array.from({ length: count }, (_, idx) => `
+        <div class="card">
+          <div class="blurred-media"></div>
+          <div class="lock-overlay">
+            <div class="lock-badge">Profil verrouillé #${idx + 1}</div>
+            <div class="card-meta" style="margin:0">WhatsApp masqué</div>
+          </div>
+          <div class="card-title">Membre vérifié • ${activeCity}</div>
+          <div class="card-meta">3 créneaux disponibles</div>
+          <button type="button" class="btn btn-gold" style="width:100%" data-go="member">
+            Inscription / Connexion
+          </button>
+        </div>
+      `).join("");
+      document.getElementById("featuredProfilesGrid").innerHTML = html;
+      return html;
+    }
+
+    async function uploadUserMedia(bucketKey, file, label) {
+      if (!file) return null;
+      const { data: { user }, error } = await sb.auth.getUser();
+      if (error || !user) throw new Error("Connexion requise pour l'envoi de fichier.");
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const path = `${user.id}/${label}-${Date.now()}.${ext}`;
+      const { error: upErr } = await sb.storage.from(STORAGE_BUCKETS[bucketKey]).upload(path, file, { upsert: false });
+      if (upErr) throw upErr;
+      return path;
+    }
+
+    async function loadProfiles() {
+      const container = document.getElementById("profilesGrid");
+      if (!currentUser) {
+        container.innerHTML = renderBlurredTeaserCards(6);
+        return;
+      }
+      const { data, error } = await sb
+        .from("profiles")
+        .select("id, display_name, role, account_status")
+        .eq("account_status", "verified")
+        .limit(12);
+
+      if (error || !data || !data.length) {
+        container.innerHTML = renderBlurredTeaserCards(4);
+        return;
+      }
+
+      container.innerHTML = data.map((p) => `
+        <div class="card">
+          <div class="blurred-media"></div>
+          <div class="lock-overlay">
+            <div class="lock-badge">Contact protégé</div>
+          </div>
+          <div class="card-title">${p.display_name || "Profil vérifié"}</div>
+          <div class="card-meta">${p.role} • ${activeCity}</div>
+          <button type="button" class="btn btn-gold" onclick="openUnlock('${p.id}')">
+            Débloquer le contact
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.openUnlock = function(profileId) {
+      document.getElementById("unlockTargetId").value = profileId;
+      document.getElementById("unlockPanel").classList.remove("hidden");
+      document.getElementById("unlockPanel").scrollIntoView({ behavior: "smooth" });
+    };
+
+    async function loadAdminRequests() {
+      const tbody = document.getElementById("adminRequestsBody");
+      const { data, error } = await sb
+        .from("contact_unlock_requests")
+        .select("id, plan_id, payment_reference, status")
+        .order("created_at", { ascending: false })
+        .limit(30);
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="5">Accès refusé ou aucune demande.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = (data || []).map((r) => `
+        <tr>
+          <td>${r.id.slice(0, 8)}</td>
+          <td>${r.plan_id}</td>
+          <td>${r.payment_reference}</td>
+          <td>${r.status}</td>
+          <td>
+            <button type="button" class="btn btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
+            <button type="button" class="btn" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.reviewRequest = async function(id, status) {
+      const { data: { user } } = await sb.auth.getUser();
+      await sb.from("contact_unlock_requests").update({
+        status,
+        reviewed_by: user?.id || null,
+        reviewed_at: new Date().toISOString()
+      }).eq("id", id);
+      loadAdminRequests();
+    };
+
+    // Accès Admin discret : 5 clics en 3 secondes sur le logo ou #admin
+    let clickTimes = [];
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      const now = Date.now();
+      clickTimes = clickTimes.filter((t) => now - t < 3000);
+      clickTimes.push(now);
+      if (clickTimes.length >= 5) {
+        clickTimes = [];
+        document.getElementById("adminModal").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.add("hidden");
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminModalStatus");
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        setNotice(statusEl, error.message, "err");
+        return;
+      }
+      currentUser = data.user;
+      document.getElementById("adminModal").classList.add("hidden");
+      showView("admin");
+    });
+
+    document.getElementById("exitAdminBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      currentUser = null;
+      showView("home");
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("authStatus");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return setNotice(statusEl, error.message, "err");
+      currentUser = data.user;
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      setNotice(statusEl, "Connexion réussie.", "ok");
+    });
+
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("authStatus");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const role = document.getElementById("authRole").value;
+      const birthDate = document.getElementById("authBirthDate").value;
+      const whatsapp = document.getElementById("authWhatsapp").value.trim();
+
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) return setNotice(statusEl, error.message, "err");
+      const user = data.user;
+      if (user) {
+        const avatarPath = await uploadUserMedia("avatar", document.getElementById("avatarFile").files[0], "avatar");
+        const fullPath = await uploadUserMedia("fullBody", document.getElementById("fullPhotoFile").files[0], "full");
+        await sb.from("profiles").insert({
+          id: user.id,
+          display_name: email.split("@")[0],
+          role,
+          birth_date: birthDate || "1998-01-01",
+          gender: role === "escorte_homme" ? "homme" : "femme",
+          avatar_path: avatarPath || `${user.id}/default.jpg`,
+          full_photo_path: fullPath,
+          account_status: "pending"
+        });
+        if (whatsapp) {
+          await sb.from("profile_contacts").insert({ profile_id: user.id, whatsapp_number: whatsapp });
+        }
+      }
+      setNotice(statusEl, "Compte créé. En attente de validation admin.", "ok");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      currentUser = null;
+      document.getElementById("logoutBtn").classList.add("hidden");
+      showView("home");
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("bookingStatus");
+      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
+      const { error } = await sb.from("bookings").insert({
+        client_id: currentUser.id,
+        service_type: document.getElementById("serviceType").value,
+        booking_date: document.getElementById("bookingDate").value,
+        time_slot: document.getElementById("timeSlot").value,
+        status: "pending"
+      });
+      if (error) return setNotice(statusEl, error.message, "err");
+      setNotice(statusEl, "Réservation envoyée.", "ok");
+    });
+
+    document.getElementById("unlockForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("unlockStatus");
+      if (!currentUser) return setNotice(statusEl, "Connexion requise.", "err");
+      const proofPath = await uploadUserMedia("paymentProofs", document.getElementById("proofFile").files[0], "proof");
+      const { error } = await sb.from("contact_unlock_requests").insert({
+        client_id: currentUser.id,
+        target_profile_id: document.getElementById("unlockTargetId").value,
+        plan_id: document.getElementById("unlockPlan").value,
+        payment_method: document.getElementById("paymentMethod").value,
+        payment_reference: document.getElementById("paymentRef").value.trim(),
+        note: proofPath ? `proof:${proofPath}` : null,
+        status: "pending"
+      });
+      if (error) return setNotice(statusEl, error.message, "err");
+      setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
+    });
+
+    document.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => showView(btn.dataset.go));
+    });
+
+    document.getElementById("citySelect").addEventListener("change", (e) => {
+      activeCity = e.target.value;
+      document.getElementById("heroCity").textContent = activeCity;
+      renderServices();
+      renderBlurredTeaserCards(4);
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#admin") {
+        document.getElementById("adminModal").classList.remove("hidden");
+      }
+    });
+
+    (async () => {
+      renderServices();
+      renderBlurredTeaserCards(4);
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      if (currentUser) document.getElementById("logoutBtn").classList.remove("hidden");
+      if (location.hash === "#admin") {
+        document.getElementById("adminModal").classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>
