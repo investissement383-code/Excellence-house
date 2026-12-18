@@ -34,7 +34,6 @@
       padding-bottom: 84px;
     }
 
-    /* En-tête visible, contrasté et sans chevauchement */
     .site-header {
       position: sticky;
       top: 0;
@@ -86,7 +85,6 @@
       outline: none;
     }
 
-    /* Navigation publique (sans onglet Admin) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -118,9 +116,7 @@
       background: var(--gold-soft);
     }
 
-    .main-view {
-      padding: 16px;
-    }
+    .main-view { padding: 16px; }
 
     .hero {
       background: linear-gradient(145deg, #191712, #121216);
@@ -142,34 +138,19 @@
       margin-bottom: 12px;
     }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      line-height: 1.2;
-    }
-
+    h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; }
     h1 span { color: var(--gold); }
+    .lead { margin: 0 0 16px; color: var(--muted); line-height: 1.5; font-size: 14px; }
 
-    .lead {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -184,20 +165,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin: 22px 0 12px;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .section-sub {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .section-head h2, .section-head h3 { margin: 0; font-size: 18px; }
+    .section-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
     .grid {
       display: grid;
@@ -257,18 +231,8 @@
       margin-bottom: 16px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; color: var(--muted); }
     .field input, .field select, .field textarea {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -289,10 +253,8 @@
 
     .notice.err { border-color: var(--danger); color: #ff9c9c; }
     .notice.ok { border-color: var(--ok); color: #8ff0be; }
-
     .hidden { display: none !important; }
 
-    /* Modale Admin cachée */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -313,17 +275,14 @@
       padding: 20px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       padding: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       text-align: left;
+      vertical-align: middle;
     }
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
   </style>
 </head>
 <body>
@@ -352,7 +311,7 @@
     </header>
 
     <main class="main-view">
-      <!-- VUE ACCUEIL -->
+      <!-- ACCUEIL -->
       <section id="view-home">
         <div class="hero">
           <div class="pill">Bénin • 7 villes disponibles</div>
@@ -386,7 +345,7 @@
         <div id="featuredProfilesGrid" class="grid"></div>
       </section>
 
-      <!-- VUE SERVICES -->
+      <!-- SERVICES -->
       <section id="view-services" class="hidden">
         <div class="panel">
           <h2>Réserver un service</h2>
@@ -420,7 +379,7 @@
         </div>
       </section>
 
-      <!-- VUE PROFILS -->
+      <!-- PROFILS -->
       <section id="view-profiles" class="hidden">
         <div class="section-head">
           <div>
@@ -464,7 +423,7 @@
         </div>
       </section>
 
-      <!-- VUE MEMBRE (sans boutons de démonstration) -->
+      <!-- MEMBRE -->
       <section id="view-member" class="hidden">
         <div class="panel">
           <h2>Connexion / Inscription Membre</h2>
@@ -513,17 +472,19 @@
         </div>
       </section>
 
-      <!-- VUE ADMIN CACHÉE (accessible via 5 clics sur le logo ou #admin) -->
+      <!-- ADMINISTRATION PRIVÉE (5 clics sur le logo ou #admin) -->
       <section id="view-admin" class="hidden">
         <div class="panel">
           <div class="section-head" style="margin-top:0">
             <div>
               <h2>Administration privée</h2>
-              <p class="section-sub">Validation des demandes de déblocage et réservations</p>
+              <p class="section-sub">Validation des demandes de déblocage et gestion de tous les comptes</p>
             </div>
             <button type="button" id="exitAdminBtn" class="btn">Fermer / Déconnexion Admin</button>
           </div>
-          <div style="overflow-x:auto">
+
+          <h3>1. Demandes de déblocage</h3>
+          <div style="overflow-x:auto; margin-bottom:24px;">
             <table>
               <thead>
                 <tr>
@@ -537,19 +498,50 @@
               <tbody id="adminRequestsBody"></tbody>
             </table>
           </div>
+
+          <div class="section-head" style="margin-top:0">
+            <div>
+              <h3>2. Tous les comptes (Clients, Escortes, Bizzi Girls, Hommes)</h3>
+              <p class="section-sub">Gestion des statuts et aperçu des photos privées</p>
+            </div>
+            <select id="adminRoleFilter" class="city-select" aria-label="Filtrer par rôle">
+              <option value="all">Tous les rôles</option>
+              <option value="client">Clients</option>
+              <option value="escorte_fille">Escortes filles</option>
+              <option value="bizzi_girl">Bizzi Girls</option>
+              <option value="escorte_homme">Hommes escortes</option>
+              <option value="residence">Résidences / Bar</option>
+              <option value="admin">Admins</option>
+            </select>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aperçu</th>
+                  <th>Nom / ID</th>
+                  <th>Rôle</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProfilesBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- MODALE CONNEXION ADMIN -->
+  <!-- MODALE ADMIN -->
   <div id="adminModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin-top:0">Accès Administrateur</h3>
       <form id="adminLoginForm">
         <div class="field">
           <label for="adminEmail">E-mail admin</label>
-          <input id="adminEmail" type="email" required value="Jaures153@gmail.com" />
+          <input id="adminEmail" type="email" required value="Partnersservices2@gmail.com" />
         </div>
         <div class="field">
           <label for="adminPassword">Mot de passe</label>
@@ -591,6 +583,15 @@
       { id: "escorte_homme", label: "Escorte Homme", desc: "Profils vérifiés" },
       { id: "bizzi_girl", label: "Bizzi Girl", desc: "Mise en relation encadrée" }
     ];
+
+    const ROLE_LABELS = {
+      client: "Client",
+      escorte_fille: "Escorte fille",
+      bizzi_girl: "Bizzi Girl",
+      escorte_homme: "Homme escorte",
+      residence: "Résidence / Bar",
+      admin: "Admin"
+    };
 
     let activeCity = "Cotonou";
     let currentUser = null;
@@ -653,6 +654,13 @@
       return path;
     }
 
+    async function getSignedMediaUrl(bucketKey, path, expiresIn = 300) {
+      if (!path) return null;
+      const { data, error } = await sb.storage.from(STORAGE_BUCKETS[bucketKey]).createSignedUrl(path, expiresIn);
+      if (error) return null;
+      return data?.signedUrl || null;
+    }
+
     async function loadProfiles() {
       const container = document.getElementById("profilesGrid");
       if (!currentUser) {
@@ -677,7 +685,7 @@
             <div class="lock-badge">Contact protégé</div>
           </div>
           <div class="card-title">${p.display_name || "Profil vérifié"}</div>
-          <div class="card-meta">${p.role} • ${activeCity}</div>
+          <div class="card-meta">${ROLE_LABELS[p.role] || p.role} • ${activeCity}</div>
           <button type="button" class="btn btn-gold" onclick="openUnlock('${p.id}')">
             Débloquer le contact
           </button>
@@ -697,25 +705,92 @@
         .from("contact_unlock_requests")
         .select("id, plan_id, payment_reference, status")
         .order("created_at", { ascending: false })
-        .limit(30);
+        .limit(50);
 
       if (error) {
         tbody.innerHTML = `<tr><td colspan="5">Accès refusé ou aucune demande.</td></tr>`;
+      } else {
+        tbody.innerHTML = (data || []).map((r) => `
+          <tr>
+            <td>${r.id.slice(0, 8)}</td>
+            <td>${r.plan_id}</td>
+            <td>${r.payment_reference}</td>
+            <td>${r.status}</td>
+            <td class="actions-cell">
+              <button type="button" class="btn btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
+              <button type="button" class="btn" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
+            </td>
+          </tr>
+        `).join("") || `<tr><td colspan="5">Aucune demande de déblocage.</td></tr>`;
+      }
+
+      await loadAdminAccounts();
+    }
+
+    async function loadAdminAccounts() {
+      const tbody = document.getElementById("adminProfilesBody");
+      const roleFilter = document.getElementById("adminRoleFilter")?.value || "all";
+
+      let query = sb
+        .from("profiles")
+        .select("id, display_name, role, account_status, avatar_path, created_at")
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (roleFilter !== "all") {
+        query = query.eq("role", roleFilter);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="5">Impossible de charger les comptes (${error.message}).</td></tr>`;
         return;
       }
-      tbody.innerHTML = (data || []).map((r) => `
-        <tr>
-          <td>${r.id.slice(0, 8)}</td>
-          <td>${r.plan_id}</td>
-          <td>${r.payment_reference}</td>
-          <td>${r.status}</td>
-          <td>
-            <button type="button" class="btn btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
-            <button type="button" class="btn" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
-          </td>
-        </tr>
-      `).join("");
+
+      if (!data || !data.length) {
+        tbody.innerHTML = `<tr><td colspan="5">Aucun compte trouvé pour ce filtre.</td></tr>`;
+        return;
+      }
+
+      const rows = await Promise.all(data.map(async (p) => {
+        const signedUrl = p.avatar_path ? await getSignedMediaUrl("avatar", p.avatar_path, 300) : null;
+        const thumb = signedUrl
+          ? `<img src="${signedUrl}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />`
+          : `<span style="color:var(--muted)">—</span>`;
+
+        return `
+          <tr>
+            <td>${thumb}</td>
+            <td>
+              <div><strong>${p.display_name || "Sans nom"}</strong></div>
+              <div style="color:var(--muted);font-size:11px">${p.id.slice(0, 8)}</div>
+            </td>
+            <td>${ROLE_LABELS[p.role] || p.role}</td>
+            <td>${p.account_status}</td>
+            <td class="actions-cell">
+              <button type="button" class="btn btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button>
+              <button type="button" class="btn" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button>
+            </td>
+          </tr>
+        `;
+      }));
+
+      tbody.innerHTML = rows.join("");
     }
+
+    window.updateAccountStatus = async function(profileId, status) {
+      const { error } = await sb
+        .from("profiles")
+        .update({ account_status: status })
+        .eq("id", profileId);
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+      await loadAdminAccounts();
+    };
 
     window.reviewRequest = async function(id, status) {
       const { data: { user } } = await sb.auth.getUser();
@@ -727,7 +802,6 @@
       loadAdminRequests();
     };
 
-    // Accès Admin discret : 5 clics en 3 secondes sur le logo ou #admin
     let clickTimes = [];
     document.getElementById("brandTrigger").addEventListener("click", () => {
       const now = Date.now();
@@ -764,6 +838,8 @@
       showView("home");
     });
 
+    document.getElementById("adminRoleFilter").addEventListener("change", loadAdminAccounts);
+
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("authStatus");
@@ -788,8 +864,13 @@
       if (error) return setNotice(statusEl, error.message, "err");
       const user = data.user;
       if (user) {
-        const avatarPath = await uploadUserMedia("avatar", document.getElementById("avatarFile").files[0], "avatar");
-        const fullPath = await uploadUserMedia("fullBody", document.getElementById("fullPhotoFile").files[0], "full");
+        let avatarPath = null;
+        let fullPath = null;
+        try {
+          avatarPath = await uploadUserMedia("avatar", document.getElementById("avatarFile").files[0], "avatar");
+          fullPath = await uploadUserMedia("fullBody", document.getElementById("fullPhotoFile").files[0], "full");
+        } catch (_) {}
+
         await sb.from("profiles").insert({
           id: user.id,
           display_name: email.split("@")[0],
