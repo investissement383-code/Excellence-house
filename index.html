@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EXCELLENCE HOUSE — Bénin</title>
+  <title>EXCELLENCE HOUSE — Parakou, Bénin</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#d4af37" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -80,7 +80,7 @@
       letter-spacing: 0.04em;
     }
 
-    .city-select {
+    .city-select, .inline-select {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -88,6 +88,11 @@
       padding: 8px 10px;
       font-size: 13px;
       outline: none;
+    }
+
+    .inline-select {
+      padding: 6px 8px;
+      font-size: 12px;
     }
 
     .bottom-nav {
@@ -158,6 +163,16 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
     }
 
     .btn-gold {
@@ -256,6 +271,16 @@
       margin-bottom: 16px;
     }
 
+    .payment-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
     .field input, .field select, .field textarea {
@@ -348,10 +373,19 @@
       padding-top: 14px;
       border-top: 1px solid rgba(212, 175, 55, 0.2);
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
       flex-wrap: wrap;
       gap: 14px;
       justify-content: center;
-      font-size: 12px;
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -393,8 +427,8 @@
       <!-- ACCUEIL -->
       <section id="view-home">
         <div class="hero">
-          <div class="pill">Bénin • 7 villes disponibles</div>
-          <h1>L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCity">Parakou</span></h1>
+          <div class="pill">Bénin • Borgou • <span id="heroCity">Parakou</span></div>
+          <h1>L'expérience <span>EXCELLENCE HOUSE</span> à Parakou</h1>
           <p class="lead">
             Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils vérifiés
             Escortes &amp; Bizzi Girls avec mise en relation sécurisée par l'administrateur.
@@ -404,13 +438,14 @@
             <button type="button" class="btn" data-go="profiles">Voir les profils</button>
             <button type="button" class="btn" id="homeLoginBtn">Se connecter</button>
             <button type="button" class="btn btn-gold" id="homeSignupBtn">Créer un compte</button>
+            <a class="btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">WhatsApp (0166434549)</a>
             <button type="button" id="installAppBtn" class="btn hidden">Installer l'application</button>
           </div>
         </div>
 
         <div class="section-head">
           <div>
-            <h2>Nos 6 Services</h2>
+            <h2>Nos Services</h2>
             <p class="section-sub">Disponibles sur 3 créneaux : La matinée, L'après-midi, La soirée/nuit</p>
           </div>
         </div>
@@ -433,14 +468,7 @@
           <form id="bookingForm">
             <div class="field">
               <label for="serviceType">Type de service</label>
-              <select id="serviceType" required>
-                <option value="appartement_meuble">Appartement meublé</option>
-                <option value="table_boisson">Table de boissons</option>
-                <option value="massage">Massage</option>
-                <option value="escorte_fille">Escorte Femme</option>
-                <option value="escorte_homme">Escorte Homme</option>
-                <option value="bizzi_girl">Bizzi Girl</option>
-              </select>
+              <select id="serviceType" required></select>
             </div>
             <div class="field">
               <label for="bookingDate">Date</label>
@@ -472,6 +500,11 @@
 
         <div id="unlockPanel" class="panel hidden">
           <h3>Mise en contact (1 000 FCFA)</h3>
+          <div class="payment-box">
+            <div><strong>Numéro de paiement :</strong> 0166434549</div>
+            <div><strong>Nom bénéficiaire :</strong> Dossa Charle</div>
+            <div><strong>WhatsApp :</strong> <a class="link-btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">Contacter Dossa Charle sur WhatsApp</a></div>
+          </div>
           <form id="unlockForm">
             <input type="hidden" id="unlockTargetId" />
             <div class="field">
@@ -577,7 +610,7 @@
             </div>
             <div class="field">
               <label for="signupWhatsapp">Numéro WhatsApp (protégé)</label>
-              <input id="signupWhatsapp" type="tel" placeholder="+229 01 98 24 62 59" />
+              <input id="signupWhatsapp" type="tel" placeholder="+229 01 66 43 45 49" />
             </div>
             <div class="field">
               <label for="signupAvatarFile">Photo de profil (bucket Avatar)</label>
@@ -627,7 +660,7 @@
           <div class="section-head" style="margin-top:0">
             <div>
               <h2>Administration privée</h2>
-              <p class="section-sub">Validation des demandes de déblocage et gestion de tous les comptes</p>
+              <p class="section-sub">Validation des demandes, gestion de tous les clients/comptes, services et réservations</p>
             </div>
             <button type="button" id="exitAdminBtn" class="btn">Fermer / Déconnexion Admin</button>
           </div>
@@ -650,8 +683,8 @@
 
           <div class="section-head" style="margin-top:0">
             <div>
-              <h3>2. Tous les comptes (Clients, Escortes, Bizzi Girls, Hommes)</h3>
-              <p class="section-sub">Gestion des statuts et aperçu des photos privées</p>
+              <h3>2. Tous les comptes &amp; clients</h3>
+              <p class="section-sub">Rôle, statut (vérifier / suspendre) et suppression de profil</p>
             </div>
             <select id="adminRoleFilter" class="city-select" aria-label="Filtrer par rôle">
               <option value="all">Tous les rôles</option>
@@ -664,7 +697,7 @@
             </select>
           </div>
 
-          <div style="overflow-x:auto">
+          <div style="overflow-x:auto; margin-bottom:24px;">
             <table>
               <thead>
                 <tr>
@@ -678,13 +711,81 @@
               <tbody id="adminProfilesBody"></tbody>
             </table>
           </div>
+
+          <div class="section-head">
+            <div>
+              <h3>3. Gestion des services</h3>
+              <p class="section-sub">Ajouter, modifier, activer/désactiver ou supprimer les services du site</p>
+            </div>
+          </div>
+
+          <form id="adminServiceForm" class="panel" style="padding:14px; margin-bottom:16px;">
+            <input type="hidden" id="adminServiceId" />
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+              <div class="field" style="margin:0">
+                <label for="adminServiceLabel">Nom du service</label>
+                <input id="adminServiceLabel" type="text" required placeholder="Ex: Suite VIP" />
+              </div>
+              <div class="field" style="margin:0">
+                <label for="adminServiceSlug">Code (slug)</label>
+                <input id="adminServiceSlug" type="text" required placeholder="Ex: suite_vip" />
+              </div>
+              <div class="field" style="margin:0">
+                <label for="adminServiceCity">Ville</label>
+                <input id="adminServiceCity" type="text" value="Parakou" required />
+              </div>
+              <div class="field" style="margin:0">
+                <label for="adminServiceDesc">Description</label>
+                <input id="adminServiceDesc" type="text" placeholder="Ex: Séjour privé" />
+              </div>
+            </div>
+            <div class="cta-row" style="margin-top:10px;">
+              <button type="submit" class="btn btn-gold">Enregistrer le service</button>
+              <button type="button" id="resetServiceFormBtn" class="btn">Réinitialiser</button>
+            </div>
+            <div id="adminServiceStatus" class="notice hidden"></div>
+          </form>
+
+          <div style="overflow-x:auto; margin-bottom:24px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Ville</th>
+                  <th>État</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminServicesBody"></tbody>
+            </table>
+          </div>
+
+          <h3>4. Réservations clients</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Date</th>
+                  <th>Créneau</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
-      <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
+      <div>Bénin, département du Borgou, commune de Parakou • Paiement &amp; WhatsApp : 0166434549 (Dossa Charle)</div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
+        <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
+        <a class="link-btn" href="#admin" id="adminFooterLink">Admin</a>
+      </div>
     </footer>
   </div>
 
@@ -737,19 +838,26 @@
     const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const PAYMENT_INFO = {
+      phone: "0166434549",
+      holder: "Dossa Charle",
+      whatsappUrl: "https://wa.me/2290166434549",
+      address: "Bénin, département du Borgou, commune de Parakou"
+    };
+
     const STORAGE_BUCKETS = {
       avatar: "Avatar",
       fullBody: "full-body-photos",
       paymentProofs: "payment-proofs"
     };
 
-    const SERVICES = [
-      { id: "appartement_meuble", label: "Appartement meublé", desc: "Séjours courts discrets" },
-      { id: "table_boisson", label: "Table de boissons", desc: "Salon & bar privé" },
-      { id: "massage", label: "Massage", desc: "Détente sur rendez-vous" },
-      { id: "escorte_fille", label: "Escorte Femme", desc: "Profils vérifiés" },
-      { id: "escorte_homme", label: "Escorte Homme", desc: "Profils vérifiés" },
-      { id: "bizzi_girl", label: "Bizzi Girl", desc: "Mise en relation encadrée" }
+    const DEFAULT_SERVICES = [
+      { id: "appartement_meuble", slug: "appartement_meuble", label: "Appartement meublé", description: "Séjours courts discrets", city: "Parakou", is_active: true },
+      { id: "table_boisson", slug: "table_boisson", label: "Table de boissons", description: "Salon & bar privé", city: "Parakou", is_active: true },
+      { id: "massage", slug: "massage", label: "Massage", description: "Détente sur rendez-vous", city: "Parakou", is_active: true },
+      { id: "escorte_fille", slug: "escorte_fille", label: "Escorte Femme", description: "Profils vérifiés", city: "Parakou", is_active: true },
+      { id: "escorte_homme", slug: "escorte_homme", label: "Escorte Homme", description: "Profils vérifiés", city: "Parakou", is_active: true },
+      { id: "bizzi_girl", slug: "bizzi_girl", label: "Bizzi Girl", description: "Mise en relation encadrée", city: "Parakou", is_active: true }
     ];
 
     const ROLE_LABELS = {
@@ -765,11 +873,13 @@
       terms: {
         title: "Conditions d'utilisation",
         html: `
-          <h4>1. Accès réservé aux majeurs</h4>
+          <h4>1. Adresse et contact</h4>
+          <p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement et WhatsApp : ${PAYMENT_INFO.phone} (${PAYMENT_INFO.holder}).</p>
+          <h4>2. Accès réservé aux majeurs</h4>
           <p>L'utilisation d'EXCELLENCE HOUSE est strictement réservée aux personnes majeures (18 ans et plus).</p>
-          <h4>2. Services et mise en relation</h4>
+          <h4>3. Services et mise en relation</h4>
           <p>La plateforme propose la réservation d'appartements meublés, tables de boissons, massages et la mise en relation encadrée. La mise en contact avec les filles est proposée à 1 000 FCFA, soumise à validation administrative.</p>
-          <h4>3. Comportement et modération</h4>
+          <h4>4. Comportement et modération</h4>
           <p>Tout abus, usurpation d'identité ou fausse preuve de paiement entraîne la suspension immédiate du compte.</p>
         `
       },
@@ -781,13 +891,19 @@
           <h4>2. Stockage sécurisé</h4>
           <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans des buckets privés protégés par politiques RLS.</p>
           <h4>3. Droits de l'utilisateur</h4>
-          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou demander la suppression de votre compte auprès de l'administration.</p>
+          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou contacter ${PAYMENT_INFO.holder} (${PAYMENT_INFO.phone}) pour toute demande.</p>
         `
       }
     };
 
     let activeCity = "Parakou";
     let currentUser = null;
+    let servicesCache = [...DEFAULT_SERVICES];
+
+    function isAdminLinkRequested() {
+      const params = new URLSearchParams(window.location.search);
+      return location.hash === "#admin" || params.get("admin") === "1";
+    }
 
     function setNotice(el, message, type = "") {
       el.textContent = message;
@@ -808,10 +924,10 @@
     }
 
     function renderServices() {
-      const html = SERVICES.map((s) => `
+      const html = servicesCache.map((s) => `
         <div class="card">
           <div class="card-title">${s.label}</div>
-          <div class="card-meta">${s.desc} • ${activeCity}</div>
+          <div class="card-meta">${s.description || ""} • ${s.city || activeCity}</div>
           <button type="button" class="btn btn-reserve" data-go="services">RÉSERVER</button>
         </div>
       `).join("");
@@ -819,6 +935,27 @@
       document.querySelectorAll("#homeServicesGrid [data-go]").forEach((btn) => {
         btn.addEventListener("click", () => showView(btn.dataset.go));
       });
+    }
+
+    async function loadServicesCatalog() {
+      const { data, error } = await sb
+        .from("services")
+        .select("id, slug, label, description, city, is_active, sort_order")
+        .order("sort_order", { ascending: true });
+
+      if (!error && Array.isArray(data) && data.length) {
+        servicesCache = data.filter((s) => s.is_active !== false);
+      } else {
+        servicesCache = [...DEFAULT_SERVICES];
+      }
+
+      const selectEl = document.getElementById("serviceType");
+      if (selectEl) {
+        selectEl.innerHTML = servicesCache
+          .map((s) => `<option value="${s.slug || s.id}">${s.label}</option>`)
+          .join("");
+      }
+      renderServices();
     }
 
     function renderBlurredTeaserCards(count = 4) {
@@ -973,14 +1110,14 @@
             <td>${r.payment_reference}</td>
             <td>${r.status}</td>
             <td class="actions-cell">
-              <button type="button" class="btn btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
-              <button type="button" class="btn" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
+              <button type="button" class="btn btn-sm btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
+              <button type="button" class="btn btn-sm" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
             </td>
           </tr>
         `).join("") || `<tr><td colspan="5">Aucune demande de déblocage.</td></tr>`;
       }
 
-      await loadAdminAccounts();
+      await Promise.all([loadAdminAccounts(), loadAdminServices(), loadAdminBookings()]);
     }
 
     async function loadAdminAccounts() {
@@ -1024,6 +1161,10 @@
           ? `<img src="${signedUrl}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />`
           : `<span style="color:var(--muted)">—</span>`;
 
+        const roleOptions = Object.entries(ROLE_LABELS)
+          .map(([val, lbl]) => `<option value="${val}" ${p.role === val ? "selected" : ""}>${lbl}</option>`)
+          .join("");
+
         return `
           <tr>
             <td>${thumb}</td>
@@ -1031,11 +1172,14 @@
               <div><strong>${p.display_name || "Sans nom"}</strong></div>
               <div style="color:var(--muted);font-size:11px">${p.city || activeCity} • ${p.id.slice(0, 8)}</div>
             </td>
-            <td>${ROLE_LABELS[p.role] || p.role}</td>
+            <td>
+              <select class="inline-select" onchange="updateAccountRole('${p.id}', this.value)">${roleOptions}</select>
+            </td>
             <td>${p.account_status}</td>
             <td class="actions-cell">
-              <button type="button" class="btn btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button>
-              <button type="button" class="btn" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button>
+              <button type="button" class="btn btn-sm btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button>
+              <button type="button" class="btn btn-sm" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button>
+              <button type="button" class="btn btn-sm" onclick="deleteAccountProfile('${p.id}')">Supprimer</button>
             </td>
           </tr>
         `;
@@ -1044,17 +1188,109 @@
       tbody.innerHTML = rows.join("");
     }
 
-    window.updateAccountStatus = async function(profileId, status) {
-      const { error } = await sb
-        .from("profiles")
-        .update({ account_status: status })
-        .eq("id", profileId);
+    async function loadAdminServices() {
+      const tbody = document.getElementById("adminServicesBody");
+      if (!tbody) return;
+
+      const { data, error } = await sb
+        .from("services")
+        .select("id, slug, label, description, city, is_active, sort_order")
+        .order("sort_order", { ascending: true });
 
       if (error) {
-        alert(error.message);
+        tbody.innerHTML = `<tr><td colspan="4">Table services non créée ou accès refusé.</td></tr>`;
         return;
       }
+
+      tbody.innerHTML = (data || []).map((s) => `
+        <tr>
+          <td><strong>${s.label}</strong><div style="color:var(--muted);font-size:11px">${s.slug} — ${s.description || ""}</div></td>
+          <td>${s.city || "Parakou"}</td>
+          <td>${s.is_active ? "Actif" : "Inactif"}</td>
+          <td class="actions-cell">
+            <button type="button" class="btn btn-sm" onclick="editAdminService('${s.id}')">Modifier</button>
+            <button type="button" class="btn btn-sm" onclick="toggleAdminService('${s.id}', ${!s.is_active})">${s.is_active ? "Désactiver" : "Activer"}</button>
+            <button type="button" class="btn btn-sm" onclick="deleteAdminService('${s.id}')">Supprimer</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucun service.</td></tr>`;
+    }
+
+    async function loadAdminBookings() {
+      const tbody = document.getElementById("adminBookingsBody");
+      if (!tbody) return;
+
+      const { data, error } = await sb
+        .from("bookings")
+        .select("id, service_type, booking_date, time_slot, status")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="5">Aucune réservation visible ou accès refusé.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = (data || []).map((b) => `
+        <tr>
+          <td>${b.service_type}</td>
+          <td>${b.booking_date}</td>
+          <td>${b.time_slot}</td>
+          <td>${b.status}</td>
+          <td class="actions-cell">
+            <button type="button" class="btn btn-sm btn-gold" onclick="updateBookingStatus('${b.id}','confirmed')">Confirmer</button>
+            <button type="button" class="btn btn-sm" onclick="updateBookingStatus('${b.id}','cancelled')">Annuler</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Aucune réservation.</td></tr>`;
+    }
+
+    window.updateAccountStatus = async function(profileId, status) {
+      const { error } = await sb.from("profiles").update({ account_status: status }).eq("id", profileId);
+      if (error) return alert(error.message);
       await loadAdminAccounts();
+    };
+
+    window.updateAccountRole = async function(profileId, role) {
+      const { error } = await sb.from("profiles").update({ role }).eq("id", profileId);
+      if (error) return alert(error.message);
+      await loadAdminAccounts();
+    };
+
+    window.deleteAccountProfile = async function(profileId) {
+      if (!confirm("Supprimer ce profil de la table profiles ?")) return;
+      const { error } = await sb.from("profiles").delete().eq("id", profileId);
+      if (error) return alert(error.message);
+      await loadAdminAccounts();
+    };
+
+    window.editAdminService = async function(id) {
+      const { data } = await sb.from("services").select("*").eq("id", id).single();
+      if (!data) return;
+      document.getElementById("adminServiceId").value = data.id;
+      document.getElementById("adminServiceLabel").value = data.label;
+      document.getElementById("adminServiceSlug").value = data.slug;
+      document.getElementById("adminServiceCity").value = data.city || "Parakou";
+      document.getElementById("adminServiceDesc").value = data.description || "";
+    };
+
+    window.toggleAdminService = async function(id, isActive) {
+      const { error } = await sb.from("services").update({ is_active: isActive }).eq("id", id);
+      if (error) return alert(error.message);
+      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
+    };
+
+    window.deleteAdminService = async function(id) {
+      if (!confirm("Supprimer ce service ?")) return;
+      const { error } = await sb.from("services").delete().eq("id", id);
+      if (error) return alert(error.message);
+      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
+    };
+
+    window.updateBookingStatus = async function(id, status) {
+      const { error } = await sb.from("bookings").update({ status }).eq("id", id);
+      if (error) return alert(error.message);
+      await loadAdminBookings();
     };
 
     window.reviewRequest = async function(id, status) {
@@ -1066,6 +1302,34 @@
       }).eq("id", id);
       loadAdminRequests();
     };
+
+    document.getElementById("adminServiceForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminServiceStatus");
+      const id = document.getElementById("adminServiceId").value;
+      const payload = {
+        label: document.getElementById("adminServiceLabel").value.trim(),
+        slug: document.getElementById("adminServiceSlug").value.trim().toLowerCase().replace(/\s+/g, "_"),
+        city: document.getElementById("adminServiceCity").value.trim() || "Parakou",
+        description: document.getElementById("adminServiceDesc").value.trim(),
+        is_active: true
+      };
+
+      const res = id
+        ? await sb.from("services").update(payload).eq("id", id)
+        : await sb.from("services").insert(payload);
+
+      if (res.error) return setNotice(statusEl, res.error.message, "err");
+      setNotice(statusEl, "Service enregistré.", "ok");
+      document.getElementById("adminServiceForm").reset();
+      document.getElementById("adminServiceId").value = "";
+      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
+    });
+
+    document.getElementById("resetServiceFormBtn")?.addEventListener("click", () => {
+      document.getElementById("adminServiceForm").reset();
+      document.getElementById("adminServiceId").value = "";
+    });
 
     document.querySelectorAll(".password-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1100,6 +1364,11 @@
         clickTimes = [];
         document.getElementById("adminModal").classList.remove("hidden");
       }
+    });
+
+    document.getElementById("adminFooterLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("adminModal").classList.remove("hidden");
     });
 
     document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
@@ -1384,7 +1653,7 @@
     });
 
     window.addEventListener("hashchange", () => {
-      if (location.hash === "#admin") {
+      if (isAdminLinkRequested()) {
         document.getElementById("adminModal").classList.remove("hidden");
       }
     });
@@ -1429,12 +1698,12 @@
     }
 
     (async () => {
-      renderServices();
+      await loadServicesCatalog();
       renderBlurredTeaserCards(4);
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await renderMemberState();
-      if (location.hash === "#admin") {
+      if (isAdminLinkRequested()) {
         document.getElementById("adminModal").classList.remove("hidden");
       }
     })();
