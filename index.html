@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EXCELLENCE HOUSE — Bénin</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#d4af37" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <style>
     :root {
       --bg: #0b0b0d;
@@ -31,7 +36,7 @@
     .app-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding-bottom: 84px;
+      padding-bottom: 96px;
     }
 
     .site-header {
@@ -161,6 +166,16 @@
       border-color: var(--gold);
     }
 
+    .btn-reserve {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .uppercase-heading {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
     .section-head {
       display: flex;
       align-items: center;
@@ -186,6 +201,16 @@
       padding: 14px;
       position: relative;
       overflow: hidden;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
 
     .blurred-media {
@@ -240,6 +265,35 @@
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
+      width: 100%;
+    }
+
+    .password-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .password-toggle {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: 0;
+      color: var(--gold);
+      padding: 0;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .notice {
@@ -268,11 +322,36 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+    }
+
+    .legal-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .legal-copy h4 {
+      color: var(--gold);
+      margin: 14px 0 6px;
+      font-size: 14px;
+    }
+
+    .site-footer {
+      margin: 24px 16px 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      font-size: 12px;
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -300,12 +379,12 @@
       </button>
 
       <select id="citySelect" class="city-select" aria-label="Choisir une ville">
+        <option value="Parakou" selected>Parakou</option>
         <option value="Cotonou">Cotonou</option>
         <option value="Abomey">Abomey</option>
         <option value="Bohicon">Bohicon</option>
         <option value="Djougou">Djougou</option>
         <option value="Glazoué">Glazoué</option>
-        <option value="Parakou">Parakou</option>
         <option value="Natitingou">Natitingou</option>
       </select>
     </header>
@@ -315,15 +394,17 @@
       <section id="view-home">
         <div class="hero">
           <div class="pill">Bénin • 7 villes disponibles</div>
-          <h1>L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCity">Cotonou</span></h1>
+          <h1>L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCity">Parakou</span></h1>
           <p class="lead">
-            Réservez vos chambres de passage, tables de boissons, massages et accédez aux profils vérifiés
+            Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils vérifiés
             Escortes &amp; Bizzi Girls avec mise en relation sécurisée par l'administrateur.
           </p>
           <div class="cta-row">
-            <button type="button" class="btn btn-gold" data-go="services">Explorer les services</button>
+            <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER UN SERVICE</button>
             <button type="button" class="btn" data-go="profiles">Voir les profils</button>
-            <button type="button" class="btn" data-go="member">Inscription / Connexion</button>
+            <button type="button" class="btn" id="homeLoginBtn">Se connecter</button>
+            <button type="button" class="btn btn-gold" id="homeSignupBtn">Créer un compte</button>
+            <button type="button" id="installAppBtn" class="btn hidden">Installer l'application</button>
           </div>
         </div>
 
@@ -338,22 +419,22 @@
         <div class="section-head">
           <div>
             <h2>Profils en vedette</h2>
-            <p class="section-sub">Réservés aux membres inscrits — Numéros WhatsApp protégés</p>
+            <p class="section-sub">Photos complètes visibles aux clients inscrits — Numéros WhatsApp protégés</p>
           </div>
           <button type="button" class="btn" data-go="profiles">Tout voir</button>
         </div>
         <div id="featuredProfilesGrid" class="grid"></div>
       </section>
 
-      <!-- SERVICES -->
+      <!-- SERVICES / RÉSERVATION (EN MAJUSCULES) -->
       <section id="view-services" class="hidden">
         <div class="panel">
-          <h2>Réserver un service</h2>
+          <h2 class="uppercase-heading">RÉSERVER UN SERVICE</h2>
           <form id="bookingForm">
             <div class="field">
               <label for="serviceType">Type de service</label>
               <select id="serviceType" required>
-                <option value="chambre">Chambre de passage</option>
+                <option value="appartement_meuble">Appartement meublé</option>
                 <option value="table_boisson">Table de boissons</option>
                 <option value="massage">Massage</option>
                 <option value="escorte_fille">Escorte Femme</option>
@@ -373,7 +454,7 @@
                 <option value="soiree_nuit">La soirée/nuit</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-gold">Envoyer la demande</button>
+            <button type="submit" class="btn btn-gold btn-reserve">ENVOYER LA RÉSERVATION</button>
             <div id="bookingStatus" class="notice hidden"></div>
           </form>
         </div>
@@ -383,20 +464,20 @@
       <section id="view-profiles" class="hidden">
         <div class="section-head">
           <div>
-            <h2>Profils vérifiés</h2>
-            <p class="section-sub">Aperçu verrouillé tant que le compte ou le pass n'est pas validé.</p>
+            <h2>Profils &amp; Membres</h2>
+            <p class="section-sub">Clients inscrits : photos complètes visibles sans numéro. Mise en contact : 1 000 FCFA.</p>
           </div>
         </div>
         <div id="profilesGrid" class="grid"></div>
 
         <div id="unlockPanel" class="panel hidden">
-          <h3>Demande de déblocage payante</h3>
+          <h3>Mise en contact (1 000 FCFA)</h3>
           <form id="unlockForm">
             <input type="hidden" id="unlockTargetId" />
             <div class="field">
               <label for="unlockPlan">Formule</label>
               <select id="unlockPlan">
-                <option value="pass_simple">Pass Contact Simple (2 000 FCFA)</option>
+                <option value="mise_en_contact_1000">Mise en contact fille (1 000 FCFA)</option>
                 <option value="pass_vip_24h">Pass VIP 24h (5 000 FCFA)</option>
                 <option value="pass_direct">Pass Direct + Prioritaire (10 000 FCFA)</option>
               </select>
@@ -417,28 +498,72 @@
               <label for="proofFile">Preuve de paiement (bucket payment-proofs)</label>
               <input id="proofFile" type="file" accept="image/*" />
             </div>
-            <button type="submit" class="btn btn-gold">Soumettre la preuve</button>
+            <button type="submit" class="btn btn-gold">Soumettre la preuve (1 000 FCFA)</button>
             <div id="unlockStatus" class="notice hidden"></div>
           </form>
         </div>
       </section>
 
-      <!-- MEMBRE -->
+      <!-- MEMBRE (CONNEXION & INSCRIPTION SÉPARÉS) -->
       <section id="view-member" class="hidden">
-        <div class="panel">
-          <h2>Connexion / Inscription Membre</h2>
-          <form id="authForm">
+        <div id="authGuestCard" class="panel">
+          <div class="cta-row" style="margin-bottom: 16px;">
+            <button type="button" id="tabLoginBtn" class="btn btn-gold" style="flex:1">1. CONNEXION</button>
+            <button type="button" id="tabSignupBtn" class="btn" style="flex:1">2. INSCRIPTION</button>
+          </div>
+
+          <form id="loginForm">
+            <h2 style="margin:0 0 12px; font-size:18px; color:var(--gold);">CONNEXION À UN COMPTE EXISTANT</h2>
             <div class="field">
-              <label for="authEmail">Adresse e-mail</label>
-              <input id="authEmail" type="email" required placeholder="membre@exemple.com" />
+              <label for="loginEmail">Adresse e-mail</label>
+              <input id="loginEmail" type="email" required placeholder="votre@email.com" />
             </div>
             <div class="field">
-              <label for="authPassword">Mot de passe</label>
-              <input id="authPassword" type="password" required minlength="6" />
+              <label for="loginPassword">Mot de passe</label>
+              <div class="password-row">
+                <input id="loginPassword" type="password" required minlength="6" placeholder="Votre mot de passe" />
+                <button type="button" class="password-toggle" data-target="loginPassword">Afficher</button>
+              </div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <button type="button" id="forgotPasswordBtn" class="link-btn">Mot de passe oublié ?</button>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%">Se connecter</button>
+            <div id="loginStatus" class="notice hidden"></div>
+          </form>
+
+          <form id="signupForm" class="hidden">
+            <h2 style="margin:0 0 12px; font-size:18px; color:var(--gold);">CRÉER UN NOUVEAU COMPTE</h2>
+            <div class="field">
+              <label for="signupUsername">Nom d'utilisateur (pseudo affiché)</label>
+              <input id="signupUsername" type="text" required placeholder="Ex: Alex_Parakou" />
             </div>
             <div class="field">
-              <label for="authRole">Rôle (inscription)</label>
-              <select id="authRole">
+              <label for="signupCity">Votre ville</label>
+              <select id="signupCity" required>
+                <option value="Parakou" selected>Parakou</option>
+                <option value="Cotonou">Cotonou</option>
+                <option value="Abomey">Abomey</option>
+                <option value="Bohicon">Bohicon</option>
+                <option value="Djougou">Djougou</option>
+                <option value="Glazoué">Glazoué</option>
+                <option value="Natitingou">Natitingou</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="signupEmail">Adresse e-mail</label>
+              <input id="signupEmail" type="email" required placeholder="membre@exemple.com" />
+            </div>
+            <div class="field">
+              <label for="signupPassword">Mot de passe</label>
+              <div class="password-row">
+                <input id="signupPassword" type="password" required minlength="6" placeholder="Minimum 6 caractères" />
+                <button type="button" class="password-toggle" data-target="signupPassword">Afficher</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="signupRole">Rôle</label>
+              <select id="signupRole">
                 <option value="client">Client</option>
                 <option value="escorte_fille">Escorte Femme</option>
                 <option value="escorte_homme">Escorte Homme</option>
@@ -447,32 +572,56 @@
               </select>
             </div>
             <div class="field">
-              <label for="authBirthDate">Date de naissance (18+)</label>
-              <input id="authBirthDate" type="date" />
+              <label for="signupBirthDate">Date de naissance (18+)</label>
+              <input id="signupBirthDate" type="date" />
             </div>
             <div class="field">
-              <label for="authWhatsapp">Numéro WhatsApp (protégé)</label>
-              <input id="authWhatsapp" type="tel" placeholder="+229 01 98 24 62 59" />
+              <label for="signupWhatsapp">Numéro WhatsApp (protégé)</label>
+              <input id="signupWhatsapp" type="tel" placeholder="+229 01 98 24 62 59" />
             </div>
             <div class="field">
-              <label for="avatarFile">Photo de profil (bucket Avatar)</label>
-              <input id="avatarFile" type="file" accept="image/*" />
+              <label for="signupAvatarFile">Photo de profil (bucket Avatar)</label>
+              <input id="signupAvatarFile" type="file" accept="image/*" />
             </div>
             <div class="field">
-              <label for="fullPhotoFile">Photo complète (bucket full-body-photos)</label>
-              <input id="fullPhotoFile" type="file" accept="image/*" />
+              <label for="signupFullPhotoFile">Photo complète (bucket full-body-photos)</label>
+              <input id="signupFullPhotoFile" type="file" accept="image/*" />
             </div>
-            <div class="cta-row">
-              <button type="submit" id="loginBtn" class="btn btn-gold">Connexion</button>
-              <button type="button" id="signupBtn" class="btn">Créer un compte</button>
-              <button type="button" id="logoutBtn" class="btn hidden">Déconnexion</button>
-            </div>
-            <div id="authStatus" class="notice hidden"></div>
+            <button type="submit" class="btn btn-gold" style="width:100%">Créer mon compte</button>
+            <div id="signupStatus" class="notice hidden"></div>
           </form>
+        </div>
+
+        <div id="memberDashboardCard" class="panel hidden">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+            <img id="memberAvatarImg" src="" alt="Photo de profil"
+                 style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:var(--surface-2);" />
+            <div>
+              <div class="brand-sub" style="margin-bottom:2px;">Connecté en tant que</div>
+              <h2 id="memberUsername" style="margin:0; color:var(--gold);">Membre</h2>
+              <div id="memberRoleBadge" class="card-meta" style="margin:4px 0 0;">—</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="updateAvatarInput">Ajouter ou changer ma photo de profil</label>
+            <input id="updateAvatarInput" type="file" accept="image/*" />
+          </div>
+          <div class="cta-row">
+            <button type="button" id="saveAvatarBtn" class="btn btn-gold">Enregistrer la photo</button>
+            <button type="button" id="logoutBtn" class="btn">Déconnexion</button>
+          </div>
+          <div id="memberStatus" class="notice hidden"></div>
+        </div>
+
+        <div id="otherClientsPanel" class="panel hidden">
+          <h3 style="margin-top:0; color:var(--gold);">Autres clients inscrits</h3>
+          <p class="section-sub" style="margin-bottom:12px;">Pseudos visibles entre membres (numéros et e-mails masqués)</p>
+          <div id="otherClientsGrid" class="grid"></div>
         </div>
       </section>
 
-      <!-- ADMINISTRATION PRIVÉE (5 clics sur le logo ou #admin) -->
+      <!-- ADMINISTRATION PRIVÉE -->
       <section id="view-admin" class="hidden">
         <div class="panel">
           <div class="section-head" style="margin-top:0">
@@ -520,7 +669,7 @@
               <thead>
                 <tr>
                   <th>Aperçu</th>
-                  <th>Nom / ID</th>
+                  <th>Nom / Ville / ID</th>
                   <th>Rôle</th>
                   <th>Statut</th>
                   <th>Actions</th>
@@ -532,6 +681,11 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
+      <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
+    </footer>
   </div>
 
   <!-- MODALE ADMIN -->
@@ -545,7 +699,10 @@
         </div>
         <div class="field">
           <label for="adminPassword">Mot de passe</label>
-          <input id="adminPassword" type="password" required />
+          <div class="password-row">
+            <input id="adminPassword" type="password" required />
+            <button type="button" class="password-toggle" data-target="adminPassword">Afficher</button>
+          </div>
         </div>
         <div class="cta-row">
           <button type="submit" class="btn btn-gold">Valider</button>
@@ -553,6 +710,17 @@
         </div>
         <div id="adminModalStatus" class="notice hidden"></div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODALE LÉGALE -->
+  <div id="legalModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="legalTitle" style="margin-top:0; color:var(--gold);">Mentions légales</h3>
+      <div id="legalContent" class="legal-copy"></div>
+      <div class="cta-row" style="margin-top:16px;">
+        <button type="button" id="closeLegalModalBtn" class="btn btn-gold">Fermer</button>
+      </div>
     </div>
   </div>
 
@@ -576,7 +744,7 @@
     };
 
     const SERVICES = [
-      { id: "chambre", label: "Chambre de passage", desc: "Séjours courts discrets" },
+      { id: "appartement_meuble", label: "Appartement meublé", desc: "Séjours courts discrets" },
       { id: "table_boisson", label: "Table de boissons", desc: "Salon & bar privé" },
       { id: "massage", label: "Massage", desc: "Détente sur rendez-vous" },
       { id: "escorte_fille", label: "Escorte Femme", desc: "Profils vérifiés" },
@@ -593,7 +761,32 @@
       admin: "Admin"
     };
 
-    let activeCity = "Cotonou";
+    const LEGAL_TEXTS = {
+      terms: {
+        title: "Conditions d'utilisation",
+        html: `
+          <h4>1. Accès réservé aux majeurs</h4>
+          <p>L'utilisation d'EXCELLENCE HOUSE est strictement réservée aux personnes majeures (18 ans et plus).</p>
+          <h4>2. Services et mise en relation</h4>
+          <p>La plateforme propose la réservation d'appartements meublés, tables de boissons, massages et la mise en relation encadrée. La mise en contact avec les filles est proposée à 1 000 FCFA, soumise à validation administrative.</p>
+          <h4>3. Comportement et modération</h4>
+          <p>Tout abus, usurpation d'identité ou fausse preuve de paiement entraîne la suspension immédiate du compte.</p>
+        `
+      },
+      privacy: {
+        title: "Politique de confidentialité",
+        html: `
+          <h4>1. Protection des contacts</h4>
+          <p>Les numéros WhatsApp ne sont jamais affichés publiquement. Les clients inscrits peuvent consulter les photos complètes des profils sans coordonnées directes.</p>
+          <h4>2. Stockage sécurisé</h4>
+          <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans des buckets privés protégés par politiques RLS.</p>
+          <h4>3. Droits de l'utilisateur</h4>
+          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou demander la suppression de votre compte auprès de l'administration.</p>
+        `
+      }
+    };
+
+    let activeCity = "Parakou";
     let currentUser = null;
 
     function setNotice(el, message, type = "") {
@@ -611,6 +804,7 @@
       });
       if (name === "profiles") loadProfiles();
       if (name === "admin") loadAdminRequests();
+      if (name === "member") renderMemberState();
     }
 
     function renderServices() {
@@ -618,10 +812,13 @@
         <div class="card">
           <div class="card-title">${s.label}</div>
           <div class="card-meta">${s.desc} • ${activeCity}</div>
-          <button type="button" class="btn" data-go="services">Réserver</button>
+          <button type="button" class="btn btn-reserve" data-go="services">RÉSERVER</button>
         </div>
       `).join("");
       document.getElementById("homeServicesGrid").innerHTML = html;
+      document.querySelectorAll("#homeServicesGrid [data-go]").forEach((btn) => {
+        btn.addEventListener("click", () => showView(btn.dataset.go));
+      });
     }
 
     function renderBlurredTeaserCards(count = 4) {
@@ -630,16 +827,19 @@
           <div class="blurred-media"></div>
           <div class="lock-overlay">
             <div class="lock-badge">Profil verrouillé #${idx + 1}</div>
-            <div class="card-meta" style="margin:0">WhatsApp masqué</div>
+            <div class="card-meta" style="margin:0">Inscription requise pour photos</div>
           </div>
           <div class="card-title">Membre vérifié • ${activeCity}</div>
           <div class="card-meta">3 créneaux disponibles</div>
           <button type="button" class="btn btn-gold" style="width:100%" data-go="member">
-            Inscription / Connexion
+            Se connecter / S'inscrire
           </button>
         </div>
       `).join("");
       document.getElementById("featuredProfilesGrid").innerHTML = html;
+      document.querySelectorAll("#featuredProfilesGrid [data-go]").forEach((btn) => {
+        btn.addEventListener("click", () => showView(btn.dataset.go));
+      });
       return html;
     }
 
@@ -667,30 +867,86 @@
         container.innerHTML = renderBlurredTeaserCards(6);
         return;
       }
+
       const { data, error } = await sb
         .from("profiles")
-        .select("id, display_name, role, account_status")
-        .eq("account_status", "verified")
-        .limit(12);
+        .select("id, display_name, role, account_status, full_photo_path, avatar_path")
+        .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme", "client"])
+        .limit(36);
 
       if (error || !data || !data.length) {
         container.innerHTML = renderBlurredTeaserCards(4);
         return;
       }
 
-      container.innerHTML = data.map((p) => `
-        <div class="card">
-          <div class="blurred-media"></div>
-          <div class="lock-overlay">
-            <div class="lock-badge">Contact protégé</div>
+      const cards = await Promise.all(data.map(async (p) => {
+        const photoUrl =
+          (p.full_photo_path && await getSignedMediaUrl("fullBody", p.full_photo_path, 600)) ||
+          (p.avatar_path && await getSignedMediaUrl("avatar", p.avatar_path, 600)) ||
+          null;
+
+        const mediaBlock = photoUrl
+          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" />`
+          : `<div class="blurred-media"></div><div class="lock-overlay"><div class="lock-badge">${ROLE_LABELS[p.role] || p.role}</div></div>`;
+
+        const canUnlock = p.role === "escorte_fille" || p.role === "bizzi_girl" || p.role === "escorte_homme";
+        const actionBtn = canUnlock
+          ? `<button type="button" class="btn btn-gold" onclick="openUnlock('${p.id}')">Mise en contact — 1 000 FCFA</button>`
+          : `<div class="card-meta" style="margin:0">Compte membre</div>`;
+
+        return `
+          <div class="card">
+            ${mediaBlock}
+            <div class="card-title">${p.display_name || "Profil membre"} ${p.id === currentUser.id ? "(Vous)" : ""}</div>
+            <div class="card-meta">${ROLE_LABELS[p.role] || p.role} • ${activeCity} • Numéro masqué</div>
+            ${actionBtn}
           </div>
-          <div class="card-title">${p.display_name || "Profil vérifié"}</div>
-          <div class="card-meta">${ROLE_LABELS[p.role] || p.role} • ${activeCity}</div>
-          <button type="button" class="btn btn-gold" onclick="openUnlock('${p.id}')">
-            Débloquer le contact
-          </button>
-        </div>
-      `).join("");
+        `;
+      }));
+
+      container.innerHTML = cards.join("");
+    }
+
+    async function loadOtherClients() {
+      const panel = document.getElementById("otherClientsPanel");
+      const grid = document.getElementById("otherClientsGrid");
+      if (!currentUser) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      panel.classList.remove("hidden");
+
+      let { data, error } = await sb
+        .from("profiles")
+        .select("id, display_name, city, role")
+        .eq("role", "client")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (error && String(error.message || "").toLowerCase().includes("city")) {
+        ({ data, error } = await sb
+          .from("profiles")
+          .select("id, display_name, role")
+          .eq("role", "client")
+          .order("created_at", { ascending: false })
+          .limit(50));
+      }
+
+      if (error || !data || !data.length) {
+        grid.innerHTML = `<div class="card-meta">Aucun autre client visible pour le moment.</div>`;
+        return;
+      }
+
+      grid.innerHTML = data.map((c) => {
+        const isMe = c.id === currentUser.id;
+        return `
+          <div class="card">
+            <div class="card-title">${c.display_name || "Client"} ${isMe ? "(Vous)" : ""}</div>
+            <div class="card-meta" style="margin-bottom:0">${c.city || activeCity}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     window.openUnlock = function(profileId) {
@@ -733,7 +989,7 @@
 
       let query = sb
         .from("profiles")
-        .select("id, display_name, role, account_status, avatar_path, created_at")
+        .select("id, display_name, city, role, account_status, avatar_path, created_at")
         .order("created_at", { ascending: false })
         .limit(100);
 
@@ -741,7 +997,16 @@
         query = query.eq("role", roleFilter);
       }
 
-      const { data, error } = await query;
+      let { data, error } = await query;
+      if (error && String(error.message || "").toLowerCase().includes("city")) {
+        let fallback = sb
+          .from("profiles")
+          .select("id, display_name, role, account_status, avatar_path, created_at")
+          .order("created_at", { ascending: false })
+          .limit(100);
+        if (roleFilter !== "all") fallback = fallback.eq("role", roleFilter);
+        ({ data, error } = await fallback);
+      }
 
       if (error) {
         tbody.innerHTML = `<tr><td colspan="5">Impossible de charger les comptes (${error.message}).</td></tr>`;
@@ -764,7 +1029,7 @@
             <td>${thumb}</td>
             <td>
               <div><strong>${p.display_name || "Sans nom"}</strong></div>
-              <div style="color:var(--muted);font-size:11px">${p.id.slice(0, 8)}</div>
+              <div style="color:var(--muted);font-size:11px">${p.city || activeCity} • ${p.id.slice(0, 8)}</div>
             </td>
             <td>${ROLE_LABELS[p.role] || p.role}</td>
             <td>${p.account_status}</td>
@@ -802,6 +1067,30 @@
       loadAdminRequests();
     };
 
+    document.querySelectorAll(".password-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Masquer" : "Afficher";
+      });
+    });
+
+    const legalModal = document.getElementById("legalModal");
+    document.querySelectorAll("[data-legal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const spec = LEGAL_TEXTS[btn.dataset.legal];
+        if (!spec) return;
+        document.getElementById("legalTitle").textContent = spec.title;
+        document.getElementById("legalContent").innerHTML = spec.html;
+        legalModal.classList.remove("hidden");
+      });
+    });
+    document.getElementById("closeLegalModalBtn").addEventListener("click", () => {
+      legalModal.classList.add("hidden");
+    });
+
     let clickTimes = [];
     document.getElementById("brandTrigger").addEventListener("click", () => {
       const now = Date.now();
@@ -835,63 +1124,217 @@
     document.getElementById("exitAdminBtn").addEventListener("click", async () => {
       await sb.auth.signOut();
       currentUser = null;
+      await renderMemberState();
       showView("home");
     });
 
     document.getElementById("adminRoleFilter").addEventListener("change", loadAdminAccounts);
 
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("authStatus");
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return setNotice(statusEl, error.message, "err");
-      currentUser = data.user;
-      document.getElementById("logoutBtn").classList.remove("hidden");
-      setNotice(statusEl, "Connexion réussie.", "ok");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabSignupBtn = document.getElementById("tabSignupBtn");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      loginForm.classList.toggle("hidden", !isLogin);
+      signupForm.classList.toggle("hidden", isLogin);
+      tabLoginBtn.classList.toggle("btn-gold", isLogin);
+      tabSignupBtn.classList.toggle("btn-gold", !isLogin);
+    }
+
+    tabLoginBtn.addEventListener("click", () => switchAuthTab("login"));
+    tabSignupBtn.addEventListener("click", () => switchAuthTab("signup"));
+
+    document.getElementById("homeLoginBtn").addEventListener("click", () => {
+      showView("member");
+      switchAuthTab("login");
     });
 
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("authStatus");
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const role = document.getElementById("authRole").value;
-      const birthDate = document.getElementById("authBirthDate").value;
-      const whatsapp = document.getElementById("authWhatsapp").value.trim();
+    document.getElementById("homeSignupBtn").addEventListener("click", () => {
+      showView("member");
+      switchAuthTab("signup");
+    });
 
-      const { data, error } = await sb.auth.signUp({ email, password });
+    document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("loginStatus");
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        return setNotice(statusEl, "Saisissez votre adresse e-mail ci-dessus puis cliquez à nouveau.", "err");
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
       if (error) return setNotice(statusEl, error.message, "err");
-      const user = data.user;
-      if (user) {
+      setNotice(statusEl, "E-mail de réinitialisation envoyé (vérifiez aussi vos spams).", "ok");
+    });
+
+    async function renderMemberState() {
+      const guestCard = document.getElementById("authGuestCard");
+      const dashCard = document.getElementById("memberDashboardCard");
+      const clientsPanel = document.getElementById("otherClientsPanel");
+
+      if (!currentUser) {
+        guestCard.classList.remove("hidden");
+        dashCard.classList.add("hidden");
+        clientsPanel.classList.add("hidden");
+        return;
+      }
+
+      guestCard.classList.add("hidden");
+      dashCard.classList.remove("hidden");
+
+      let { data: profile, error } = await sb
+        .from("profiles")
+        .select("display_name, city, role, account_status, avatar_path")
+        .eq("id", currentUser.id)
+        .single();
+
+      if (error && String(error.message || "").toLowerCase().includes("city")) {
+        ({ data: profile } = await sb
+          .from("profiles")
+          .select("display_name, role, account_status, avatar_path")
+          .eq("id", currentUser.id)
+          .single());
+      }
+
+      const fallbackName = currentUser.email ? currentUser.email.split("@")[0] : "Membre";
+      const cityLabel = profile?.city || activeCity;
+      document.getElementById("memberUsername").textContent = profile?.display_name || fallbackName;
+      document.getElementById("memberRoleBadge").textContent =
+        `${ROLE_LABELS[profile?.role] || profile?.role || "Client"} • ${cityLabel} • ${profile?.account_status || "pending"}`;
+
+      const avatarImg = document.getElementById("memberAvatarImg");
+      if (profile?.avatar_path) {
+        const signed = await getSignedMediaUrl("avatar", profile.avatar_path, 600);
+        if (signed) {
+          avatarImg.src = signed;
+          avatarImg.style.visibility = "visible";
+        } else {
+          avatarImg.removeAttribute("src");
+        }
+      } else {
+        avatarImg.removeAttribute("src");
+      }
+
+      await loadOtherClients();
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("loginStatus");
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return setNotice(statusEl, error.message, "err");
+
+      currentUser = data.user;
+      statusEl.classList.add("hidden");
+      await renderMemberState();
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("signupStatus");
+      const username = document.getElementById("signupUsername").value.trim();
+      const city = document.getElementById("signupCity").value;
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const role = document.getElementById("signupRole").value;
+      const birthDate = document.getElementById("signupBirthDate").value;
+      const whatsapp = document.getElementById("signupWhatsapp").value.trim();
+
+      activeCity = city;
+      document.getElementById("citySelect").value = city;
+      document.getElementById("heroCity").textContent = city;
+      renderServices();
+
+      let { data, error } = await sb.auth.signUp({ email, password });
+      if (error) return setNotice(statusEl, error.message, "err");
+
+      let user = data.user;
+      let session = data.session;
+
+      if (user && !session) {
+        const signInRes = await sb.auth.signInWithPassword({ email, password });
+        if (!signInRes.error && signInRes.data?.session) {
+          session = signInRes.data.session;
+          user = signInRes.data.user;
+        }
+      }
+
+      if (user && session) {
+        currentUser = user;
         let avatarPath = null;
         let fullPath = null;
         try {
-          avatarPath = await uploadUserMedia("avatar", document.getElementById("avatarFile").files[0], "avatar");
-          fullPath = await uploadUserMedia("fullBody", document.getElementById("fullPhotoFile").files[0], "full");
+          const avFile = document.getElementById("signupAvatarFile").files[0];
+          const fullFile = document.getElementById("signupFullPhotoFile").files[0];
+          if (avFile) avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
+          if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
         } catch (_) {}
 
-        await sb.from("profiles").insert({
+        const basePayload = {
           id: user.id,
-          display_name: email.split("@")[0],
+          display_name: username || email.split("@")[0],
           role,
           birth_date: birthDate || "1998-01-01",
           gender: role === "escorte_homme" ? "homme" : "femme",
           avatar_path: avatarPath || `${user.id}/default.jpg`,
           full_photo_path: fullPath,
           account_status: "pending"
-        });
-        if (whatsapp) {
-          await sb.from("profile_contacts").insert({ profile_id: user.id, whatsapp_number: whatsapp });
+        };
+
+        const { error: upErr } = await sb
+          .from("profiles")
+          .upsert({ ...basePayload, city }, { onConflict: "id" });
+
+        if (upErr && String(upErr.message || "").toLowerCase().includes("city")) {
+          await sb.from("profiles").upsert(basePayload, { onConflict: "id" });
         }
+
+        if (whatsapp) {
+          await sb.from("profile_contacts").upsert(
+            { profile_id: user.id, whatsapp_number: whatsapp },
+            { onConflict: "profile_id" }
+          );
+        }
+
+        setNotice(statusEl, `Bienvenue ${username || email.split("@")[0]} (${city}) ! Accès aux services activé.`, "ok");
+        await renderMemberState();
+        await loadProfiles();
+        showView("services");
+        return;
       }
-      setNotice(statusEl, "Compte créé. En attente de validation admin.", "ok");
+
+      setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous pour accéder aux services.", "ok");
+    });
+
+    document.getElementById("saveAvatarBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("memberStatus");
+      const file = document.getElementById("updateAvatarInput").files[0];
+      if (!file) return setNotice(statusEl, "Choisissez d'abord une image.", "err");
+
+      try {
+        const newPath = await uploadUserMedia("avatar", file, "avatar");
+        const { error } = await sb
+          .from("profiles")
+          .update({ avatar_path: newPath })
+          .eq("id", currentUser.id);
+
+        if (error) return setNotice(statusEl, error.message, "err");
+        setNotice(statusEl, "Photo de profil mise à jour !", "ok");
+        await renderMemberState();
+      } catch (err) {
+        setNotice(statusEl, err.message || "Erreur lors de l'envoi.", "err");
+      }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await sb.auth.signOut();
       currentUser = null;
-      document.getElementById("logoutBtn").classList.add("hidden");
+      await renderMemberState();
       showView("home");
     });
 
@@ -925,7 +1368,7 @@
         status: "pending"
       });
       if (error) return setNotice(statusEl, error.message, "err");
-      setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
+      setNotice(statusEl, "Demande (1 000 FCFA) transmise à l'administrateur.", "ok");
     });
 
     document.querySelectorAll("[data-go]").forEach((btn) => {
@@ -934,6 +1377,7 @@
 
     document.getElementById("citySelect").addEventListener("change", (e) => {
       activeCity = e.target.value;
+      document.getElementById("signupCity").value = activeCity;
       document.getElementById("heroCity").textContent = activeCity;
       renderServices();
       renderBlurredTeaserCards(4);
@@ -945,12 +1389,51 @@
       }
     });
 
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+    if (!isStandalone && isIos && installAppBtn) {
+      installAppBtn.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installAppBtn) installAppBtn.classList.remove("hidden");
+    });
+
+    installAppBtn?.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installAppBtn.classList.add("hidden");
+        return;
+      }
+      if (isIos) {
+        alert("Sur iPhone/iPad : appuyez sur Partager puis « Sur l'écran d'accueil ».");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installAppBtn?.classList.add("hidden");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
     (async () => {
       renderServices();
       renderBlurredTeaserCards(4);
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
-      if (currentUser) document.getElementById("logoutBtn").classList.remove("hidden");
+      await renderMemberState();
       if (location.hash === "#admin") {
         document.getElementById("adminModal").classList.remove("hidden");
       }
