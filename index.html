@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23141418' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M16 36L21 21L32 29L43 21L48 36H16Z' fill='%23d4af37'/%3E%3Ccircle cx='28' cy='45' r='4.5' fill='none' stroke='%23d4af37' stroke-width='2.6'/%3E%3Cpath d='M32.5 45H48M43 45v5M47 45v4' stroke='%23d4af37' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #0b0b0d;
@@ -56,7 +57,7 @@
     .brand-trigger {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       background: transparent;
       border: 0;
       padding: 0;
@@ -64,6 +65,13 @@
       color: var(--gold);
       text-align: left;
       user-select: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.22));
     }
 
     .brand-title {
@@ -402,13 +410,22 @@
   <div class="app-shell">
     <header class="site-header">
       <button type="button" id="brandTrigger" class="brand-trigger" aria-label="EXCELLENCE HOUSE">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#d4af37" stroke-width="1.5" />
-          <path d="M6 21L9 11L16 17L23 10L26 21H6Z" fill="#d4af37" />
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ehGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f0d575" />
+              <stop offset="55%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e7a16" />
+            </linearGradient>
+          </defs>
+          <rect x="2.5" y="2.5" width="59" height="59" rx="15" fill="#141418" stroke="url(#ehGold)" stroke-width="2.5" />
+          <path d="M16 33L21 19L32 27L43 19L48 33H16Z" fill="url(#ehGold)" />
+          <circle cx="24" cy="45" r="5" stroke="url(#ehGold)" stroke-width="2.5" />
+          <path d="M29.5 45H48M43 45v5.5M47.5 45v4" stroke="url(#ehGold)" stroke-width="2.5" stroke-linecap="round" />
         </svg>
         <div>
           <div class="brand-title">EXCELLENCE HOUSE</div>
-          <div class="brand-sub">Salon • Résidence • Conciergerie</div>
+          <div class="brand-sub">Résidence • Salon • Conciergerie</div>
         </div>
       </button>
 
@@ -439,7 +456,7 @@
             <button type="button" class="btn" id="homeLoginBtn">Se connecter</button>
             <button type="button" class="btn btn-gold" id="homeSignupBtn">Créer un compte</button>
             <a class="btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">WhatsApp (0166434549)</a>
-            <button type="button" id="installAppBtn" class="btn hidden">Installer l'application</button>
+            <button type="button" id="installAppBtn" class="btn">Installer l'application</button>
           </div>
         </div>
 
@@ -1663,14 +1680,14 @@
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 
-    if (!isStandalone && isIos && installAppBtn) {
-      installAppBtn.classList.remove("hidden");
+    if (isStandalone && installAppBtn) {
+      installAppBtn.classList.add("hidden");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (installAppBtn) installAppBtn.classList.remove("hidden");
+      if (installAppBtn && !isStandalone) installAppBtn.classList.remove("hidden");
     });
 
     installAppBtn?.addEventListener("click", async () => {
@@ -1682,8 +1699,10 @@
         return;
       }
       if (isIos) {
-        alert("Sur iPhone/iPad : appuyez sur Partager puis « Sur l'écran d'accueil ».");
+        alert("Sur iPhone/iPad (Safari) : appuyez sur Partager puis « Sur l'écran d'accueil ».");
+        return;
       }
+      alert("Ouvrez le menu de votre navigateur puis sélectionnez « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
     });
 
     window.addEventListener("appinstalled", () => {
