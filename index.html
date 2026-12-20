@@ -98,10 +98,7 @@
       outline: none;
     }
 
-    .inline-select {
-      padding: 6px 8px;
-      font-size: 12px;
-    }
+    .inline-select { padding: 6px 8px; font-size: 12px; }
 
     .bottom-nav {
       position: fixed;
@@ -160,7 +157,7 @@
     h1 span { color: var(--gold); }
     .lead { margin: 0 0 16px; color: var(--muted); line-height: 1.5; font-size: 14px; }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
       border: 1px solid var(--border);
@@ -177,20 +174,14 @@
       justify-content: center;
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-gold { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #0b0b0d;
-      border-color: var(--gold);
-    }
-
-    .btn-reserve, .service-title, .uppercase-heading {
-      text-transform: uppercase;
+    .card-title,
+    .service-title,
+    .uppercase-heading,
+    .btn-reserve {
+      text-transform: uppercase !important;
       letter-spacing: 0.05em;
     }
 
@@ -222,6 +213,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .profile-photo {
@@ -254,7 +246,7 @@
     }
 
     .card-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
-    .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+    .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 
     .panel {
       background: var(--surface);
@@ -296,11 +288,7 @@
       box-shadow: 0 0 0 1px var(--gold);
     }
 
-    .plan-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    .plan-price { font-size: 20px; font-weight: 800; color: var(--gold); }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
@@ -314,11 +302,7 @@
       width: 100%;
     }
 
-    .password-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .password-row { display: flex; gap: 8px; align-items: center; }
 
     .password-toggle {
       flex-shrink: 0;
@@ -377,17 +361,8 @@
       padding: 20px;
     }
 
-    .legal-copy {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .legal-copy h4 {
-      color: var(--gold);
-      margin: 14px 0 6px;
-      font-size: 14px;
-    }
+    .legal-copy { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .legal-copy h4 { color: var(--gold); margin: 14px 0 6px; font-size: 14px; }
 
     .site-footer {
       margin: 24px 16px 12px;
@@ -402,12 +377,7 @@
       text-align: center;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
@@ -758,7 +728,6 @@
           <div class="section-head">
             <div>
               <h3 class="uppercase-heading">3. GESTION DES SERVICES</h3>
-              <p class="section-sub">Ajouter, modifier, activer/désactiver ou supprimer les services du site</p>
             </div>
           </div>
 
@@ -973,23 +942,11 @@
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
-        html: `
-          <h4>1. Adresse et contact</h4>
-          <p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement et WhatsApp : ${PAYMENT_INFO.phone}.</p>
-          <h4>2. Accès réservé aux majeurs</h4>
-          <p>L'utilisation d'EXCELLENCE HOUSE est strictement réservée aux personnes majeures (18 ans et plus).</p>
-          <h4>3. Services et abonnements</h4>
-          <p>La plateforme propose la réservation de services, la mise en contact et des abonnements hebdomadaire (3 500 FCFA), mensuel (10 000 FCFA) et annuel (80 000 FCFA).</p>
-        `
+        html: `<h4>1. Contact</h4><p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement &amp; WhatsApp : ${PAYMENT_INFO.phone}.</p><h4>2. 18+</h4><p>Accès strictement réservé aux majeurs (18 ans et plus).</p>`
       },
       privacy: {
-        title: "Politique de confidentialité",
-        html: `
-          <h4>1. Protection des contacts</h4>
-          <p>Les numéros WhatsApp ne sont jamais affichés publiquement ; la mise en relation passe directement par l'administrateur.</p>
-          <h4>2. Stockage sécurisé</h4>
-          <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans Supabase Storage.</p>
-        `
+        title: "Confidentialité",
+        html: `<p>Les numéros WhatsApp ne sont pas affichés publiquement. Les photos sont stockées dans Supabase Storage.</p>`
       }
     };
 
@@ -999,36 +956,23 @@
 
     function getMaxAdultBirthDate() {
       const today = new Date();
-      const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
-      return maxDate.toISOString().split("T")[0];
+      return new Date(today.getFullYear() - 18, today.getMonth(), today.getDate()).toISOString().split("T")[0];
     }
 
     function isAtLeast18(birthDateStr) {
       if (!birthDateStr) return false;
-      const parts = birthDateStr.split("-").map(Number);
-      if (parts.length !== 3 || parts.some(Number.isNaN)) return false;
-      const [year, month, day] = parts;
-      const birth = new Date(year, month - 1, day);
-      if (Number.isNaN(birth.getTime())) return false;
-
+      const [y, m, d] = birthDateStr.split("-").map(Number);
+      if (!y || !m || !d) return false;
+      const birth = new Date(y, m - 1, d);
       const today = new Date();
       let age = today.getFullYear() - birth.getFullYear();
-      const monthDiff = today.getMonth() - birth.getMonth();
-      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-        age--;
-      }
+      const diff = today.getMonth() - birth.getMonth();
+      if (diff < 0 || (diff === 0 && today.getDate() < birth.getDate())) age--;
       return age >= 18;
     }
 
     const signupBirthInput = document.getElementById("signupBirthDate");
-    if (signupBirthInput) {
-      signupBirthInput.max = getMaxAdultBirthDate();
-    }
-
-    function isAdminLinkRequested() {
-      const params = new URLSearchParams(window.location.search);
-      return location.hash === "#admin" || params.get("admin") === "1";
-    }
+    if (signupBirthInput) signupBirthInput.max = getMaxAdultBirthDate();
 
     function setNotice(el, message, type = "") {
       el.textContent = message;
@@ -1036,50 +980,30 @@
       el.classList.remove("hidden");
     }
 
-    window.openSubscriptionModal = function() {
-      const modal = document.getElementById("subscriptionModal");
-      if (modal) modal.classList.remove("hidden");
-    };
+    window.openSubscriptionModal = () => document.getElementById("subscriptionModal").classList.remove("hidden");
 
-    function buildAdminContactUrl(profile, serviceLabel) {
-      const girlName = profile.display_name || "Profil membre";
-      const city = profile.city || activeCity;
-      const text = encodeURIComponent(
-        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${girlName} (${serviceLabel} - ${city}).`
-      );
-      return `${PAYMENT_INFO.whatsappUrl}?text=${text}`;
-    }
-
-    window.contactAdminForProfile = function(profileId, encodedName, encodedService, encodedCity) {
+    window.contactAdminForProfile = (profileId, encodedName, encodedService, encodedCity) => {
       const name = decodeURIComponent(encodedName || "Profil membre");
       const service = decodeURIComponent(encodedService || "ESCORTE FEMME");
       const city = decodeURIComponent(encodedCity || activeCity);
-
-      const targetInput = document.getElementById("unlockTargetId");
-      const panel = document.getElementById("unlockPanel");
-      if (targetInput && panel) {
-        targetInput.value = profileId;
-        panel.classList.remove("hidden");
-      }
-
-      const url = buildAdminContactUrl({ display_name: name, city }, service);
-      window.open(url, "_blank", "noopener,noreferrer");
+      document.getElementById("unlockTargetId").value = profileId;
+      document.getElementById("unlockPanel").classList.remove("hidden");
+      const text = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${name} (${service} - ${city}).`);
+      window.open(`${PAYMENT_INFO.whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
     };
 
     function showView(name) {
       ["home", "services", "profiles", "member", "admin"].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
       });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.go === name);
-      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.go === name));
       if (name === "profiles") loadProfiles("profilesGrid", 36);
       if (name === "admin") loadAdminRequests();
       if (name === "member") renderMemberState();
     }
 
     function renderServices() {
-      const html = servicesCache.map((s) => `
+      document.getElementById("homeServicesGrid").innerHTML = servicesCache.map((s) => `
         <div class="card">
           <div>
             <div class="card-title service-title">${String(s.label || "").toUpperCase()}</div>
@@ -1091,29 +1015,19 @@
           </div>
         </div>
       `).join("");
-      document.getElementById("homeServicesGrid").innerHTML = html;
-      document.querySelectorAll("#homeServicesGrid [data-go]").forEach((btn) => {
-        btn.addEventListener("click", () => showView(btn.dataset.go));
-      });
+      document.querySelectorAll("#homeServicesGrid [data-go]").forEach((btn) => btn.addEventListener("click", () => showView(btn.dataset.go)));
     }
 
     async function loadServicesCatalog() {
-      const { data, error } = await sb
-        .from("services")
-        .select("id, slug, label, description, city, is_active, sort_order")
-        .order("sort_order", { ascending: true });
-
+      const { data, error } = await sb.from("services").select("id, slug, label, description, city, is_active, sort_order").order("sort_order", { ascending: true });
       if (!error && Array.isArray(data) && data.length) {
         servicesCache = data.filter((s) => s.is_active !== false);
       } else {
         servicesCache = [...DEFAULT_SERVICES];
       }
-
       const selectEl = document.getElementById("serviceType");
       if (selectEl) {
-        selectEl.innerHTML = servicesCache
-          .map((s) => `<option value="${s.slug || s.id}">${String(s.label || "").toUpperCase()}</option>`)
-          .join("");
+        selectEl.innerHTML = servicesCache.map((s) => `<option value="${s.slug || s.id}">${String(s.label || "").toUpperCase()}</option>`).join("");
       }
       renderServices();
     }
@@ -1143,471 +1057,98 @@
       if (String(rawPath).endsWith("/default.jpg")) return null;
       const path = normalizeStoragePath(bucketKey, rawPath);
       const bucket = sb.storage.from(STORAGE_BUCKETS[bucketKey]);
-
       const { data: signed, error } = await bucket.createSignedUrl(path, expiresIn);
       if (!error && signed?.signedUrl) return signed.signedUrl;
-
       const { data: pub } = bucket.getPublicUrl(path);
       return pub?.publicUrl || null;
     }
 
-    async function loadProfiles(targetId = "profilesGrid", limit = 24) {
+    async function loadProfiles(targetId = "profilesGrid", limitCount = 24) {
       const container = document.getElementById(targetId);
       if (!container) return;
-
-      let { data, error } = await sb
+      const { data, error } = await sb
         .from("profiles")
         .select("id, display_name, city, role, service_type, account_status, full_photo_path, avatar_path")
         .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme"])
-        .limit(limit);
-
-      if (error && String(error.message || "").toLowerCase().includes("service_type")) {
-        ({ data, error } = await sb
-          .from("profiles")
-          .select("id, display_name, role, account_status, full_photo_path, avatar_path")
-          .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme"])
-          .limit(limit));
-      }
+        .limit(limitCount);
 
       if (error || !data || !data.length) {
-        container.innerHTML = `
-          <div class="card">
-            <div class="photo-fallback">EXCELLENCE HOUSE • ${activeCity}</div>
-            <div class="card-title service-title">ESCORTE FEMME &amp; BIZZI GIRL</div>
-            <div class="card-meta">Contactez l'administrateur pour la liste du jour</div>
-            <button type="button" class="btn btn-gold" onclick="contactAdminForProfile('general','Profil%20du%20jour','ESCORTE%20FEMME','${encodeURIComponent(activeCity)}')">Entrer en contact</button>
-          </div>
-        `;
+        container.innerHTML = `<div class="card"><div class="photo-fallback">EXCELLENCE HOUSE • ${activeCity}</div><div class="card-title service-title">ESCORTE FEMME &amp; BIZZI GIRL</div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('general','Profil%20du%20jour','ESCORTE%20FEMME','${encodeURIComponent(activeCity)}')">Entrer en contact</button></div>`;
         return;
       }
 
       const cards = await Promise.all(data.map(async (p) => {
-        const fullUrl = await resolveMediaUrl("fullBody", p.full_photo_path, 3600);
-        const avatarUrl = await resolveMediaUrl("avatar", p.avatar_path, 3600);
-        const photoUrl = fullUrl || avatarUrl || null;
-
-        const serviceLabel = String(
-          p.service_type || ROLE_LABELS[p.role] || p.role || "ESCORTE FEMME"
-        ).toUpperCase();
-
-        const mediaBlock = photoUrl
-          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" onerror="this.outerHTML='<div class=\\'photo-fallback\\'>${serviceLabel}<br>${p.display_name || "Profil"}</div>'" />`
+        const photoUrl = (await resolveMediaUrl("fullBody", p.full_photo_path)) || (await resolveMediaUrl("avatar", p.avatar_path));
+        const serviceLabel = String(p.service_type || ROLE_LABELS[p.role] || "ESCORTE FEMME").toUpperCase();
+        const media = photoUrl
+          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" />`
           : `<div class="photo-fallback">${serviceLabel}<br>${p.display_name || "Profil"}</div>`;
-
-        const encodedName = encodeURIComponent(p.display_name || "Profil membre");
-        const encodedService = encodeURIComponent(serviceLabel);
-        const encodedCity = encodeURIComponent(p.city || activeCity);
-
-        return `
-          <div class="card">
-            <div>
-              ${mediaBlock}
-              <div class="card-title">${p.display_name || "Profil membre"} ${currentUser && p.id === currentUser.id ? "(Vous)" : ""}</div>
-              <div class="card-meta">Service : <strong class="service-title">${serviceLabel}</strong> • ${p.city || activeCity}</div>
-            </div>
-            <button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodedName}','${encodedService}','${encodedCity}')">Entrer en contact</button>
-          </div>
-        `;
+        return `<div class="card"><div>${media}<div class="card-title">${p.display_name || "Profil membre"}</div><div class="card-meta">Service : <strong class="service-title">${serviceLabel}</strong> • ${p.city || activeCity}</div></div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodeURIComponent(p.display_name || "Profil")}','${encodeURIComponent(serviceLabel)}','${encodeURIComponent(p.city || activeCity)}')">Entrer en contact</button></div>`;
       }));
-
       container.innerHTML = cards.join("");
     }
 
-    async function loadOtherClients() {
-      const panel = document.getElementById("otherClientsPanel");
-      const grid = document.getElementById("otherClientsGrid");
+    async function renderMemberState() {
+      const guestCard = document.getElementById("authGuestCard");
+      const dashCard = document.getElementById("memberDashboardCard");
+      const clientsPanel = document.getElementById("otherClientsPanel");
       if (!currentUser) {
-        panel.classList.add("hidden");
+        guestCard.classList.remove("hidden");
+        dashCard.classList.add("hidden");
+        clientsPanel.classList.add("hidden");
         return;
       }
+      guestCard.classList.add("hidden");
+      dashCard.classList.remove("hidden");
+      const { data: profile } = await sb.from("profiles").select("display_name, city, role, account_status, avatar_path").eq("id", currentUser.id).single();
+      document.getElementById("memberUsername").textContent = profile?.display_name || currentUser.email.split("@")[0];
+      document.getElementById("memberRoleBadge").textContent = `${ROLE_LABELS[profile?.role] || "Client"} • ${profile?.city || activeCity} • ${profile?.account_status || "pending"}`;
+      const avatarImg = document.getElementById("memberAvatarImg");
+      const signed = profile?.avatar_path ? await resolveMediaUrl("avatar", profile.avatar_path) : null;
+      if (signed) avatarImg.src = signed; else avatarImg.removeAttribute("src");
 
-      panel.classList.remove("hidden");
-
-      let { data, error } = await sb
-        .from("profiles")
-        .select("id, display_name, city, role")
-        .eq("role", "client")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-      if (error && String(error.message || "").toLowerCase().includes("city")) {
-        ({ data, error } = await sb
-          .from("profiles")
-          .select("id, display_name, role")
-          .eq("role", "client")
-          .order("created_at", { ascending: false })
-          .limit(50));
-      }
-
-      if (error || !data || !data.length) {
-        grid.innerHTML = `<div class="card-meta">Aucun autre client visible pour le moment.</div>`;
-        return;
-      }
-
-      grid.innerHTML = data.map((c) => {
-        const isMe = c.id === currentUser.id;
-        return `
-          <div class="card">
-            <div class="card-title">${c.display_name || "Client"} ${isMe ? "(Vous)" : ""}</div>
-            <div class="card-meta" style="margin-bottom:0">${c.city || activeCity}</div>
-          </div>
-        `;
-      }).join("");
+      clientsPanel.classList.remove("hidden");
+      const { data: clients } = await sb.from("profiles").select("id, display_name, city").eq("role", "client").limit(50);
+      document.getElementById("otherClientsGrid").innerHTML = (clients || []).map((c) => `<div class="card"><div class="card-title">${c.display_name || "Client"} ${c.id === currentUser.id ? "(Vous)" : ""}</div><div class="card-meta">${c.city || activeCity}</div></div>`).join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
     }
 
     async function loadAdminRequests() {
       const tbody = document.getElementById("adminRequestsBody");
-      const { data, error } = await sb
-        .from("contact_unlock_requests")
-        .select("id, plan_id, payment_reference, status")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5">Accès refusé ou aucune demande.</td></tr>`;
-      } else {
-        tbody.innerHTML = (data || []).map((r) => `
-          <tr>
-            <td>${r.id.slice(0, 8)}</td>
-            <td>${r.plan_id}</td>
-            <td>${r.payment_reference}</td>
-            <td>${r.status}</td>
-            <td class="actions-cell">
-              <button type="button" class="btn btn-sm btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button>
-              <button type="button" class="btn btn-sm" onclick="reviewRequest('${r.id}','rejected')">Refuser</button>
-            </td>
-          </tr>
-        `).join("") || `<tr><td colspan="5">Aucune demande de déblocage.</td></tr>`;
-      }
-
+      const { data, error } = await sb.from("contact_unlock_requests").select("id, plan_id, payment_reference, status").order("created_at", { ascending: false }).limit(50);
+      tbody.innerHTML = error ? `<tr><td colspan="5">Accès refusé.</td></tr>` : (data || []).map((r) => `<tr><td>${r.id.slice(0, 8)}</td><td>${r.plan_id}</td><td>${r.payment_reference}</td><td>${r.status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button><button type="button" class="btn btn-sm" onclick="reviewRequest('${r.id}','rejected')">Refuser</button></td></tr>`).join("") || `<tr><td colspan="5">Aucune demande.</td></tr>`;
       await Promise.all([loadAdminAccounts(), loadAdminServices(), loadAdminBookings()]);
     }
 
     async function loadAdminAccounts() {
       const tbody = document.getElementById("adminProfilesBody");
-      const roleFilter = document.getElementById("adminRoleFilter")?.value || "all";
-
-      let query = sb
-        .from("profiles")
-        .select("id, display_name, city, role, account_status, avatar_path, created_at")
-        .order("created_at", { ascending: false })
-        .limit(100);
-
-      if (roleFilter !== "all") {
-        query = query.eq("role", roleFilter);
-      }
-
-      let { data, error } = await query;
-      if (error && String(error.message || "").toLowerCase().includes("city")) {
-        let fallback = sb
-          .from("profiles")
-          .select("id, display_name, role, account_status, avatar_path, created_at")
-          .order("created_at", { ascending: false })
-          .limit(100);
-        if (roleFilter !== "all") fallback = fallback.eq("role", roleFilter);
-        ({ data, error } = await fallback);
-      }
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5">Impossible de charger les comptes (${error.message}).</td></tr>`;
-        return;
-      }
-
-      if (!data || !data.length) {
-        tbody.innerHTML = `<tr><td colspan="5">Aucun compte trouvé pour ce filtre.</td></tr>`;
-        return;
-      }
-
-      const rows = await Promise.all(data.map(async (p) => {
-        const signedUrl = p.avatar_path ? await resolveMediaUrl("avatar", p.avatar_path, 3600) : null;
-        const thumb = signedUrl
-          ? `<img src="${signedUrl}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />`
-          : `<span style="color:var(--muted)">—</span>`;
-
-        const roleOptions = Object.entries(ROLE_LABELS)
-          .map(([val, lbl]) => `<option value="${val}" ${p.role === val ? "selected" : ""}>${lbl}</option>`)
-          .join("");
-
-        return `
-          <tr>
-            <td>${thumb}</td>
-            <td>
-              <div><strong>${p.display_name || "Sans nom"}</strong></div>
-              <div style="color:var(--muted);font-size:11px">${p.city || activeCity} • ${p.id.slice(0, 8)}</div>
-            </td>
-            <td>
-              <select class="inline-select" onchange="updateAccountRole('${p.id}', this.value)">${roleOptions}</select>
-            </td>
-            <td>${p.account_status}</td>
-            <td class="actions-cell">
-              <button type="button" class="btn btn-sm btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button>
-              <button type="button" class="btn btn-sm" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button>
-              <button type="button" class="btn btn-sm" onclick="deleteAccountProfile('${p.id}')">Supprimer</button>
-            </td>
-          </tr>
-        `;
+      const roleFilter = document.getElementById("adminRoleFilter").value;
+      let q = sb.from("profiles").select("id, display_name, city, role, account_status, avatar_path").limit(100);
+      if (roleFilter !== "all") q = q.eq("role", roleFilter);
+      const { data, error } = await q;
+      if (error) { tbody.innerHTML = `<tr><td colspan="5">${error.message}</td></tr>`; return; }
+      const rows = await Promise.all((data || []).map(async (p) => {
+        const url = p.avatar_path ? await resolveMediaUrl("avatar", p.avatar_path) : null;
+        return `<tr><td>${url ? `<img src="${url}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />` : "—"}</td><td><strong>${p.display_name || "Sans nom"}</strong><div style="font-size:11px;color:var(--muted)">${p.city || activeCity} • ${p.id.slice(0, 8)}</div></td><td>${ROLE_LABELS[p.role] || p.role}</td><td>${p.account_status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button><button type="button" class="btn btn-sm" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button><button type="button" class="btn btn-sm" onclick="deleteAccountProfile('${p.id}')">Supprimer</button></td></tr>`;
       }));
-
-      tbody.innerHTML = rows.join("");
+      tbody.innerHTML = rows.join("") || `<tr><td colspan="5">Aucun compte.</td></tr>`;
     }
 
     async function loadAdminServices() {
-      const tbody = document.getElementById("adminServicesBody");
-      if (!tbody) return;
-
-      const { data, error } = await sb
-        .from("services")
-        .select("id, slug, label, description, city, is_active, sort_order")
-        .order("sort_order", { ascending: true });
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="4">Table services non créée ou accès refusé.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = (data || []).map((s) => `
-        <tr>
-          <td><strong class="service-title">${String(s.label || "").toUpperCase()}</strong><div style="color:var(--muted);font-size:11px">${s.slug} — ${s.description || ""}</div></td>
-          <td>${s.city || "Parakou"}</td>
-          <td>${s.is_active ? "Actif" : "Inactif"}</td>
-          <td class="actions-cell">
-            <button type="button" class="btn btn-sm" onclick="editAdminService('${s.id}')">Modifier</button>
-            <button type="button" class="btn btn-sm" onclick="toggleAdminService('${s.id}', ${!s.is_active})">${s.is_active ? "Désactiver" : "Activer"}</button>
-            <button type="button" class="btn btn-sm" onclick="deleteAdminService('${s.id}')">Supprimer</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="4">Aucun service.</td></tr>`;
+      const { data } = await sb.from("services").select("id, slug, label, description, city, is_active").order("sort_order", { ascending: true });
+      document.getElementById("adminServicesBody").innerHTML = (data || []).map((s) => `<tr><td><strong class="service-title">${String(s.label || "").toUpperCase()}</strong></td><td>${s.city || "Parakou"}</td><td>${s.is_active ? "Actif" : "Inactif"}</td><td class="actions-cell"><button type="button" class="btn btn-sm" onclick="toggleAdminService('${s.id}', ${!s.is_active})">${s.is_active ? "Désactiver" : "Activer"}</button><button type="button" class="btn btn-sm" onclick="deleteAdminService('${s.id}')">Supprimer</button></td></tr>`).join("") || `<tr><td colspan="4">Aucun service.</td></tr>`;
     }
 
     async function loadAdminBookings() {
-      const tbody = document.getElementById("adminBookingsBody");
-      if (!tbody) return;
-
-      const { data, error } = await sb
-        .from("bookings")
-        .select("id, service_type, booking_date, time_slot, status")
-        .order("created_at", { ascending: false })
-        .limit(50);
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5">Aucune réservation visible ou accès refusé.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = (data || []).map((b) => `
-        <tr>
-          <td class="service-title">${String(b.service_type || "").toUpperCase()}</td>
-          <td>${b.booking_date}</td>
-          <td>${b.time_slot}</td>
-          <td>${b.status}</td>
-          <td class="actions-cell">
-            <button type="button" class="btn btn-sm btn-gold" onclick="updateBookingStatus('${b.id}','confirmed')">Confirmer</button>
-            <button type="button" class="btn btn-sm" onclick="updateBookingStatus('${b.id}','cancelled')">Annuler</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="5">Aucune réservation.</td></tr>`;
+      const { data } = await sb.from("bookings").select("id, service_type, booking_date, time_slot, status").limit(50);
+      document.getElementById("adminBookingsBody").innerHTML = (data || []).map((b) => `<tr><td class="service-title">${String(b.service_type || "").toUpperCase()}</td><td>${b.booking_date}</td><td>${b.time_slot}</td><td>${b.status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="updateBookingStatus('${b.id}','confirmed')">Confirmer</button><button type="button" class="btn btn-sm" onclick="updateBookingStatus('${b.id}','cancelled')">Annuler</button></td></tr>`).join("") || `<tr><td colspan="5">Aucune réservation.</td></tr>`;
     }
 
-    window.updateAccountStatus = async function(profileId, status) {
-      const { error } = await sb.from("profiles").update({ account_status: status }).eq("id", profileId);
-      if (error) return alert(error.message);
-      await loadAdminAccounts();
-    };
-
-    window.updateAccountRole = async function(profileId, role) {
-      const { error } = await sb.from("profiles").update({ role }).eq("id", profileId);
-      if (error) return alert(error.message);
-      await loadAdminAccounts();
-    };
-
-    window.deleteAccountProfile = async function(profileId) {
-      if (!confirm("Supprimer ce profil de la table profiles ?")) return;
-      const { error } = await sb.from("profiles").delete().eq("id", profileId);
-      if (error) return alert(error.message);
-      await loadAdminAccounts();
-    };
-
-    window.editAdminService = async function(id) {
-      const { data } = await sb.from("services").select("*").eq("id", id).single();
-      if (!data) return;
-      document.getElementById("adminServiceId").value = data.id;
-      document.getElementById("adminServiceLabel").value = String(data.label || "").toUpperCase();
-      document.getElementById("adminServiceSlug").value = data.slug;
-      document.getElementById("adminServiceCity").value = data.city || "Parakou";
-      document.getElementById("adminServiceDesc").value = data.description || "";
-    };
-
-    window.toggleAdminService = async function(id, isActive) {
-      const { error } = await sb.from("services").update({ is_active: isActive }).eq("id", id);
-      if (error) return alert(error.message);
-      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
-    };
-
-    window.deleteAdminService = async function(id) {
-      if (!confirm("Supprimer ce service ?")) return;
-      const { error } = await sb.from("services").delete().eq("id", id);
-      if (error) return alert(error.message);
-      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
-    };
-
-    window.updateBookingStatus = async function(id, status) {
-      const { error } = await sb.from("bookings").update({ status }).eq("id", id);
-      if (error) return alert(error.message);
-      await loadAdminBookings();
-    };
-
-    window.reviewRequest = async function(id, status) {
-      const { data: { user } } = await sb.auth.getUser();
-      await sb.from("contact_unlock_requests").update({
-        status,
-        reviewed_by: user?.id || null,
-        reviewed_at: new Date().toISOString()
-      }).eq("id", id);
-      loadAdminRequests();
-    };
-
-    document.getElementById("adminServiceForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("adminServiceStatus");
-      const id = document.getElementById("adminServiceId").value;
-      const payload = {
-        label: document.getElementById("adminServiceLabel").value.trim().toUpperCase(),
-        slug: document.getElementById("adminServiceSlug").value.trim().toLowerCase().replace(/\s+/g, "_"),
-        city: document.getElementById("adminServiceCity").value.trim() || "Parakou",
-        description: document.getElementById("adminServiceDesc").value.trim(),
-        is_active: true
-      };
-
-      const res = id
-        ? await sb.from("services").update(payload).eq("id", id)
-        : await sb.from("services").insert(payload);
-
-      if (res.error) return setNotice(statusEl, res.error.message, "err");
-      setNotice(statusEl, "Service enregistré.", "ok");
-      document.getElementById("adminServiceForm").reset();
-      document.getElementById("adminServiceId").value = "";
-      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
-    });
-
-    document.getElementById("resetServiceFormBtn")?.addEventListener("click", () => {
-      document.getElementById("adminServiceForm").reset();
-      document.getElementById("adminServiceId").value = "";
-    });
-
-    const subModal = document.getElementById("subscriptionModal");
-    document.getElementById("openSubscriptionBtn")?.addEventListener("click", () => {
-      subModal.classList.remove("hidden");
-    });
-    document.getElementById("closeSubModalBtn")?.addEventListener("click", () => {
-      subModal.classList.add("hidden");
-    });
-    document.querySelectorAll(".select-plan-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const plan = btn.dataset.plan;
-        document.getElementById("selectedSubPlan").value = plan;
-        document.querySelectorAll(".plan-card").forEach((card) => {
-          card.classList.toggle("selected", card.dataset.plan === plan);
-        });
-        document.querySelectorAll(".select-plan-btn").forEach((b) => {
-          b.classList.toggle("btn-gold", b.dataset.plan === plan);
-        });
-      });
-    });
-    document.getElementById("subscriptionForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("subStatus");
-      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
-
-      const planId = document.getElementById("selectedSubPlan").value;
-      const method = document.getElementById("subPaymentMethod").value;
-      const ref = document.getElementById("subPaymentRef").value.trim();
-      const proofFile = document.getElementById("subProofFile").files[0];
-
-      let proofPath = null;
-      try {
-        if (proofFile) proofPath = await uploadUserMedia("paymentProofs", proofFile, "sub-proof");
-      } catch (_) {}
-
-      const { error } = await sb.from("contact_unlock_requests").insert({
-        client_id: currentUser.id,
-        target_profile_id: currentUser.id,
-        plan_id: planId,
-        payment_method: method,
-        payment_reference: ref,
-        note: proofPath ? `proof:${proofPath}` : "abonnement",
-        status: "pending"
-      });
-      if (error) return setNotice(statusEl, error.message, "err");
-      setNotice(statusEl, "Demande d'abonnement envoyée à l'administrateur.", "ok");
-    });
-
-    document.querySelectorAll(".password-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        if (!input) return;
-        const isHidden = input.type === "password";
-        input.type = isHidden ? "text" : "password";
-        btn.textContent = isHidden ? "Masquer" : "Afficher";
-      });
-    });
-
-    const legalModal = document.getElementById("legalModal");
-    document.querySelectorAll("[data-legal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const spec = LEGAL_TEXTS[btn.dataset.legal];
-        if (!spec) return;
-        document.getElementById("legalTitle").textContent = spec.title;
-        document.getElementById("legalContent").innerHTML = spec.html;
-        legalModal.classList.remove("hidden");
-      });
-    });
-    document.getElementById("closeLegalModalBtn").addEventListener("click", () => {
-      legalModal.classList.add("hidden");
-    });
-
-    let clickTimes = [];
-    document.getElementById("brandTrigger").addEventListener("click", () => {
-      const now = Date.now();
-      clickTimes = clickTimes.filter((t) => now - t < 3000);
-      clickTimes.push(now);
-      if (clickTimes.length >= 5) {
-        clickTimes = [];
-        document.getElementById("adminModal").classList.remove("hidden");
-      }
-    });
-
-    document.getElementById("adminFooterLink").addEventListener("click", (e) => {
-      e.preventDefault();
-      document.getElementById("adminModal").classList.remove("hidden");
-    });
-
-    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
-      document.getElementById("adminModal").classList.add("hidden");
-    });
-
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("adminModalStatus");
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        setNotice(statusEl, error.message, "err");
-        return;
-      }
-      currentUser = data.user;
-      document.getElementById("adminModal").classList.add("hidden");
-      showView("admin");
-    });
-
-    document.getElementById("exitAdminBtn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      currentUser = null;
-      await renderMemberState();
-      showView("home");
-    });
-
-    document.getElementById("adminRoleFilter").addEventListener("change", loadAdminAccounts);
+    window.updateAccountStatus = async (id, account_status) => { const { error } = await sb.from("profiles").update({ account_status }).eq("id", id); if (error) alert(error.message); else loadAdminAccounts(); };
+    window.deleteAccountProfile = async (id) => { if (!confirm("Supprimer ce profil ?")) return; const { error } = await sb.from("profiles").delete().eq("id", id); if (error) alert(error.message); else loadAdminAccounts(); };
+    window.toggleAdminService = async (id, is_active) => { const { error } = await sb.from("services").update({ is_active }).eq("id", id); if (error) alert(error.message); else { await loadAdminServices(); await loadServicesCatalog(); } };
+    window.deleteAdminService = async (id) => { if (!confirm("Supprimer ce service ?")) return; const { error } = await sb.from("services").delete().eq("id", id); if (error) alert(error.message); else { await loadAdminServices(); await loadServicesCatalog(); } };
+    window.updateBookingStatus = async (id, status) => { const { error } = await sb.from("bookings").update({ status }).eq("id", id); if (error) alert(error.message); else loadAdminBookings(); };
+    window.reviewRequest = async (id, status) => { const { data: { user } } = await sb.auth.getUser(); await sb.from("contact_unlock_requests").update({ status, reviewed_by: user?.id || null, reviewed_at: new Date().toISOString() }).eq("id", id); loadAdminRequests(); };
 
     const tabLoginBtn = document.getElementById("tabLoginBtn");
     const tabSignupBtn = document.getElementById("tabSignupBtn");
@@ -1624,90 +1165,14 @@
 
     tabLoginBtn.addEventListener("click", () => switchAuthTab("login"));
     tabSignupBtn.addEventListener("click", () => switchAuthTab("signup"));
-
-    document.getElementById("homeLoginBtn").addEventListener("click", () => {
-      showView("member");
-      switchAuthTab("login");
-    });
-
-    document.getElementById("homeSignupBtn").addEventListener("click", () => {
-      showView("member");
-      switchAuthTab("signup");
-    });
-
-    document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("loginStatus");
-      const email = document.getElementById("loginEmail").value.trim();
-      if (!email) {
-        return setNotice(statusEl, "Saisissez votre adresse e-mail ci-dessus puis cliquez à nouveau.", "err");
-      }
-      const { error } = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin
-      });
-      if (error) return setNotice(statusEl, error.message, "err");
-      setNotice(statusEl, "E-mail de réinitialisation envoyé (vérifiez aussi vos spams).", "ok");
-    });
-
-    async function renderMemberState() {
-      const guestCard = document.getElementById("authGuestCard");
-      const dashCard = document.getElementById("memberDashboardCard");
-      const clientsPanel = document.getElementById("otherClientsPanel");
-
-      if (!currentUser) {
-        guestCard.classList.remove("hidden");
-        dashCard.classList.add("hidden");
-        clientsPanel.classList.add("hidden");
-        return;
-      }
-
-      guestCard.classList.add("hidden");
-      dashCard.classList.remove("hidden");
-
-      let { data: profile, error } = await sb
-        .from("profiles")
-        .select("display_name, city, role, account_status, avatar_path")
-        .eq("id", currentUser.id)
-        .single();
-
-      if (error && String(error.message || "").toLowerCase().includes("city")) {
-        ({ data: profile } = await sb
-          .from("profiles")
-          .select("display_name, role, account_status, avatar_path")
-          .eq("id", currentUser.id)
-          .single());
-      }
-
-      const fallbackName = currentUser.email ? currentUser.email.split("@")[0] : "Membre";
-      const cityLabel = profile?.city || activeCity;
-      document.getElementById("memberUsername").textContent = profile?.display_name || fallbackName;
-      document.getElementById("memberRoleBadge").textContent =
-        `${ROLE_LABELS[profile?.role] || profile?.role || "Client"} • ${cityLabel} • ${profile?.account_status || "pending"}`;
-
-      const avatarImg = document.getElementById("memberAvatarImg");
-      if (profile?.avatar_path) {
-        const signed = await resolveMediaUrl("avatar", profile.avatar_path, 3600);
-        if (signed) {
-          avatarImg.src = signed;
-          avatarImg.style.visibility = "visible";
-        } else {
-          avatarImg.removeAttribute("src");
-        }
-      } else {
-        avatarImg.removeAttribute("src");
-      }
-
-      await loadOtherClients();
-    }
+    document.getElementById("homeLoginBtn").addEventListener("click", () => { showView("member"); switchAuthTab("login"); });
+    document.getElementById("homeSignupBtn").addEventListener("click", () => { showView("member"); switchAuthTab("signup"); });
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("loginStatus");
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
       if (error) return setNotice(statusEl, error.message, "err");
-
       currentUser = data.user;
       statusEl.classList.add("hidden");
       await renderMemberState();
@@ -1717,105 +1182,77 @@
     signupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("signupStatus");
-      const username = document.getElementById("signupUsername").value.trim();
-      const city = document.getElementById("signupCity").value;
+      const birthDate = document.getElementById("signupBirthDate").value;
+      if (!isAtLeast18(birthDate)) return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
+
       const email = document.getElementById("signupEmail").value.trim();
       const password = document.getElementById("signupPassword").value;
+      const username = document.getElementById("signupUsername").value.trim();
+      const city = document.getElementById("signupCity").value;
       const role = document.getElementById("signupRole").value;
       const serviceType = document.getElementById("signupServiceType").value;
-      const birthDate = document.getElementById("signupBirthDate").value;
       const whatsapp = document.getElementById("signupWhatsapp").value.trim();
 
-      if (!isAtLeast18(birthDate)) {
-        return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
-      }
-
-      activeCity = city;
-      document.getElementById("citySelect").value = city;
-      document.getElementById("heroCity").textContent = city;
-      renderServices();
-
-      let { data, error } = await sb.auth.signUp({ email, password });
+      const { data, error } = await sb.auth.signUp({ email, password });
       if (error) return setNotice(statusEl, error.message, "err");
 
       let user = data.user;
       let session = data.session;
-
       if (user && !session) {
         const signInRes = await sb.auth.signInWithPassword({ email, password });
-        if (!signInRes.error && signInRes.data?.session) {
-          session = signInRes.data.session;
-          user = signInRes.data.user;
-        }
+        if (!signInRes.error && signInRes.data?.session) { session = signInRes.data.session; user = signInRes.data.user; }
+      }
+      if (!user || !session) return setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous.", "ok");
+
+      currentUser = user;
+      let avatarPath = null;
+      let fullPath = null;
+      try {
+        const avFile = document.getElementById("signupAvatarFile").files[0];
+        const fullFile = document.getElementById("signupFullPhotoFile").files[0];
+        if (avFile) avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
+        if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
+      } catch (upErr) {
+        return setNotice(statusEl, `Erreur d'envoi photo : ${upErr.message}`, "err");
       }
 
-      if (user && session) {
-        currentUser = user;
-        let avatarPath = null;
-        let fullPath = null;
-        try {
-          const avFile = document.getElementById("signupAvatarFile").files[0];
-          const fullFile = document.getElementById("signupFullPhotoFile").files[0];
-          if (avFile) avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
-          if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
-        } catch (_) {}
+      const { error: upErr } = await sb.from("profiles").upsert({
+        id: user.id,
+        display_name: username || email.split("@")[0],
+        city,
+        role,
+        service_type: serviceType,
+        birth_date: birthDate,
+        gender: role === "escorte_homme" ? "homme" : "femme",
+        avatar_path: avatarPath,
+        full_photo_path: fullPath,
+        account_status: "pending"
+      }, { onConflict: "id" });
 
-        const basePayload = {
-          id: user.id,
-          display_name: username || email.split("@")[0],
-          role,
-          service_type: serviceType,
-          birth_date: birthDate,
-          gender: role === "escorte_homme" ? "homme" : "femme",
-          avatar_path: avatarPath,
-          full_photo_path: fullPath,
-          account_status: "pending"
-        };
-
-        const { error: upErr } = await sb
-          .from("profiles")
-          .upsert({ ...basePayload, city }, { onConflict: "id" });
-
-        if (upErr && String(upErr.message || "").toLowerCase().includes("profiles_adult_check")) {
-          return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
-        }
-
-        if (upErr && String(upErr.message || "").toLowerCase().includes("city")) {
-          const { error: fbErr } = await sb.from("profiles").upsert(basePayload, { onConflict: "id" });
-          if (fbErr && String(fbErr.message || "").toLowerCase().includes("profiles_adult_check")) {
-            return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
-          }
-        }
-
-        if (whatsapp) {
-          await sb.from("profile_contacts").upsert(
-            { profile_id: user.id, whatsapp_number: whatsapp },
-            { onConflict: "profile_id" }
-          );
-        }
-
-        setNotice(statusEl, `Bienvenue ${username || email.split("@")[0]} (${city}) !`, "ok");
-        await renderMemberState();
-        await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36)]);
-        showView("profiles");
-        return;
+      if (upErr) {
+        const msg = String(upErr.message || "").toLowerCase().includes("profiles_adult_check")
+          ? "Inscription refusée : vous devez avoir au moins 18 ans."
+          : upErr.message;
+        return setNotice(statusEl, msg, "err");
       }
 
-      setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous.", "ok");
+      if (whatsapp) {
+        await sb.from("profile_contacts").upsert({ profile_id: user.id, whatsapp_number: whatsapp }, { onConflict: "profile_id" });
+      }
+
+      setNotice(statusEl, `Bienvenue ${username} (${city}) !`, "ok");
+      await renderMemberState();
+      await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36)]);
+      showView("profiles");
     });
 
     document.getElementById("saveAvatarBtn").addEventListener("click", async () => {
       const statusEl = document.getElementById("memberStatus");
       const file = document.getElementById("updateAvatarInput").files[0];
       if (!file) return setNotice(statusEl, "Choisissez d'abord une image.", "err");
-
       try {
         const newPath = await uploadUserMedia("avatar", file, "avatar");
-        const { error } = await sb
-          .from("profiles")
-          .update({ avatar_path: newPath })
-          .eq("id", currentUser.id);
-
+        const { error } = await sb.from("profiles").update({ avatar_path: newPath }).eq("id", currentUser.id);
         if (error) return setNotice(statusEl, error.message, "err");
         setNotice(statusEl, "Photo de profil mise à jour !", "ok");
         await renderMemberState();
@@ -1824,49 +1261,117 @@
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      currentUser = null;
-      await renderMemberState();
-      showView("home");
+    document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("loginStatus");
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) return setNotice(statusEl, "Saisissez votre adresse e-mail.", "err");
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+      if (error) return setNotice(statusEl, error.message, "err");
+      setNotice(statusEl, "E-mail de réinitialisation envoyé.", "ok");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
+    document.getElementById("exitAdminBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminModalStatus");
+      const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("adminEmail").value.trim(), password: document.getElementById("adminPassword").value });
+      if (error) return setNotice(statusEl, error.message, "err");
+      const { data: adminProfile } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
+      if (adminProfile?.role !== "admin") {
+        await sb.auth.signOut();
+        return setNotice(statusEl, "Accès refusé : ce compte n'a pas le rôle administrateur.", "err");
+      }
+      currentUser = data.user;
+      document.getElementById("adminModal").classList.add("hidden");
+      showView("admin");
+    });
+
+    document.getElementById("adminServiceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminServiceStatus");
+      const { error } = await sb.from("services").insert({
+        label: document.getElementById("adminServiceLabel").value.trim().toUpperCase(),
+        slug: document.getElementById("adminServiceSlug").value.trim().toLowerCase().replace(/\s+/g, "_"),
+        city: document.getElementById("adminServiceCity").value.trim() || "Parakou",
+        description: document.getElementById("adminServiceDesc").value.trim(),
+        is_active: true
+      });
+      if (error) return setNotice(statusEl, error.message, "err");
+      document.getElementById("adminServiceForm").reset();
+      setNotice(statusEl, "Service enregistré.", "ok");
+      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
     });
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("bookingStatus");
       if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
-      const { error } = await sb.from("bookings").insert({
-        client_id: currentUser.id,
-        service_type: document.getElementById("serviceType").value,
-        booking_date: document.getElementById("bookingDate").value,
-        time_slot: document.getElementById("timeSlot").value,
-        status: "pending"
-      });
+      const { error } = await sb.from("bookings").insert({ client_id: currentUser.id, service_type: document.getElementById("serviceType").value, booking_date: document.getElementById("bookingDate").value, time_slot: document.getElementById("timeSlot").value, status: "pending" });
       if (error) return setNotice(statusEl, error.message, "err");
       setNotice(statusEl, "Réservation envoyée.", "ok");
+    });
+
+    document.getElementById("subscriptionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("subStatus");
+      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
+      let proofPath = null;
+      const proofFile = document.getElementById("subProofFile").files[0];
+      if (proofFile) {
+        try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "sub-proof"); }
+        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${upErr.message}`, "err"); }
+      }
+      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: currentUser.id, target_profile_id: currentUser.id, plan_id: document.getElementById("selectedSubPlan").value, payment_method: document.getElementById("subPaymentMethod").value, payment_reference: document.getElementById("subPaymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : "abonnement", status: "pending" });
+      if (error) return setNotice(statusEl, error.message, "err");
+      setNotice(statusEl, "Demande d'abonnement envoyée à l'administrateur.", "ok");
     });
 
     document.getElementById("unlockForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("unlockStatus");
       if (!currentUser) return setNotice(statusEl, "Connexion requise.", "err");
-      const proofPath = await uploadUserMedia("paymentProofs", document.getElementById("proofFile").files[0], "proof");
-      const { error } = await sb.from("contact_unlock_requests").insert({
-        client_id: currentUser.id,
-        target_profile_id: document.getElementById("unlockTargetId").value,
-        plan_id: document.getElementById("unlockPlan").value,
-        payment_method: document.getElementById("paymentMethod").value,
-        payment_reference: document.getElementById("paymentRef").value.trim(),
-        note: proofPath ? `proof:${proofPath}` : null,
-        status: "pending"
-      });
+      let proofPath = null;
+      const proofFile = document.getElementById("proofFile").files[0];
+      if (proofFile) {
+        try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "proof"); }
+        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${upErr.message}`, "err"); }
+      }
+      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: currentUser.id, target_profile_id: document.getElementById("unlockTargetId").value, plan_id: document.getElementById("unlockPlan").value, payment_method: document.getElementById("paymentMethod").value, payment_reference: document.getElementById("paymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : null, status: "pending" });
       if (error) return setNotice(statusEl, error.message, "err");
       setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
     });
 
-    document.querySelectorAll("[data-go]").forEach((btn) => {
-      btn.addEventListener("click", () => showView(btn.dataset.go));
-    });
+    document.querySelectorAll(".select-plan-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      document.getElementById("selectedSubPlan").value = plan;
+      document.querySelectorAll(".plan-card").forEach((c) => c.classList.toggle("selected", c.dataset.plan === plan));
+      document.querySelectorAll(".select-plan-btn").forEach((b) => b.classList.toggle("btn-gold", b.dataset.plan === plan));
+    }));
+
+    document.getElementById("openSubscriptionBtn").addEventListener("click", openSubscriptionModal);
+    document.getElementById("closeSubModalBtn").addEventListener("click", () => document.getElementById("subscriptionModal").classList.add("hidden"));
+    document.getElementById("adminFooterLink").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("adminModal").classList.remove("hidden"); });
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("hidden"));
+    document.getElementById("adminRoleFilter").addEventListener("change", loadAdminAccounts);
+    document.getElementById("resetServiceFormBtn").addEventListener("click", () => document.getElementById("adminServiceForm").reset());
+
+    document.querySelectorAll(".password-toggle").forEach((btn) => btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "Masquer" : "Afficher";
+    }));
+
+    document.querySelectorAll("[data-legal]").forEach((btn) => btn.addEventListener("click", () => {
+      const spec = LEGAL_TEXTS[btn.dataset.legal];
+      document.getElementById("legalTitle").textContent = spec.title;
+      document.getElementById("legalContent").innerHTML = spec.html;
+      document.getElementById("legalModal").classList.remove("hidden");
+    }));
+    document.getElementById("closeLegalModalBtn").addEventListener("click", () => document.getElementById("legalModal").classList.add("hidden"));
+    document.querySelectorAll("[data-go]").forEach((btn) => btn.addEventListener("click", () => showView(btn.dataset.go)));
 
     document.getElementById("citySelect").addEventListener("change", async (e) => {
       activeCity = e.target.value;
@@ -1876,52 +1381,13 @@
       await loadProfiles("featuredProfilesGrid", 6);
     });
 
-    window.addEventListener("hashchange", () => {
-      if (isAdminLinkRequested()) {
-        document.getElementById("adminModal").classList.remove("hidden");
-      }
+    let clickTimes = [];
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      const now = Date.now();
+      clickTimes = clickTimes.filter((t) => now - t < 3000);
+      clickTimes.push(now);
+      if (clickTimes.length >= 5) { clickTimes = []; document.getElementById("adminModal").classList.remove("hidden"); }
     });
-
-    let deferredInstallPrompt = null;
-    const installAppBtn = document.getElementById("installAppBtn");
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-
-    if (isStandalone && installAppBtn) {
-      installAppBtn.classList.add("hidden");
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (installAppBtn && !isStandalone) installAppBtn.classList.remove("hidden");
-    });
-
-    installAppBtn?.addEventListener("click", async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installAppBtn.classList.add("hidden");
-        return;
-      }
-      if (isIos) {
-        alert("Sur iPhone/iPad (Safari) : appuyez sur Partager puis « Sur l'écran d'accueil ».");
-        return;
-      }
-      alert("Ouvrez le menu de votre navigateur puis sélectionnez « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      installAppBtn?.classList.add("hidden");
-    });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
-      });
-    }
 
     (async () => {
       await loadServicesCatalog();
@@ -1929,9 +1395,7 @@
       currentUser = session?.user || null;
       await renderMemberState();
       await loadProfiles("featuredProfilesGrid", 6);
-      if (isAdminLinkRequested()) {
-        document.getElementById("adminModal").classList.remove("hidden");
-      }
+      if (location.hash === "#admin") document.getElementById("adminModal").classList.remove("hidden");
     })();
   </script>
 </body>
