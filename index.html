@@ -269,6 +269,7 @@
     }
 
     .card-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
+    .service-title { text-transform: uppercase; letter-spacing: 0.04em; }
     .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
 
     .panel {
@@ -287,6 +288,34 @@
       margin-bottom: 14px;
       font-size: 13px;
       line-height: 1.55;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .plan-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
     }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
@@ -355,7 +384,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 85vh;
       overflow-y: auto;
       background: var(--surface);
@@ -451,7 +480,8 @@
             Escortes &amp; Bizzi Girls avec mise en relation sécurisée par l'administrateur.
           </p>
           <div class="cta-row">
-            <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER UN SERVICE</button>
+            <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
+            <button type="button" class="btn btn-reserve" id="openSubscriptionBtn">ABONNEMENT</button>
             <button type="button" class="btn" data-go="profiles">Voir les profils</button>
             <button type="button" class="btn" id="homeLoginBtn">Se connecter</button>
             <button type="button" class="btn btn-gold" id="homeSignupBtn">Créer un compte</button>
@@ -462,7 +492,7 @@
 
         <div class="section-head">
           <div>
-            <h2>Nos Services</h2>
+            <h2 class="uppercase-heading">NOS SERVICES</h2>
             <p class="section-sub">Disponibles sur 3 créneaux : La matinée, L'après-midi, La soirée/nuit</p>
           </div>
         </div>
@@ -510,17 +540,16 @@
         <div class="section-head">
           <div>
             <h2>Profils &amp; Membres</h2>
-            <p class="section-sub">Clients inscrits : photos complètes visibles sans numéro. Mise en contact : 1 000 FCFA.</p>
+            <p class="section-sub">Voyez le service de chaque fille et cliquez sur « Entrer en contact » pour joindre directement l'administrateur.</p>
           </div>
         </div>
         <div id="profilesGrid" class="grid"></div>
 
         <div id="unlockPanel" class="panel hidden">
-          <h3>Mise en contact (1 000 FCFA)</h3>
+          <h3>Suivi de mise en contact (1 000 FCFA)</h3>
           <div class="payment-box">
             <div><strong>Numéro de paiement :</strong> 0166434549</div>
-            <div><strong>Nom bénéficiaire :</strong> Dossa Charle</div>
-            <div><strong>WhatsApp :</strong> <a class="link-btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">Contacter Dossa Charle sur WhatsApp</a></div>
+            <div><strong>WhatsApp Administrateur :</strong> <a class="link-btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">Contacter l'administrateur sur WhatsApp (0166434549)</a></div>
           </div>
           <form id="unlockForm">
             <input type="hidden" id="unlockTargetId" />
@@ -627,7 +656,7 @@
             </div>
             <div class="field">
               <label for="signupWhatsapp">Numéro WhatsApp (protégé)</label>
-              <input id="signupWhatsapp" type="tel" placeholder="+229 01 66 43 45 49" />
+              <input id="signupWhatsapp" type="tel" placeholder="Votre numéro WhatsApp" />
             </div>
             <div class="field">
               <label for="signupAvatarFile">Photo de profil (bucket Avatar)</label>
@@ -731,7 +760,7 @@
 
           <div class="section-head">
             <div>
-              <h3>3. Gestion des services</h3>
+              <h3 class="uppercase-heading">3. GESTION DES SERVICES</h3>
               <p class="section-sub">Ajouter, modifier, activer/désactiver ou supprimer les services du site</p>
             </div>
           </div>
@@ -741,7 +770,7 @@
             <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
               <div class="field" style="margin:0">
                 <label for="adminServiceLabel">Nom du service</label>
-                <input id="adminServiceLabel" type="text" required placeholder="Ex: Suite VIP" />
+                <input id="adminServiceLabel" type="text" required placeholder="Ex: SUITE VIP" />
               </div>
               <div class="field" style="margin:0">
                 <label for="adminServiceSlug">Code (slug)</label>
@@ -767,7 +796,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Service</th>
+                  <th>SERVICE</th>
                   <th>Ville</th>
                   <th>État</th>
                   <th>Actions</th>
@@ -782,7 +811,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Service</th>
+                  <th>SERVICE</th>
                   <th>Date</th>
                   <th>Créneau</th>
                   <th>Statut</th>
@@ -797,13 +826,72 @@
     </main>
 
     <footer class="site-footer">
-      <div>Bénin, département du Borgou, commune de Parakou • Paiement &amp; WhatsApp : 0166434549 (Dossa Charle)</div>
+      <div>Bénin, département du Borgou, commune de Parakou • Paiement &amp; WhatsApp : 0166434549</div>
       <div class="footer-links">
         <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
         <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
         <a class="link-btn" href="#admin" id="adminFooterLink">Admin</a>
       </div>
     </footer>
+  </div>
+
+  <!-- MODALE ABONNEMENT -->
+  <div id="subscriptionModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 class="uppercase-heading" style="margin-top:0; color:var(--gold);">ABONNEMENTS EXCELLENCE HOUSE</h3>
+      <p class="section-sub" style="margin-bottom:14px;">
+        Choisissez votre formule puis envoyez votre référence de paiement sur le <strong>0166434549</strong>.
+      </p>
+
+      <div class="plans-grid">
+        <div class="plan-card selected" data-plan="abonnement_hebdomadaire">
+          <strong>HEBDOMADAIRE</strong>
+          <div class="plan-price">3 500 FCFA</div>
+          <div class="card-meta" style="margin:0;">Accès 7 jours • Réservations prioritaires</div>
+          <button type="button" class="btn btn-sm btn-gold select-plan-btn" data-plan="abonnement_hebdomadaire">Choisir</button>
+        </div>
+
+        <div class="plan-card" data-plan="abonnement_mensuel">
+          <strong>MENSUEL</strong>
+          <div class="plan-price">10 000 FCFA</div>
+          <div class="card-meta" style="margin:0;">Accès 30 jours • Avantages membres</div>
+          <button type="button" class="btn btn-sm select-plan-btn" data-plan="abonnement_mensuel">Choisir</button>
+        </div>
+
+        <div class="plan-card" data-plan="abonnement_annuel">
+          <strong>ANNUEL</strong>
+          <div class="plan-price">80 000 FCFA</div>
+          <div class="card-meta" style="margin:0;">Accès 365 jours • Tarif VIP complet</div>
+          <button type="button" class="btn btn-sm select-plan-btn" data-plan="abonnement_annuel">Choisir</button>
+        </div>
+      </div>
+
+      <form id="subscriptionForm">
+        <input type="hidden" id="selectedSubPlan" value="abonnement_hebdomadaire" />
+        <div class="field">
+          <label for="subPaymentMethod">Moyen de paiement</label>
+          <select id="subPaymentMethod">
+            <option value="MTN MoMo">MTN MoMo</option>
+            <option value="Celtiis Cash">Celtiis Cash</option>
+            <option value="Sebpay">Sebpay</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="subPaymentRef">Référence transaction (paiement au 0166434549)</label>
+          <input id="subPaymentRef" type="text" required placeholder="Ex: ABO-2026-01" />
+        </div>
+        <div class="field">
+          <label for="subProofFile">Preuve de paiement (optionnel)</label>
+          <input id="subProofFile" type="file" accept="image/*" />
+        </div>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold">Valider ma demande d'abonnement</button>
+          <a class="btn" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">Confirmer sur WhatsApp</a>
+          <button type="button" id="closeSubModalBtn" class="btn">Fermer</button>
+        </div>
+        <div id="subStatus" class="notice hidden"></div>
+      </form>
+    </div>
   </div>
 
   <!-- MODALE ADMIN -->
@@ -857,7 +945,6 @@
 
     const PAYMENT_INFO = {
       phone: "0166434549",
-      holder: "Dossa Charle",
       whatsappUrl: "https://wa.me/2290166434549",
       address: "Bénin, département du Borgou, commune de Parakou"
     };
@@ -869,12 +956,12 @@
     };
 
     const DEFAULT_SERVICES = [
-      { id: "appartement_meuble", slug: "appartement_meuble", label: "Appartement meublé", description: "Séjours courts discrets", city: "Parakou", is_active: true },
-      { id: "table_boisson", slug: "table_boisson", label: "Table de boissons", description: "Salon & bar privé", city: "Parakou", is_active: true },
-      { id: "massage", slug: "massage", label: "Massage", description: "Détente sur rendez-vous", city: "Parakou", is_active: true },
-      { id: "escorte_fille", slug: "escorte_fille", label: "Escorte Femme", description: "Profils vérifiés", city: "Parakou", is_active: true },
-      { id: "escorte_homme", slug: "escorte_homme", label: "Escorte Homme", description: "Profils vérifiés", city: "Parakou", is_active: true },
-      { id: "bizzi_girl", slug: "bizzi_girl", label: "Bizzi Girl", description: "Mise en relation encadrée", city: "Parakou", is_active: true }
+      { id: "appartement_meuble", slug: "appartement_meuble", label: "APPARTEMENT MEUBLÉ", description: "Séjours courts discrets", city: "Parakou", is_active: true },
+      { id: "table_boisson", slug: "table_boisson", label: "TABLE DE BOISSONS", description: "Salon & bar privé", city: "Parakou", is_active: true },
+      { id: "massage", slug: "massage", label: "MASSAGE", description: "Détente sur rendez-vous", city: "Parakou", is_active: true },
+      { id: "escorte_fille", slug: "escorte_fille", label: "ESCORTE FEMME", description: "Profils vérifiés", city: "Parakou", is_active: true },
+      { id: "escorte_homme", slug: "escorte_homme", label: "ESCORTE HOMME", description: "Profils vérifiés", city: "Parakou", is_active: true },
+      { id: "bizzi_girl", slug: "bizzi_girl", label: "BIZZI GIRL", description: "Mise en relation encadrée", city: "Parakou", is_active: true }
     ];
 
     const ROLE_LABELS = {
@@ -891,11 +978,11 @@
         title: "Conditions d'utilisation",
         html: `
           <h4>1. Adresse et contact</h4>
-          <p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement et WhatsApp : ${PAYMENT_INFO.phone} (${PAYMENT_INFO.holder}).</p>
+          <p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement et WhatsApp : ${PAYMENT_INFO.phone}.</p>
           <h4>2. Accès réservé aux majeurs</h4>
           <p>L'utilisation d'EXCELLENCE HOUSE est strictement réservée aux personnes majeures (18 ans et plus).</p>
-          <h4>3. Services et mise en relation</h4>
-          <p>La plateforme propose la réservation d'appartements meublés, tables de boissons, massages et la mise en relation encadrée. La mise en contact avec les filles est proposée à 1 000 FCFA, soumise à validation administrative.</p>
+          <h4>3. Services et abonnements</h4>
+          <p>La plateforme propose la réservation de services, la mise en contact (1 000 FCFA) et des abonnements hebdomadaire (3 500 FCFA), mensuel (10 000 FCFA) et annuel (80 000 FCFA), soumis à validation administrative.</p>
           <h4>4. Comportement et modération</h4>
           <p>Tout abus, usurpation d'identité ou fausse preuve de paiement entraîne la suspension immédiate du compte.</p>
         `
@@ -908,7 +995,7 @@
           <h4>2. Stockage sécurisé</h4>
           <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans des buckets privés protégés par politiques RLS.</p>
           <h4>3. Droits de l'utilisateur</h4>
-          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou contacter ${PAYMENT_INFO.holder} (${PAYMENT_INFO.phone}) pour toute demande.</p>
+          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou contacter le support WhatsApp (${PAYMENT_INFO.phone}).</p>
         `
       }
     };
@@ -928,6 +1015,31 @@
       el.classList.remove("hidden");
     }
 
+    function buildAdminContactUrl(profile, serviceLabel) {
+      const girlName = profile.display_name || "Profil membre";
+      const city = profile.city || activeCity;
+      const text = encodeURIComponent(
+        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${girlName} (${serviceLabel} - ${city}).`
+      );
+      return `${PAYMENT_INFO.whatsappUrl}?text=${text}`;
+    }
+
+    window.contactAdminForProfile = function(profileId, encodedName, encodedService, encodedCity) {
+      const name = decodeURIComponent(encodedName || "Profil membre");
+      const service = decodeURIComponent(encodedService || "ESCORTE FEMME");
+      const city = decodeURIComponent(encodedCity || activeCity);
+
+      const targetInput = document.getElementById("unlockTargetId");
+      const panel = document.getElementById("unlockPanel");
+      if (targetInput && panel) {
+        targetInput.value = profileId;
+        panel.classList.remove("hidden");
+      }
+
+      const url = buildAdminContactUrl({ display_name: name, city }, service);
+      window.open(url, "_blank", "noopener,noreferrer");
+    };
+
     function showView(name) {
       ["home", "services", "profiles", "member", "admin"].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
@@ -943,7 +1055,7 @@
     function renderServices() {
       const html = servicesCache.map((s) => `
         <div class="card">
-          <div class="card-title">${s.label}</div>
+          <div class="card-title service-title">${String(s.label || "").toUpperCase()}</div>
           <div class="card-meta">${s.description || ""} • ${s.city || activeCity}</div>
           <button type="button" class="btn btn-reserve" data-go="services">RÉSERVER</button>
         </div>
@@ -969,7 +1081,7 @@
       const selectEl = document.getElementById("serviceType");
       if (selectEl) {
         selectEl.innerHTML = servicesCache
-          .map((s) => `<option value="${s.slug || s.id}">${s.label}</option>`)
+          .map((s) => `<option value="${s.slug || s.id}">${String(s.label || "").toUpperCase()}</option>`)
           .join("");
       }
       renderServices();
@@ -1022,11 +1134,19 @@
         return;
       }
 
-      const { data, error } = await sb
+      let { data, error } = await sb
         .from("profiles")
-        .select("id, display_name, role, account_status, full_photo_path, avatar_path")
+        .select("id, display_name, city, role, service_type, account_status, full_photo_path, avatar_path")
         .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme", "client"])
         .limit(36);
+
+      if (error && String(error.message || "").toLowerCase().includes("service_type")) {
+        ({ data, error } = await sb
+          .from("profiles")
+          .select("id, display_name, role, account_status, full_photo_path, avatar_path")
+          .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme", "client"])
+          .limit(36));
+      }
 
       if (error || !data || !data.length) {
         container.innerHTML = renderBlurredTeaserCards(4);
@@ -1039,20 +1159,24 @@
           (p.avatar_path && await getSignedMediaUrl("avatar", p.avatar_path, 600)) ||
           null;
 
+        const serviceLabel = String(
+          p.service_type || ROLE_LABELS[p.role] || p.role || "SERVICE"
+        ).toUpperCase();
+
         const mediaBlock = photoUrl
           ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" />`
-          : `<div class="blurred-media"></div><div class="lock-overlay"><div class="lock-badge">${ROLE_LABELS[p.role] || p.role}</div></div>`;
+          : `<div class="blurred-media"></div><div class="lock-overlay"><div class="lock-badge">${serviceLabel}</div></div>`;
 
-        const canUnlock = p.role === "escorte_fille" || p.role === "bizzi_girl" || p.role === "escorte_homme";
-        const actionBtn = canUnlock
-          ? `<button type="button" class="btn btn-gold" onclick="openUnlock('${p.id}')">Mise en contact — 1 000 FCFA</button>`
+        const isGirlOrEscort = p.role === "escorte_fille" || p.role === "bizzi_girl" || p.role === "escorte_homme";
+        const actionBtn = isGirlOrEscort
+          ? `<button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodeURIComponent(p.display_name || "Profil membre")}','${encodeURIComponent(serviceLabel)}','${encodeURIComponent(p.city || activeCity)}')">Entrer en contact</button>`
           : `<div class="card-meta" style="margin:0">Compte membre</div>`;
 
         return `
           <div class="card">
             ${mediaBlock}
             <div class="card-title">${p.display_name || "Profil membre"} ${p.id === currentUser.id ? "(Vous)" : ""}</div>
-            <div class="card-meta">${ROLE_LABELS[p.role] || p.role} • ${activeCity} • Numéro masqué</div>
+            <div class="card-meta">Service : <strong>${serviceLabel}</strong> • ${p.city || activeCity} • Numéro masqué</div>
             ${actionBtn}
           </div>
         `;
@@ -1102,12 +1226,6 @@
         `;
       }).join("");
     }
-
-    window.openUnlock = function(profileId) {
-      document.getElementById("unlockTargetId").value = profileId;
-      document.getElementById("unlockPanel").classList.remove("hidden");
-      document.getElementById("unlockPanel").scrollIntoView({ behavior: "smooth" });
-    };
 
     async function loadAdminRequests() {
       const tbody = document.getElementById("adminRequestsBody");
@@ -1221,7 +1339,7 @@
 
       tbody.innerHTML = (data || []).map((s) => `
         <tr>
-          <td><strong>${s.label}</strong><div style="color:var(--muted);font-size:11px">${s.slug} — ${s.description || ""}</div></td>
+          <td><strong class="service-title">${String(s.label || "").toUpperCase()}</strong><div style="color:var(--muted);font-size:11px">${s.slug} — ${s.description || ""}</div></td>
           <td>${s.city || "Parakou"}</td>
           <td>${s.is_active ? "Actif" : "Inactif"}</td>
           <td class="actions-cell">
@@ -1250,7 +1368,7 @@
 
       tbody.innerHTML = (data || []).map((b) => `
         <tr>
-          <td>${b.service_type}</td>
+          <td class="service-title">${String(b.service_type || "").toUpperCase()}</td>
           <td>${b.booking_date}</td>
           <td>${b.time_slot}</td>
           <td>${b.status}</td>
@@ -1285,7 +1403,7 @@
       const { data } = await sb.from("services").select("*").eq("id", id).single();
       if (!data) return;
       document.getElementById("adminServiceId").value = data.id;
-      document.getElementById("adminServiceLabel").value = data.label;
+      document.getElementById("adminServiceLabel").value = String(data.label || "").toUpperCase();
       document.getElementById("adminServiceSlug").value = data.slug;
       document.getElementById("adminServiceCity").value = data.city || "Parakou";
       document.getElementById("adminServiceDesc").value = data.description || "";
@@ -1325,7 +1443,7 @@
       const statusEl = document.getElementById("adminServiceStatus");
       const id = document.getElementById("adminServiceId").value;
       const payload = {
-        label: document.getElementById("adminServiceLabel").value.trim(),
+        label: document.getElementById("adminServiceLabel").value.trim().toUpperCase(),
         slug: document.getElementById("adminServiceSlug").value.trim().toLowerCase().replace(/\s+/g, "_"),
         city: document.getElementById("adminServiceCity").value.trim() || "Parakou",
         description: document.getElementById("adminServiceDesc").value.trim(),
@@ -1346,6 +1464,53 @@
     document.getElementById("resetServiceFormBtn")?.addEventListener("click", () => {
       document.getElementById("adminServiceForm").reset();
       document.getElementById("adminServiceId").value = "";
+    });
+
+    const subModal = document.getElementById("subscriptionModal");
+    document.getElementById("openSubscriptionBtn")?.addEventListener("click", () => {
+      subModal.classList.remove("hidden");
+    });
+    document.getElementById("closeSubModalBtn")?.addEventListener("click", () => {
+      subModal.classList.add("hidden");
+    });
+    document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const plan = btn.dataset.plan;
+        document.getElementById("selectedSubPlan").value = plan;
+        document.querySelectorAll(".plan-card").forEach((card) => {
+          card.classList.toggle("selected", card.dataset.plan === plan);
+        });
+        document.querySelectorAll(".select-plan-btn").forEach((b) => {
+          b.classList.toggle("btn-gold", b.dataset.plan === plan);
+        });
+      });
+    });
+    document.getElementById("subscriptionForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("subStatus");
+      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
+
+      const planId = document.getElementById("selectedSubPlan").value;
+      const method = document.getElementById("subPaymentMethod").value;
+      const ref = document.getElementById("subPaymentRef").value.trim();
+      const proofFile = document.getElementById("subProofFile").files[0];
+
+      let proofPath = null;
+      try {
+        if (proofFile) proofPath = await uploadUserMedia("paymentProofs", proofFile, "sub-proof");
+      } catch (_) {}
+
+      const { error } = await sb.from("contact_unlock_requests").insert({
+        client_id: currentUser.id,
+        target_profile_id: currentUser.id,
+        plan_id: planId,
+        payment_method: method,
+        payment_reference: ref,
+        note: proofPath ? `proof:${proofPath}` : "abonnement",
+        status: "pending"
+      });
+      if (error) return setNotice(statusEl, error.message, "err");
+      setNotice(statusEl, "Demande d'abonnement envoyée à l'administrateur.", "ok");
     });
 
     document.querySelectorAll(".password-toggle").forEach((btn) => {
