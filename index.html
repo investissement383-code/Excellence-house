@@ -189,14 +189,9 @@
       border-color: var(--gold);
     }
 
-    .btn-reserve {
+    .btn-reserve, .service-title, .uppercase-heading {
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .uppercase-heading {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .section-head {
@@ -213,7 +208,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
     }
 
@@ -224,52 +219,41 @@
       padding: 14px;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .profile-photo {
       width: 100%;
-      height: 180px;
+      height: 210px;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 10px;
       background: var(--surface-2);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.25);
     }
 
-    .blurred-media {
-      height: 150px;
+    .photo-fallback {
+      width: 100%;
+      height: 210px;
       border-radius: 12px;
-      background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.45), #25222c 65%, #121216);
-      filter: blur(8px);
-      transform: scale(1.06);
-      margin-bottom: 12px;
-    }
-
-    .lock-overlay {
-      position: relative;
-      margin-top: -115px;
-      height: 103px;
+      margin-bottom: 10px;
+      background: linear-gradient(145deg, #241f14, #17171c);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      text-align: center;
-      z-index: 2;
-    }
-
-    .lock-badge {
-      background: rgba(11, 11, 13, 0.88);
-      border: 1px solid var(--border);
       color: var(--gold);
-      padding: 5px 10px;
-      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
+      padding: 12px;
     }
 
     .card-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
-    .service-title { text-transform: uppercase; letter-spacing: 0.04em; }
     .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
 
     .panel {
@@ -476,8 +460,8 @@
           <div class="pill">Bénin • Borgou • <span id="heroCity">Parakou</span></div>
           <h1>L'expérience <span>EXCELLENCE HOUSE</span> à Parakou</h1>
           <p class="lead">
-            Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils vérifiés
-            Escortes &amp; Bizzi Girls avec mise en relation sécurisée par l'administrateur.
+            Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils
+            Escortes &amp; Bizzi Girls avec mise en relation directe avec l'administrateur.
           </p>
           <div class="cta-row">
             <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
@@ -500,15 +484,15 @@
 
         <div class="section-head">
           <div>
-            <h2>Profils en vedette</h2>
-            <p class="section-sub">Photos complètes visibles aux clients inscrits — Numéros WhatsApp protégés</p>
+            <h2 class="uppercase-heading">PROFILS ESCORTES &amp; BIZZI GIRLS</h2>
+            <p class="section-sub">Photos visibles — Cliquez sur « Entrer en contact » pour parler directement à l'administrateur</p>
           </div>
           <button type="button" class="btn" data-go="profiles">Tout voir</button>
         </div>
         <div id="featuredProfilesGrid" class="grid"></div>
       </section>
 
-      <!-- SERVICES / RÉSERVATION (EN MAJUSCULES) -->
+      <!-- SERVICES / RÉSERVATION -->
       <section id="view-services" class="hidden">
         <div class="panel">
           <h2 class="uppercase-heading">RÉSERVER UN SERVICE</h2>
@@ -529,7 +513,10 @@
                 <option value="soiree_nuit">La soirée/nuit</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-gold btn-reserve">ENVOYER LA RÉSERVATION</button>
+            <div class="cta-row">
+              <button type="submit" class="btn btn-gold btn-reserve">ENVOYER LA RÉSERVATION</button>
+              <button type="button" class="btn btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
+            </div>
             <div id="bookingStatus" class="notice hidden"></div>
           </form>
         </div>
@@ -539,8 +526,8 @@
       <section id="view-profiles" class="hidden">
         <div class="section-head">
           <div>
-            <h2>Profils &amp; Membres</h2>
-            <p class="section-sub">Voyez le service de chaque fille et cliquez sur « Entrer en contact » pour joindre directement l'administrateur.</p>
+            <h2 class="uppercase-heading">PROFILS ESCORTES &amp; BIZZI GIRLS</h2>
+            <p class="section-sub">Photos de profil et photos complètes — Contact direct avec l'administrateur (0166434549)</p>
           </div>
         </div>
         <div id="profilesGrid" class="grid"></div>
@@ -583,7 +570,7 @@
         </div>
       </section>
 
-      <!-- MEMBRE (CONNEXION & INSCRIPTION SÉPARÉS) -->
+      <!-- MEMBRE -->
       <section id="view-member" class="hidden">
         <div id="authGuestCard" class="panel">
           <div class="cta-row" style="margin-bottom: 16px;">
@@ -651,12 +638,22 @@
               </select>
             </div>
             <div class="field">
-              <label for="signupBirthDate">Date de naissance (18+)</label>
-              <input id="signupBirthDate" type="date" />
+              <label for="signupServiceType">Service proposé</label>
+              <select id="signupServiceType">
+                <option value="ESCORTE FEMME">ESCORTE FEMME</option>
+                <option value="BIZZI GIRL">BIZZI GIRL</option>
+                <option value="ESCORTE HOMME">ESCORTE HOMME</option>
+                <option value="MASSAGE">MASSAGE</option>
+                <option value="TABLE DE BOISSONS">TABLE DE BOISSONS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="signupBirthDate">Date de naissance (18+ obligatoire)</label>
+              <input id="signupBirthDate" type="date" required />
             </div>
             <div class="field">
               <label for="signupWhatsapp">Numéro WhatsApp (protégé)</label>
-              <input id="signupWhatsapp" type="tel" placeholder="Votre numéro WhatsApp" />
+              <input id="signupWhatsapp" type="tel" placeholder="" autocomplete="off" />
             </div>
             <div class="field">
               <label for="signupAvatarFile">Photo de profil (bucket Avatar)</label>
@@ -966,11 +963,11 @@
 
     const ROLE_LABELS = {
       client: "Client",
-      escorte_fille: "Escorte fille",
-      bizzi_girl: "Bizzi Girl",
-      escorte_homme: "Homme escorte",
-      residence: "Résidence / Bar",
-      admin: "Admin"
+      escorte_fille: "ESCORTE FEMME",
+      bizzi_girl: "BIZZI GIRL",
+      escorte_homme: "ESCORTE HOMME",
+      residence: "RÉSIDENCE / BAR",
+      admin: "ADMIN"
     };
 
     const LEGAL_TEXTS = {
@@ -982,20 +979,16 @@
           <h4>2. Accès réservé aux majeurs</h4>
           <p>L'utilisation d'EXCELLENCE HOUSE est strictement réservée aux personnes majeures (18 ans et plus).</p>
           <h4>3. Services et abonnements</h4>
-          <p>La plateforme propose la réservation de services, la mise en contact (1 000 FCFA) et des abonnements hebdomadaire (3 500 FCFA), mensuel (10 000 FCFA) et annuel (80 000 FCFA), soumis à validation administrative.</p>
-          <h4>4. Comportement et modération</h4>
-          <p>Tout abus, usurpation d'identité ou fausse preuve de paiement entraîne la suspension immédiate du compte.</p>
+          <p>La plateforme propose la réservation de services, la mise en contact et des abonnements hebdomadaire (3 500 FCFA), mensuel (10 000 FCFA) et annuel (80 000 FCFA).</p>
         `
       },
       privacy: {
         title: "Politique de confidentialité",
         html: `
           <h4>1. Protection des contacts</h4>
-          <p>Les numéros WhatsApp ne sont jamais affichés publiquement. Les clients inscrits peuvent consulter les photos complètes des profils sans coordonnées directes.</p>
+          <p>Les numéros WhatsApp ne sont jamais affichés publiquement ; la mise en relation passe directement par l'administrateur.</p>
           <h4>2. Stockage sécurisé</h4>
-          <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans des buckets privés protégés par politiques RLS.</p>
-          <h4>3. Droits de l'utilisateur</h4>
-          <p>Vous pouvez modifier votre photo de profil depuis votre espace membre ou contacter le support WhatsApp (${PAYMENT_INFO.phone}).</p>
+          <p>Les photos (Avatar, photos complètes) et preuves de paiement sont hébergées dans Supabase Storage.</p>
         `
       }
     };
@@ -1003,6 +996,34 @@
     let activeCity = "Parakou";
     let currentUser = null;
     let servicesCache = [...DEFAULT_SERVICES];
+
+    function getMaxAdultBirthDate() {
+      const today = new Date();
+      const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+      return maxDate.toISOString().split("T")[0];
+    }
+
+    function isAtLeast18(birthDateStr) {
+      if (!birthDateStr) return false;
+      const parts = birthDateStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return false;
+      const [year, month, day] = parts;
+      const birth = new Date(year, month - 1, day);
+      if (Number.isNaN(birth.getTime())) return false;
+
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const monthDiff = today.getMonth() - birth.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age >= 18;
+    }
+
+    const signupBirthInput = document.getElementById("signupBirthDate");
+    if (signupBirthInput) {
+      signupBirthInput.max = getMaxAdultBirthDate();
+    }
 
     function isAdminLinkRequested() {
       const params = new URLSearchParams(window.location.search);
@@ -1014,6 +1035,11 @@
       el.className = `notice ${type}`.trim();
       el.classList.remove("hidden");
     }
+
+    window.openSubscriptionModal = function() {
+      const modal = document.getElementById("subscriptionModal");
+      if (modal) modal.classList.remove("hidden");
+    };
 
     function buildAdminContactUrl(profile, serviceLabel) {
       const girlName = profile.display_name || "Profil membre";
@@ -1047,7 +1073,7 @@
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.go === name);
       });
-      if (name === "profiles") loadProfiles();
+      if (name === "profiles") loadProfiles("profilesGrid", 36);
       if (name === "admin") loadAdminRequests();
       if (name === "member") renderMemberState();
     }
@@ -1055,9 +1081,14 @@
     function renderServices() {
       const html = servicesCache.map((s) => `
         <div class="card">
-          <div class="card-title service-title">${String(s.label || "").toUpperCase()}</div>
-          <div class="card-meta">${s.description || ""} • ${s.city || activeCity}</div>
-          <button type="button" class="btn btn-reserve" data-go="services">RÉSERVER</button>
+          <div>
+            <div class="card-title service-title">${String(s.label || "").toUpperCase()}</div>
+            <div class="card-meta">${s.description || ""} • ${s.city || activeCity}</div>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
+            <button type="button" class="btn btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
+          </div>
         </div>
       `).join("");
       document.getElementById("homeServicesGrid").innerHTML = html;
@@ -1087,28 +1118,6 @@
       renderServices();
     }
 
-    function renderBlurredTeaserCards(count = 4) {
-      const html = Array.from({ length: count }, (_, idx) => `
-        <div class="card">
-          <div class="blurred-media"></div>
-          <div class="lock-overlay">
-            <div class="lock-badge">Profil verrouillé #${idx + 1}</div>
-            <div class="card-meta" style="margin:0">Inscription requise pour photos</div>
-          </div>
-          <div class="card-title">Membre vérifié • ${activeCity}</div>
-          <div class="card-meta">3 créneaux disponibles</div>
-          <button type="button" class="btn btn-gold" style="width:100%" data-go="member">
-            Se connecter / S'inscrire
-          </button>
-        </div>
-      `).join("");
-      document.getElementById("featuredProfilesGrid").innerHTML = html;
-      document.querySelectorAll("#featuredProfilesGrid [data-go]").forEach((btn) => {
-        btn.addEventListener("click", () => showView(btn.dataset.go));
-      });
-      return html;
-    }
-
     async function uploadUserMedia(bucketKey, file, label) {
       if (!file) return null;
       const { data: { user }, error } = await sb.auth.getUser();
@@ -1120,64 +1129,83 @@
       return path;
     }
 
-    async function getSignedMediaUrl(bucketKey, path, expiresIn = 300) {
-      if (!path) return null;
-      const { data, error } = await sb.storage.from(STORAGE_BUCKETS[bucketKey]).createSignedUrl(path, expiresIn);
-      if (error) return null;
-      return data?.signedUrl || null;
+    function normalizeStoragePath(bucketKey, rawPath) {
+      if (!rawPath) return null;
+      if (/^https?:\/\//i.test(rawPath)) return rawPath;
+      const clean = String(rawPath).replace(/^\/+/, "");
+      const prefix = `${STORAGE_BUCKETS[bucketKey]}/`;
+      return clean.startsWith(prefix) ? clean.slice(prefix.length) : clean;
     }
 
-    async function loadProfiles() {
-      const container = document.getElementById("profilesGrid");
-      if (!currentUser) {
-        container.innerHTML = renderBlurredTeaserCards(6);
-        return;
-      }
+    async function resolveMediaUrl(bucketKey, rawPath, expiresIn = 3600) {
+      if (!rawPath) return null;
+      if (/^https?:\/\//i.test(rawPath)) return rawPath;
+      if (String(rawPath).endsWith("/default.jpg")) return null;
+      const path = normalizeStoragePath(bucketKey, rawPath);
+      const bucket = sb.storage.from(STORAGE_BUCKETS[bucketKey]);
+
+      const { data: signed, error } = await bucket.createSignedUrl(path, expiresIn);
+      if (!error && signed?.signedUrl) return signed.signedUrl;
+
+      const { data: pub } = bucket.getPublicUrl(path);
+      return pub?.publicUrl || null;
+    }
+
+    async function loadProfiles(targetId = "profilesGrid", limit = 24) {
+      const container = document.getElementById(targetId);
+      if (!container) return;
 
       let { data, error } = await sb
         .from("profiles")
         .select("id, display_name, city, role, service_type, account_status, full_photo_path, avatar_path")
-        .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme", "client"])
-        .limit(36);
+        .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme"])
+        .limit(limit);
 
       if (error && String(error.message || "").toLowerCase().includes("service_type")) {
         ({ data, error } = await sb
           .from("profiles")
           .select("id, display_name, role, account_status, full_photo_path, avatar_path")
-          .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme", "client"])
-          .limit(36));
+          .in("role", ["escorte_fille", "bizzi_girl", "escorte_homme"])
+          .limit(limit));
       }
 
       if (error || !data || !data.length) {
-        container.innerHTML = renderBlurredTeaserCards(4);
+        container.innerHTML = `
+          <div class="card">
+            <div class="photo-fallback">EXCELLENCE HOUSE • ${activeCity}</div>
+            <div class="card-title service-title">ESCORTE FEMME &amp; BIZZI GIRL</div>
+            <div class="card-meta">Contactez l'administrateur pour la liste du jour</div>
+            <button type="button" class="btn btn-gold" onclick="contactAdminForProfile('general','Profil%20du%20jour','ESCORTE%20FEMME','${encodeURIComponent(activeCity)}')">Entrer en contact</button>
+          </div>
+        `;
         return;
       }
 
       const cards = await Promise.all(data.map(async (p) => {
-        const photoUrl =
-          (p.full_photo_path && await getSignedMediaUrl("fullBody", p.full_photo_path, 600)) ||
-          (p.avatar_path && await getSignedMediaUrl("avatar", p.avatar_path, 600)) ||
-          null;
+        const fullUrl = await resolveMediaUrl("fullBody", p.full_photo_path, 3600);
+        const avatarUrl = await resolveMediaUrl("avatar", p.avatar_path, 3600);
+        const photoUrl = fullUrl || avatarUrl || null;
 
         const serviceLabel = String(
-          p.service_type || ROLE_LABELS[p.role] || p.role || "SERVICE"
+          p.service_type || ROLE_LABELS[p.role] || p.role || "ESCORTE FEMME"
         ).toUpperCase();
 
         const mediaBlock = photoUrl
-          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" />`
-          : `<div class="blurred-media"></div><div class="lock-overlay"><div class="lock-badge">${serviceLabel}</div></div>`;
+          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" onerror="this.outerHTML='<div class=\\'photo-fallback\\'>${serviceLabel}<br>${p.display_name || "Profil"}</div>'" />`
+          : `<div class="photo-fallback">${serviceLabel}<br>${p.display_name || "Profil"}</div>`;
 
-        const isGirlOrEscort = p.role === "escorte_fille" || p.role === "bizzi_girl" || p.role === "escorte_homme";
-        const actionBtn = isGirlOrEscort
-          ? `<button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodeURIComponent(p.display_name || "Profil membre")}','${encodeURIComponent(serviceLabel)}','${encodeURIComponent(p.city || activeCity)}')">Entrer en contact</button>`
-          : `<div class="card-meta" style="margin:0">Compte membre</div>`;
+        const encodedName = encodeURIComponent(p.display_name || "Profil membre");
+        const encodedService = encodeURIComponent(serviceLabel);
+        const encodedCity = encodeURIComponent(p.city || activeCity);
 
         return `
           <div class="card">
-            ${mediaBlock}
-            <div class="card-title">${p.display_name || "Profil membre"} ${p.id === currentUser.id ? "(Vous)" : ""}</div>
-            <div class="card-meta">Service : <strong>${serviceLabel}</strong> • ${p.city || activeCity} • Numéro masqué</div>
-            ${actionBtn}
+            <div>
+              ${mediaBlock}
+              <div class="card-title">${p.display_name || "Profil membre"} ${currentUser && p.id === currentUser.id ? "(Vous)" : ""}</div>
+              <div class="card-meta">Service : <strong class="service-title">${serviceLabel}</strong> • ${p.city || activeCity}</div>
+            </div>
+            <button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodedName}','${encodedService}','${encodedCity}')">Entrer en contact</button>
           </div>
         `;
       }));
@@ -1291,7 +1319,7 @@
       }
 
       const rows = await Promise.all(data.map(async (p) => {
-        const signedUrl = p.avatar_path ? await getSignedMediaUrl("avatar", p.avatar_path, 300) : null;
+        const signedUrl = p.avatar_path ? await resolveMediaUrl("avatar", p.avatar_path, 3600) : null;
         const thumb = signedUrl
           ? `<img src="${signedUrl}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />`
           : `<span style="color:var(--muted)">—</span>`;
@@ -1657,7 +1685,7 @@
 
       const avatarImg = document.getElementById("memberAvatarImg");
       if (profile?.avatar_path) {
-        const signed = await getSignedMediaUrl("avatar", profile.avatar_path, 600);
+        const signed = await resolveMediaUrl("avatar", profile.avatar_path, 3600);
         if (signed) {
           avatarImg.src = signed;
           avatarImg.style.visibility = "visible";
@@ -1683,6 +1711,7 @@
       currentUser = data.user;
       statusEl.classList.add("hidden");
       await renderMemberState();
+      await loadProfiles("featuredProfilesGrid", 6);
     });
 
     signupForm.addEventListener("submit", async (e) => {
@@ -1693,8 +1722,13 @@
       const email = document.getElementById("signupEmail").value.trim();
       const password = document.getElementById("signupPassword").value;
       const role = document.getElementById("signupRole").value;
+      const serviceType = document.getElementById("signupServiceType").value;
       const birthDate = document.getElementById("signupBirthDate").value;
       const whatsapp = document.getElementById("signupWhatsapp").value.trim();
+
+      if (!isAtLeast18(birthDate)) {
+        return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
+      }
 
       activeCity = city;
       document.getElementById("citySelect").value = city;
@@ -1730,9 +1764,10 @@
           id: user.id,
           display_name: username || email.split("@")[0],
           role,
-          birth_date: birthDate || "1998-01-01",
+          service_type: serviceType,
+          birth_date: birthDate,
           gender: role === "escorte_homme" ? "homme" : "femme",
-          avatar_path: avatarPath || `${user.id}/default.jpg`,
+          avatar_path: avatarPath,
           full_photo_path: fullPath,
           account_status: "pending"
         };
@@ -1741,8 +1776,15 @@
           .from("profiles")
           .upsert({ ...basePayload, city }, { onConflict: "id" });
 
+        if (upErr && String(upErr.message || "").toLowerCase().includes("profiles_adult_check")) {
+          return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
+        }
+
         if (upErr && String(upErr.message || "").toLowerCase().includes("city")) {
-          await sb.from("profiles").upsert(basePayload, { onConflict: "id" });
+          const { error: fbErr } = await sb.from("profiles").upsert(basePayload, { onConflict: "id" });
+          if (fbErr && String(fbErr.message || "").toLowerCase().includes("profiles_adult_check")) {
+            return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
+          }
         }
 
         if (whatsapp) {
@@ -1752,14 +1794,14 @@
           );
         }
 
-        setNotice(statusEl, `Bienvenue ${username || email.split("@")[0]} (${city}) ! Accès aux services activé.`, "ok");
+        setNotice(statusEl, `Bienvenue ${username || email.split("@")[0]} (${city}) !`, "ok");
         await renderMemberState();
-        await loadProfiles();
-        showView("services");
+        await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36)]);
+        showView("profiles");
         return;
       }
 
-      setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous pour accéder aux services.", "ok");
+      setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous.", "ok");
     });
 
     document.getElementById("saveAvatarBtn").addEventListener("click", async () => {
@@ -1819,19 +1861,19 @@
         status: "pending"
       });
       if (error) return setNotice(statusEl, error.message, "err");
-      setNotice(statusEl, "Demande (1 000 FCFA) transmise à l'administrateur.", "ok");
+      setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
     });
 
     document.querySelectorAll("[data-go]").forEach((btn) => {
       btn.addEventListener("click", () => showView(btn.dataset.go));
     });
 
-    document.getElementById("citySelect").addEventListener("change", (e) => {
+    document.getElementById("citySelect").addEventListener("change", async (e) => {
       activeCity = e.target.value;
       document.getElementById("signupCity").value = activeCity;
       document.getElementById("heroCity").textContent = activeCity;
       renderServices();
-      renderBlurredTeaserCards(4);
+      await loadProfiles("featuredProfilesGrid", 6);
     });
 
     window.addEventListener("hashchange", () => {
@@ -1883,10 +1925,10 @@
 
     (async () => {
       await loadServicesCatalog();
-      renderBlurredTeaserCards(4);
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await renderMemberState();
+      await loadProfiles("featuredProfilesGrid", 6);
       if (isAdminLinkRequested()) {
         document.getElementById("adminModal").classList.remove("hidden");
       }
