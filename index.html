@@ -101,7 +101,6 @@
       outline: none;
     }
 
-    /* MENU EN HAUT */
     .top-nav {
       position: sticky;
       top: 65px;
@@ -242,6 +241,32 @@
     .client-card-btn:hover {
       border-color: var(--blue-bright);
       transform: translateY(-1px);
+    }
+
+    .client-avatar-img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .client-avatar-fallback {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--blue-bright);
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      margin: 0 auto 6px;
     }
 
     .profile-photo {
@@ -710,7 +735,7 @@
           <div class="section-head" style="margin-top:0;">
             <div>
               <h3 style="margin-top:0; color:var(--blue-bright);">Autres clients inscrits</h3>
-              <p class="section-sub" style="margin-bottom:4px;">Pseudos visibles entre membres — Cliquez sur un client pour voir ses informations et entrer en contact</p>
+              <p class="section-sub" style="margin-bottom:4px;">Photos &amp; pseudos visibles entre membres — Cliquez sur un client pour voir ses informations et entrer en contact</p>
             </div>
           </div>
           <div id="otherClientsGrid" class="grid"></div>
@@ -723,12 +748,11 @@
       <div class="footer-links">
         <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
         <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
-        <a id="adminFooterLink" class="link-btn" href="https://excellenchouse.netlify.app/" target="_blank" rel="noopener noreferrer">Admin</a>
       </div>
     </footer>
   </div>
 
-  <!-- MODALE DÉTAIL CLIENT + ENTRER EN CONTACT (SANS WHATSAPP) -->
+  <!-- MODALE DÉTAIL CLIENT -->
   <div id="clientDetailModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:14px;">
@@ -842,7 +866,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const ADMIN_URL = "https://excellenchouse.netlify.app/";
+    const ADMIN_URL = "https://excellenchouse.netlify.app/admin.html";
 
     const PAYMENT_INFO = {
       phone: "0166434549",
@@ -918,9 +942,6 @@
     let selectedClientForContact = null;
     let avatarPreviewUrl = null;
     let signupPreviewUrl = null;
-
-    const adminFooterLink = document.getElementById("adminFooterLink");
-    if (adminFooterLink) adminFooterLink.href = ADMIN_URL;
 
     function getMaxAdultBirthDate() {
       const today = new Date();
@@ -1145,14 +1166,27 @@
 
       clientsCache = new Map((clients || []).map((c) => [c.id, c]));
 
-      document.getElementById("otherClientsGrid").innerHTML = (clients || []).map((c) => `
-        <button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')">
-          <div>
-            <div class="card-title">${String(c.display_name || "Client").toUpperCase()} ${c.id === currentUser.id ? "(VOUS)" : ""}</div>
-            <div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div>
-          </div>
-        </button>
-      `).join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
+      const clientCards = await Promise.all((clients || []).map(async (c) => {
+        const label = String(c.display_name || "Client").toUpperCase();
+        const initials = label.slice(0, 2) || "EH";
+        const avatarUrl = c.avatar_path ? await resolveMediaUrl("avatar", c.avatar_path) : null;
+        const avatarHtml = avatarUrl
+          ? `<img src="${avatarUrl}" alt="${label}" class="client-avatar-img" onerror="this.remove()" />`
+          : `<div class="client-avatar-fallback">${initials}</div>`;
+
+        return `
+          <button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')">
+            <div>
+              ${avatarHtml}
+              <div class="card-title">${label} ${c.id === currentUser.id ? "(VOUS)" : ""}</div>
+              <div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div>
+            </div>
+          </button>
+        `;
+      }));
+
+      document.getElementById("otherClientsGrid").innerHTML =
+        clientCards.join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
     }
 
     const tabLoginBtn = document.getElementById("tabLoginBtn");
@@ -1287,7 +1321,8 @@
         }
         await Promise.all([
           loadProfiles("featuredProfilesGrid", 6),
-          loadProfiles("profilesGrid", 36)
+          loadProfiles("profilesGrid", 36),
+          renderMemberState()
         ]);
       } catch (err) {
         setNotice(statusEl, err.message || "Erreur lors de l'envoi.", "err");
@@ -1408,7 +1443,7 @@
       clickTimes.push(now);
       if (clickTimes.length >= 5) {
         clickTimes = [];
-        window.open(ADMIN_URL, "_blank", "noopener,noreferrer");
+        window.location.assign(ADMIN_URL);
       }
     });
 
