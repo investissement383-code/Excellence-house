@@ -14,9 +14,9 @@
       --blue-bright: #60a5fa;
       --gold: #d4af37;
       --border: #60a5fa;
-      --glow: 0 0 14px rgba(96, 165, 250, 0.24);
-      --text: #f1f5f9;
-      --muted: #9fb0c9;
+      --glow: 0 0 14px rgba(96, 165, 250, 0.26);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --danger: #e05252;
       --ok: #38b778;
     }
@@ -68,7 +68,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 0 8px rgba(96, 165, 250, 0.16);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.18);
     }
 
     .btn-gold {
@@ -77,8 +77,8 @@
       color: #fff;
     }
 
-    .btn-ok { border-color: var(--ok); color: #8ff0be; }
-    .btn-err { border-color: var(--danger); color: #ff9c9c; }
+    .btn-ok { border-color: var(--ok); color: #a7f3d0; }
+    .btn-err { border-color: var(--danger); color: #fecaca; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
     .panel {
@@ -137,55 +137,66 @@
     .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 12px;
-      border: 2px solid rgba(96, 165, 250, 0.45);
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
+      background: var(--surface);
     }
 
     table {
       width: 100%;
-      min-width: 820px;
+      min-width: 840px;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 13.5px;
+      color: var(--text);
     }
 
     thead th {
-      background: var(--surface-2);
-      color: var(--blue-bright);
+      background: #13223e;
+      color: #93c5fd;
       font-size: 12px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 12px 10px;
+      letter-spacing: 0.05em;
+      padding: 13px 12px;
       border-bottom: 2px solid var(--border);
-      border-right: 1px solid rgba(96, 165, 250, 0.2);
+      border-right: 2px solid rgba(96, 165, 250, 0.45);
       text-align: left;
       white-space: nowrap;
     }
 
     tbody tr {
-      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+      border-bottom: 2px solid var(--border);
+      background: rgba(14, 23, 42, 0.96);
       transition: background 0.15s ease;
     }
 
     tbody tr:nth-child(even) {
-      background: rgba(22, 34, 59, 0.45);
+      background: rgba(22, 34, 59, 0.92);
     }
 
     tbody tr:hover {
-      background: rgba(37, 99, 235, 0.14);
+      background: rgba(37, 99, 235, 0.22);
     }
 
     tbody td {
-      padding: 10px;
-      border-right: 1px solid rgba(96, 165, 250, 0.16);
+      padding: 12px;
+      border-bottom: 2px solid rgba(96, 165, 250, 0.72);
+      border-right: 2px solid rgba(96, 165, 250, 0.35);
       vertical-align: middle;
       white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
     }
 
     th:last-child, td:last-child { border-right: none; }
 
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--blue-bright);
@@ -195,24 +206,24 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      border: 1.5px solid var(--border);
-      background: rgba(37, 99, 235, 0.15);
-      color: var(--blue-bright);
+      border: 2px solid var(--border);
+      background: rgba(37, 99, 235, 0.18);
+      color: #bfdbfe;
       text-transform: uppercase;
     }
     .badge.verified, .badge.confirmed, .badge.approved {
       border-color: var(--ok);
-      color: #8ff0be;
-      background: rgba(56, 183, 120, 0.14);
+      color: #a7f3d0;
+      background: rgba(56, 183, 120, 0.16);
     }
     .badge.suspended, .badge.cancelled, .badge.rejected {
       border-color: var(--danger);
-      color: #ff9c9c;
-      background: rgba(224, 82, 82, 0.14);
+      color: #fecaca;
+      background: rgba(224, 82, 82, 0.16);
     }
 
     .notice {
@@ -223,8 +234,8 @@
       background: var(--surface-2);
       border: 2px solid var(--border);
     }
-    .notice.err { border-color: var(--danger); color: #ff9c9c; }
-    .notice.ok { border-color: var(--ok); color: #8ff0be; }
+    .notice.err { border-color: var(--danger); color: #fecaca; }
+    .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -259,7 +270,7 @@
     </section>
 
     <section id="deniedBox" class="panel hidden" style="max-width:520px; margin:24px auto; text-align:center;">
-      <h2 style="margin:0 0 8px; color:#ff9c9c;">Accès refusé</h2>
+      <h2 style="margin:0 0 8px; color:#fecaca;">Accès refusé</h2>
       <p style="color:var(--muted); margin:0 0 14px;">
         Ce compte n'a pas le rôle <strong>ADMIN</strong>. Connectez-vous avec un compte administrateur autorisé.
       </p>
