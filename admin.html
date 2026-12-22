@@ -13,7 +13,8 @@
       --blue: #2563eb;
       --blue-bright: #60a5fa;
       --gold: #d4af37;
-      --border: rgba(96, 165, 250, 0.34);
+      --border: #60a5fa;
+      --glow: 0 0 14px rgba(96, 165, 250, 0.24);
       --text: #f1f5f9;
       --muted: #9fb0c9;
       --danger: #e05252;
@@ -31,7 +32,7 @@
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 18px 16px 40px;
     }
@@ -44,7 +45,8 @@
       gap: 12px;
       padding: 14px 16px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
       border-radius: 16px;
       margin-bottom: 18px;
     }
@@ -53,7 +55,7 @@
     .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .btn {
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       padding: 9px 13px;
@@ -66,21 +68,23 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.16);
     }
 
     .btn-gold {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: var(--blue-bright);
+      border-color: #93c5fd;
       color: #fff;
     }
 
     .btn-ok { border-color: var(--ok); color: #8ff0be; }
     .btn-err { border-color: var(--danger); color: #ff9c9c; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
     .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 18px;
@@ -95,8 +99,9 @@
 
     .tabs .btn.active {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: var(--blue-bright);
+      border-color: #93c5fd;
       color: #fff;
+      box-shadow: var(--glow);
     }
 
     .stats {
@@ -108,7 +113,8 @@
 
     .stat {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
       border-radius: 12px;
       padding: 14px;
     }
@@ -120,7 +126,7 @@
     .field label { font-size: 13px; color: var(--muted); }
     .field input, .field select {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       color: var(--text);
       border-radius: 10px;
       padding: 10px 12px;
@@ -128,23 +134,85 @@
       width: 100%;
     }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid rgba(96, 165, 250, 0.18);
-      text-align: left;
-      vertical-align: middle;
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 2px solid rgba(96, 165, 250, 0.45);
     }
-    th { color: var(--blue-bright); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--surface-2);
+      color: var(--blue-bright);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 10px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid rgba(96, 165, 250, 0.2);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(22, 34, 59, 0.45);
+    }
+
+    tbody tr:hover {
+      background: rgba(37, 99, 235, 0.14);
+    }
+
+    tbody td {
+      padding: 10px;
+      border-right: 1px solid rgba(96, 165, 250, 0.16);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
 
     .avatar {
       width: 42px;
       height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--blue-bright);
+      border: 2px solid var(--blue-bright);
       background: var(--surface-2);
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: rgba(37, 99, 235, 0.15);
+      color: var(--blue-bright);
+      text-transform: uppercase;
+    }
+    .badge.verified, .badge.confirmed, .badge.approved {
+      border-color: var(--ok);
+      color: #8ff0be;
+      background: rgba(56, 183, 120, 0.14);
+    }
+    .badge.suspended, .badge.cancelled, .badge.rejected {
+      border-color: var(--danger);
+      color: #ff9c9c;
+      background: rgba(224, 82, 82, 0.14);
     }
 
     .notice {
@@ -153,7 +221,7 @@
       font-size: 13px;
       margin-top: 10px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
     }
     .notice.err { border-color: var(--danger); color: #ff9c9c; }
     .notice.ok { border-color: var(--ok); color: #8ff0be; }
@@ -218,7 +286,7 @@
       </div>
 
       <div class="tabs">
-        <button type="button" class="btn active" data-tab="profiles">Profils</button>
+        <button type="button" class="btn active" data-tab="profiles">Profils (Tableau)</button>
         <button type="button" class="btn" data-tab="bookings">Réservations</button>
         <button type="button" class="btn" data-tab="requests">Abonnements &amp; Preuves</button>
       </div>
@@ -228,8 +296,10 @@
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>Avatar</th>
                 <th>Pseudo</th>
+                <th>WhatsApp</th>
                 <th>Ville</th>
                 <th>Rôle</th>
                 <th>Service</th>
@@ -247,6 +317,7 @@
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>Service</th>
                 <th>Date</th>
                 <th>Créneau</th>
@@ -265,6 +336,7 @@
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>Formule</th>
                 <th>Moyen</th>
                 <th>Référence</th>
@@ -325,6 +397,13 @@
       return pub?.publicUrl || null;
     }
 
+    function formatWhatsappHref(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return null;
+      const normalized = digits.length === 10 ? `229${digits}` : digits;
+      return `https://wa.me/${normalized}`;
+    }
+
     async function checkAdminAccess() {
       const { data: { session } } = await sb.auth.getSession();
       const user = session?.user || null;
@@ -369,13 +448,15 @@
       const notice = document.getElementById("adminNotice");
       notice.classList.add("hidden");
 
-      const [profilesRes, bookingsRes, requestsRes] = await Promise.all([
+      const [profilesRes, contactsRes, bookingsRes, requestsRes] = await Promise.all([
         sb.from("profiles").select("id, display_name, city, role, service_type, account_status, avatar_path, created_at").order("created_at", { ascending: false }).limit(100),
+        sb.from("profile_contacts").select("profile_id, whatsapp_number"),
         sb.from("bookings").select("id, client_id, service_type, booking_date, time_slot, status, created_at").order("created_at", { ascending: false }).limit(100),
         sb.from("contact_unlock_requests").select("id, client_id, plan_id, payment_method, payment_reference, note, status, created_at").order("created_at", { ascending: false }).limit(100)
       ]);
 
       const profiles = profilesRes.data || [];
+      const contactsMap = new Map((contactsRes.data || []).map((c) => [c.profile_id, c.whatsapp_number]));
       const bookings = bookingsRes.data || [];
       const requests = requestsRes.data || [];
 
@@ -383,68 +464,90 @@
       document.getElementById("statBookings").textContent = bookings.length;
       document.getElementById("statRequests").textContent = requests.length;
 
-      const profileRows = await Promise.all(profiles.map(async (p) => {
+      const profileRows = await Promise.all(profiles.map(async (p, index) => {
         const avatarUrl = p.avatar_path ? await resolveUrl("avatar", p.avatar_path) : null;
         const avatarCell = avatarUrl
           ? `<img src="${avatarUrl}" alt="" class="avatar" onerror="this.remove()" />`
           : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">EH</div>`;
+
+        const rawWa = contactsMap.get(p.id) || "";
+        const waHref = formatWhatsappHref(rawWa);
+        const waCell = waHref
+          ? `<a class="btn btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${rawWa}</a>`
+          : "—";
+
+        const st = p.account_status || "pending";
         return `
           <tr>
+            <td><strong>${index + 1}</strong></td>
             <td>${avatarCell}</td>
             <td><strong>${p.display_name || "—"}</strong></td>
+            <td>${waCell}</td>
             <td>${p.city || "—"}</td>
             <td>${p.role || "—"}</td>
             <td>${p.service_type || "—"}</td>
-            <td>${p.account_status || "pending"}</td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-sm btn-ok" onclick="setProfileStatus('${p.id}','verified')">Valider</button>
-              <button type="button" class="btn btn-sm btn-err" onclick="setProfileStatus('${p.id}','suspended')">Suspendre</button>
+            <td><span class="badge ${st}">${st}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setProfileStatus('${p.id}','verified')">Valider</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setProfileStatus('${p.id}','suspended')">Suspendre</button>
+              </div>
             </td>
           </tr>
         `;
       }));
-      document.getElementById("profilesBody").innerHTML = profileRows.join("") || `<tr><td colspan="7">Aucun profil.</td></tr>`;
+      document.getElementById("profilesBody").innerHTML = profileRows.join("") || `<tr><td colspan="9" style="text-align:center;">Aucun profil inscrit.</td></tr>`;
 
-      document.getElementById("bookingsBody").innerHTML = bookings.map((b) => `
-        <tr>
-          <td>${b.service_type || "—"}</td>
-          <td>${b.booking_date || "—"}</td>
-          <td>${b.time_slot || "—"}</td>
-          <td><code>${String(b.client_id || "").slice(0, 8)}</code></td>
-          <td>${b.status || "pending"}</td>
-          <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-sm btn-ok" onclick="setBookingStatus('${b.id}','confirmed')">Confirmer</button>
-            <button type="button" class="btn btn-sm btn-err" onclick="setBookingStatus('${b.id}','cancelled')">Annuler</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="6">Aucune réservation.</td></tr>`;
+      document.getElementById("bookingsBody").innerHTML = bookings.map((b, index) => {
+        const st = b.status || "pending";
+        return `
+          <tr>
+            <td><strong>${index + 1}</strong></td>
+            <td>${b.service_type || "—"}</td>
+            <td>${b.booking_date || "—"}</td>
+            <td>${b.time_slot || "—"}</td>
+            <td><code>${String(b.client_id || "").slice(0, 8)}</code></td>
+            <td><span class="badge ${st}">${st}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setBookingStatus('${b.id}','confirmed')">Confirmer</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setBookingStatus('${b.id}','cancelled')">Annuler</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7" style="text-align:center;">Aucune réservation.</td></tr>`;
 
-      const requestRows = await Promise.all(requests.map(async (r) => {
+      const requestRows = await Promise.all(requests.map(async (r, index) => {
         let proofLink = r.note || "—";
         if (typeof r.note === "string" && r.note.startsWith("proof:")) {
           const proofPath = r.note.slice("proof:".length);
           const url = await resolveUrl("paymentProofs", proofPath);
           if (url) proofLink = `<a class="btn btn-sm" href="${url}" target="_blank" rel="noopener noreferrer">Voir preuve</a>`;
         }
+        const st = r.status || "pending";
         return `
           <tr>
+            <td><strong>${index + 1}</strong></td>
             <td>${r.plan_id || "—"}</td>
             <td>${r.payment_method || "—"}</td>
             <td>${r.payment_reference || "—"}</td>
             <td>${proofLink}</td>
-            <td>${r.status || "pending"}</td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-sm btn-ok" onclick="setRequestStatus('${r.id}','approved')">Approuver</button>
-              <button type="button" class="btn btn-sm btn-err" onclick="setRequestStatus('${r.id}','rejected')">Refuser</button>
+            <td><span class="badge ${st}">${st}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setRequestStatus('${r.id}','approved')">Approuver</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setRequestStatus('${r.id}','rejected')">Refuser</button>
+              </div>
             </td>
           </tr>
         `;
       }));
-      document.getElementById("requestsBody").innerHTML = requestRows.join("") || `<tr><td colspan="6">Aucune demande.</td></tr>`;
+      document.getElementById("requestsBody").innerHTML = requestRows.join("") || `<tr><td colspan="7" style="text-align:center;">Aucune demande.</td></tr>`;
 
-      if (profilesRes.error || bookingsRes.error || requestsRes.error) {
-        const errMsg = (profilesRes.error || bookingsRes.error || requestsRes.error).message;
-        showNotice(notice, `Lecture partielle (vérifiez les politiques RLS Supabase) : ${errMsg}`, "err");
+      const err = profilesRes.error || contactsRes.error || bookingsRes.error || requestsRes.error;
+      if (err) {
+        showNotice(notice, `Lecture partielle (vérifiez les politiques RLS Supabase) : ${err.message}`, "err");
       }
     }
 
