@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EXCELLENCE HOUSE — Parakou, Bénin</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#d4af37" />
+  <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23141418' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M16 36L21 21L32 29L43 21L48 36H16Z' fill='%23d4af37'/%3E%3Ccircle cx='28' cy='45' r='4.5' fill='none' stroke='%23d4af37' stroke-width='2.6'/%3E%3Cpath d='M32.5 45H48M43 45v5M47 45v4' stroke='%23d4af37' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230b1324' stroke='%233b82f6' stroke-width='3'/%3E%3Cpath d='M16 36L21 21L32 29L43 21L48 36H16Z' fill='%23d4af37'/%3E%3Ccircle cx='28' cy='45' r='4.5' fill='none' stroke='%2360a5fa' stroke-width='2.6'/%3E%3Cpath d='M32.5 45H48M43 45v5M47.5 45v4' stroke='%2360a5fa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0b0b0d;
-      --surface: #141418;
-      --surface-2: #1c1c22;
+      --bg: #070c17;
+      --surface: #0e172a;
+      --surface-2: #16223b;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --blue-soft: rgba(59, 130, 246, 0.16);
       --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --border: rgba(212, 175, 55, 0.35);
-      --text: #f5f3ec;
-      --muted: #b5b0a1;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(96, 165, 250, 0.34);
+      --text: #f1f5f9;
+      --muted: #9fb0c9;
       --danger: #e05252;
       --ok: #38b778;
     }
@@ -37,19 +40,19 @@
     .app-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding-bottom: 96px;
+      padding-bottom: 32px;
     }
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 35;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 16px;
-      background: rgba(11, 11, 13, 0.96);
+      background: rgba(7, 12, 23, 0.97);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
@@ -62,7 +65,7 @@
       border: 0;
       padding: 0;
       cursor: pointer;
-      color: var(--gold);
+      color: var(--blue-bright);
       text-align: left;
       user-select: none;
     }
@@ -71,24 +74,24 @@
       width: 40px;
       height: 40px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.22));
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.25));
     }
 
     .brand-title {
       font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--text);
       line-height: 1.1;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--blue-bright);
       letter-spacing: 0.04em;
     }
 
-    .city-select, .inline-select {
+    .city-select {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -98,47 +101,50 @@
       outline: none;
     }
 
-    .inline-select { padding: 6px 8px; font-size: 12px; }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 35;
+    /* MENU EN HAUT */
+    .top-nav {
+      position: sticky;
+      top: 65px;
+      z-index: 30;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #101014;
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(10, 18, 34, 0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
     }
 
     .nav-btn {
-      background: transparent;
-      border: 0;
+      background: var(--surface);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 10px;
       color: var(--muted);
-      padding: 10px 6px;
+      padding: 9px 6px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .nav-btn.active {
-      color: var(--gold);
-      background: var(--gold-soft);
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: var(--blue-bright);
     }
 
     .main-view { padding: 16px; }
 
     .hero {
-      background: linear-gradient(145deg, #191712, #121216);
+      background: linear-gradient(145deg, #102040, #0b1324);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 20px;
+      text-align: center;
     }
 
     .pill {
@@ -146,18 +152,18 @@
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--gold-soft);
-      color: var(--gold);
+      background: var(--blue-soft);
+      color: var(--blue-bright);
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 12px;
     }
 
     h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; }
-    h1 span { color: var(--gold); }
-    .lead { margin: 0 0 16px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+    h1 span { color: var(--blue-bright); }
+    .lead { margin: 0 auto 16px; max-width: 660px; color: var(--muted); line-height: 1.5; font-size: 14px; }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 
     .btn {
       border: 1px solid var(--border);
@@ -175,7 +181,16 @@
     }
 
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-gold { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: var(--blue-bright);
+    }
+    .btn-accent-gold {
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
 
     .card-title,
     .service-title,
@@ -187,15 +202,16 @@
 
     .section-head {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0 12px;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      margin: 24px 0 14px;
     }
 
-    .section-head h2, .section-head h3 { margin: 0; font-size: 18px; }
-    .section-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .section-head h2, .section-head h3 { margin: 0; font-size: 18px; text-align: center; color: var(--text); }
+    .section-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
     .grid {
       display: grid;
@@ -214,6 +230,18 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      text-align: center;
+    }
+
+    .client-card-btn {
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .client-card-btn:hover {
+      border-color: var(--blue-bright);
+      transform: translateY(-1px);
     }
 
     .profile-photo {
@@ -223,7 +251,7 @@
       border-radius: 12px;
       margin-bottom: 10px;
       background: var(--surface-2);
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      border: 1px solid var(--border);
     }
 
     .photo-fallback {
@@ -231,14 +259,14 @@
       height: 210px;
       border-radius: 12px;
       margin-bottom: 10px;
-      background: linear-gradient(145deg, #241f14, #17171c);
+      background: linear-gradient(145deg, #132547, #0b1324);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      color: var(--gold);
+      color: var(--blue-bright);
       font-size: 12px;
       font-weight: 700;
       text-align: center;
@@ -256,6 +284,8 @@
       margin-bottom: 16px;
     }
 
+    .panel h2, .panel h3 { text-align: center; }
+
     .payment-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -264,6 +294,18 @@
       margin-bottom: 14px;
       font-size: 13px;
       line-height: 1.55;
+      text-align: left;
+    }
+
+    .contact-box {
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
     }
 
     .plans-grid {
@@ -280,12 +322,14 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 6px;
     }
 
     .plan-card.selected {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px var(--gold);
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 1px var(--blue-bright);
     }
 
     .plan-price { font-size: 20px; font-weight: 800; color: var(--gold); }
@@ -310,7 +354,7 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      color: var(--gold);
+      color: var(--blue-bright);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -319,7 +363,7 @@
     .link-btn {
       background: transparent;
       border: 0;
-      color: var(--gold);
+      color: var(--blue-bright);
       padding: 0;
       font-size: 13px;
       text-decoration: underline;
@@ -333,6 +377,7 @@
       margin-top: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      text-align: center;
     }
 
     .notice.err { border-color: var(--danger); color: #ff9c9c; }
@@ -343,7 +388,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(3, 7, 15, 0.82);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,13 +406,13 @@
       padding: 20px;
     }
 
-    .legal-copy { color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .legal-copy h4 { color: var(--gold); margin: 14px 0 6px; font-size: 14px; }
+    .legal-copy { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: left; }
+    .legal-copy h4 { color: var(--blue-bright); margin: 14px 0 6px; font-size: 14px; text-align: left; }
 
     .site-footer {
       margin: 24px 16px 12px;
       padding-top: 14px;
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -378,15 +423,6 @@
     }
 
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
-      padding: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-      vertical-align: middle;
-    }
-    .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
   </style>
 </head>
 <body>
@@ -395,16 +431,16 @@
       <button type="button" id="brandTrigger" class="brand-trigger" aria-label="EXCELLENCE HOUSE">
         <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="ehGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f0d575" />
-              <stop offset="55%" stop-color="#d4af37" />
-              <stop offset="100%" stop-color="#9e7a16" />
+            <linearGradient id="ehBlueGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#60a5fa" />
+              <stop offset="65%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#d4af37" />
             </linearGradient>
           </defs>
-          <rect x="2.5" y="2.5" width="59" height="59" rx="15" fill="#141418" stroke="url(#ehGold)" stroke-width="2.5" />
-          <path d="M16 33L21 19L32 27L43 19L48 33H16Z" fill="url(#ehGold)" />
-          <circle cx="24" cy="45" r="5" stroke="url(#ehGold)" stroke-width="2.5" />
-          <path d="M29.5 45H48M43 45v5.5M47.5 45v4" stroke="url(#ehGold)" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="2.5" y="2.5" width="59" height="59" rx="15" fill="#0e172a" stroke="url(#ehBlueGold)" stroke-width="2.5" />
+          <path d="M16 33L21 19L32 27L43 19L48 33H16Z" fill="#d4af37" />
+          <circle cx="24" cy="45" r="5" stroke="#60a5fa" stroke-width="2.5" />
+          <path d="M29.5 45H48M43 45v5.5M47.5 45v4" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
         </svg>
         <div>
           <div class="brand-title">EXCELLENCE HOUSE</div>
@@ -423,6 +459,13 @@
       </select>
     </header>
 
+    <nav class="top-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-btn active" data-go="home">Accueil</button>
+      <button type="button" class="nav-btn" data-go="services">Services</button>
+      <button type="button" class="nav-btn" data-go="profiles">Profils</button>
+      <button type="button" class="nav-btn" data-go="member">Membre</button>
+    </nav>
+
     <main class="main-view">
       <!-- ACCUEIL -->
       <section id="view-home">
@@ -435,7 +478,7 @@
           </p>
           <div class="cta-row">
             <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
-            <button type="button" class="btn btn-reserve" id="openSubscriptionBtn">ABONNEMENT</button>
+            <button type="button" class="btn btn-accent-gold btn-reserve" id="openSubscriptionBtn">ABONNEMENT</button>
             <button type="button" class="btn" data-go="profiles">Voir les profils</button>
             <button type="button" class="btn" id="homeLoginBtn">Se connecter</button>
             <button type="button" class="btn btn-gold" id="homeSignupBtn">Créer un compte</button>
@@ -485,7 +528,7 @@
             </div>
             <div class="cta-row">
               <button type="submit" class="btn btn-gold btn-reserve">ENVOYER LA RÉSERVATION</button>
-              <button type="button" class="btn btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
+              <button type="button" class="btn btn-accent-gold btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
             </div>
             <div id="bookingStatus" class="notice hidden"></div>
           </form>
@@ -534,7 +577,9 @@
               <label for="proofFile">Preuve de paiement (bucket payment-proofs)</label>
               <input id="proofFile" type="file" accept="image/*" />
             </div>
-            <button type="submit" class="btn btn-gold">Soumettre la preuve (1 000 FCFA)</button>
+            <div class="cta-row">
+              <button type="submit" class="btn btn-gold">Soumettre la preuve (1 000 FCFA)</button>
+            </div>
             <div id="unlockStatus" class="notice hidden"></div>
           </form>
         </div>
@@ -549,7 +594,7 @@
           </div>
 
           <form id="loginForm">
-            <h2 style="margin:0 0 12px; font-size:18px; color:var(--gold);">CONNEXION À UN COMPTE EXISTANT</h2>
+            <h2 style="margin:0 0 12px; font-size:18px; color:var(--blue-bright);">CONNEXION À UN COMPTE EXISTANT</h2>
             <div class="field">
               <label for="loginEmail">Adresse e-mail</label>
               <input id="loginEmail" type="email" required placeholder="votre@email.com" />
@@ -561,7 +606,7 @@
                 <button type="button" class="password-toggle" data-target="loginPassword">Afficher</button>
               </div>
             </div>
-            <div style="margin-bottom: 12px;">
+            <div style="margin-bottom: 12px; text-align:center;">
               <button type="button" id="forgotPasswordBtn" class="link-btn">Mot de passe oublié ?</button>
             </div>
             <button type="submit" class="btn btn-gold" style="width:100%">Se connecter</button>
@@ -569,7 +614,7 @@
           </form>
 
           <form id="signupForm" class="hidden">
-            <h2 style="margin:0 0 12px; font-size:18px; color:var(--gold);">CRÉER UN NOUVEAU COMPTE</h2>
+            <h2 style="margin:0 0 12px; font-size:18px; color:var(--blue-bright);">CRÉER UN NOUVEAU COMPTE</h2>
             <div class="field">
               <label for="signupUsername">Nom d'utilisateur (pseudo affiché)</label>
               <input id="signupUsername" type="text" required placeholder="Ex: Alex_Parakou" />
@@ -639,18 +684,19 @@
         </div>
 
         <div id="memberDashboardCard" class="panel hidden">
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin-bottom:16px;">
             <img id="memberAvatarImg" src="" alt="Photo de profil"
-                 style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:var(--surface-2);" />
+                 onerror="this.removeAttribute('src')"
+                 style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:2px solid var(--blue-bright); background:var(--surface-2);" />
             <div>
               <div class="brand-sub" style="margin-bottom:2px;">Connecté en tant que</div>
-              <h2 id="memberUsername" style="margin:0; color:var(--gold);">Membre</h2>
+              <h2 id="memberUsername" style="margin:0; color:var(--blue-bright);">Membre</h2>
               <div id="memberRoleBadge" class="card-meta" style="margin:4px 0 0;">—</div>
             </div>
           </div>
 
           <div class="field">
-            <label for="updateAvatarInput">Ajouter ou changer ma photo de profil</label>
+            <label for="updateAvatarInput">Ajouter ou changer ma photo de profil (affichage automatique)</label>
             <input id="updateAvatarInput" type="file" accept="image/*" />
           </div>
           <div class="cta-row">
@@ -661,132 +707,13 @@
         </div>
 
         <div id="otherClientsPanel" class="panel hidden">
-          <h3 style="margin-top:0; color:var(--gold);">Autres clients inscrits</h3>
-          <p class="section-sub" style="margin-bottom:12px;">Pseudos visibles entre membres (numéros et e-mails masqués)</p>
+          <div class="section-head" style="margin-top:0;">
+            <div>
+              <h3 style="margin-top:0; color:var(--blue-bright);">Autres clients inscrits</h3>
+              <p class="section-sub" style="margin-bottom:4px;">Pseudos visibles entre membres — Cliquez sur un client pour voir ses informations et entrer en contact</p>
+            </div>
+          </div>
           <div id="otherClientsGrid" class="grid"></div>
-        </div>
-      </section>
-
-      <!-- ADMINISTRATION PRIVÉE -->
-      <section id="view-admin" class="hidden">
-        <div class="panel">
-          <div class="section-head" style="margin-top:0">
-            <div>
-              <h2>Administration privée</h2>
-              <p class="section-sub">Validation des demandes, gestion de tous les clients/comptes, services et réservations</p>
-            </div>
-            <button type="button" id="exitAdminBtn" class="btn">Fermer / Déconnexion Admin</button>
-          </div>
-
-          <h3>1. Demandes de déblocage</h3>
-          <div style="overflow-x:auto; margin-bottom:24px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Demande</th>
-                  <th>Formule</th>
-                  <th>Réf.</th>
-                  <th>Statut</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminRequestsBody"></tbody>
-            </table>
-          </div>
-
-          <div class="section-head" style="margin-top:0">
-            <div>
-              <h3>2. Tous les comptes &amp; clients</h3>
-              <p class="section-sub">Rôle, statut (vérifier / suspendre) et suppression de profil</p>
-            </div>
-            <select id="adminRoleFilter" class="city-select" aria-label="Filtrer par rôle">
-              <option value="all">Tous les rôles</option>
-              <option value="client">Clients</option>
-              <option value="escorte_fille">Escortes filles</option>
-              <option value="bizzi_girl">Bizzi Girls</option>
-              <option value="escorte_homme">Hommes escortes</option>
-              <option value="residence">Résidences / Bar</option>
-              <option value="admin">Admins</option>
-            </select>
-          </div>
-
-          <div style="overflow-x:auto; margin-bottom:24px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Aperçu</th>
-                  <th>Nom / Ville / ID</th>
-                  <th>Rôle</th>
-                  <th>Statut</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminProfilesBody"></tbody>
-            </table>
-          </div>
-
-          <div class="section-head">
-            <div>
-              <h3 class="uppercase-heading">3. GESTION DES SERVICES</h3>
-            </div>
-          </div>
-
-          <form id="adminServiceForm" class="panel" style="padding:14px; margin-bottom:16px;">
-            <input type="hidden" id="adminServiceId" />
-            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-              <div class="field" style="margin:0">
-                <label for="adminServiceLabel">Nom du service</label>
-                <input id="adminServiceLabel" type="text" required placeholder="Ex: SUITE VIP" />
-              </div>
-              <div class="field" style="margin:0">
-                <label for="adminServiceSlug">Code (slug)</label>
-                <input id="adminServiceSlug" type="text" required placeholder="Ex: suite_vip" />
-              </div>
-              <div class="field" style="margin:0">
-                <label for="adminServiceCity">Ville</label>
-                <input id="adminServiceCity" type="text" value="Parakou" required />
-              </div>
-              <div class="field" style="margin:0">
-                <label for="adminServiceDesc">Description</label>
-                <input id="adminServiceDesc" type="text" placeholder="Ex: Séjour privé" />
-              </div>
-            </div>
-            <div class="cta-row" style="margin-top:10px;">
-              <button type="submit" class="btn btn-gold">Enregistrer le service</button>
-              <button type="button" id="resetServiceFormBtn" class="btn">Réinitialiser</button>
-            </div>
-            <div id="adminServiceStatus" class="notice hidden"></div>
-          </form>
-
-          <div style="overflow-x:auto; margin-bottom:24px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>SERVICE</th>
-                  <th>Ville</th>
-                  <th>État</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminServicesBody"></tbody>
-            </table>
-          </div>
-
-          <h3>4. Réservations clients</h3>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>SERVICE</th>
-                  <th>Date</th>
-                  <th>Créneau</th>
-                  <th>Statut</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsBody"></tbody>
-            </table>
-          </div>
         </div>
       </section>
     </main>
@@ -796,15 +723,53 @@
       <div class="footer-links">
         <button type="button" class="link-btn" data-legal="terms">Conditions d'utilisation</button>
         <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
-        <a class="link-btn" href="#admin" id="adminFooterLink">Admin</a>
+        <a id="adminFooterLink" class="link-btn" href="https://excellenchouse.netlify.app/" target="_blank" rel="noopener noreferrer">Admin</a>
       </div>
     </footer>
+  </div>
+
+  <!-- MODALE DÉTAIL CLIENT + ENTRER EN CONTACT (SANS WHATSAPP) -->
+  <div id="clientDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:14px;">
+        <img id="clientDetailAvatar" src="" alt="Photo client"
+             onerror="this.removeAttribute('src')"
+             style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);background:var(--surface-2);" />
+        <div>
+          <h3 id="clientDetailName" style="margin:0;color:var(--blue-bright);">—</h3>
+          <div id="clientDetailMeta" class="card-meta" style="margin:2px 0 0;">—</div>
+        </div>
+      </div>
+
+      <div id="clientDetailBody" class="payment-box" style="margin-bottom:12px;"></div>
+
+      <div class="contact-box">
+        <div style="font-weight:700;color:var(--blue-bright);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">
+          Entrer en contact
+        </div>
+        <div style="color:var(--muted);margin-bottom:10px;">
+          La mise en relation passe directement par l'administrateur <strong>EXCELLENCE HOUSE</strong> (0166434549).
+        </div>
+        <div class="cta-row">
+          <a id="clientDetailWhatsappBtn" class="btn btn-gold" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">
+            WhatsApp Admin (0166434549)
+          </a>
+          <button type="button" id="clientDetailFollowBtn" class="btn btn-accent-gold">
+            Suivi / Preuve (1 000 FCFA)
+          </button>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" id="closeClientDetailBtn" class="btn">Fermer</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODALE ABONNEMENT -->
   <div id="subscriptionModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3 class="uppercase-heading" style="margin-top:0; color:var(--gold);">ABONNEMENTS EXCELLENCE HOUSE</h3>
+      <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">ABONNEMENTS EXCELLENCE HOUSE</h3>
       <p class="section-sub" style="margin-bottom:14px;">
         Choisissez votre formule puis envoyez votre référence de paiement sur le <strong>0166434549</strong>.
       </p>
@@ -860,35 +825,10 @@
     </div>
   </div>
 
-  <!-- MODALE ADMIN -->
-  <div id="adminModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h3 style="margin-top:0">Accès Administrateur</h3>
-      <form id="adminLoginForm">
-        <div class="field">
-          <label for="adminEmail">E-mail admin</label>
-          <input id="adminEmail" type="email" required value="Partnersservices2@gmail.com" />
-        </div>
-        <div class="field">
-          <label for="adminPassword">Mot de passe</label>
-          <div class="password-row">
-            <input id="adminPassword" type="password" required />
-            <button type="button" class="password-toggle" data-target="adminPassword">Afficher</button>
-          </div>
-        </div>
-        <div class="cta-row">
-          <button type="submit" class="btn btn-gold">Valider</button>
-          <button type="button" id="closeAdminModalBtn" class="btn">Annuler</button>
-        </div>
-        <div id="adminModalStatus" class="notice hidden"></div>
-      </form>
-    </div>
-  </div>
-
   <!-- MODALE LÉGALE -->
   <div id="legalModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3 id="legalTitle" style="margin-top:0; color:var(--gold);">Mentions légales</h3>
+      <h3 id="legalTitle" style="margin-top:0; color:var(--blue-bright); text-align:center;">Mentions légales</h3>
       <div id="legalContent" class="legal-copy"></div>
       <div class="cta-row" style="margin-top:16px;">
         <button type="button" id="closeLegalModalBtn" class="btn btn-gold">Fermer</button>
@@ -896,18 +836,13 @@
     </div>
   </div>
 
-  <nav class="bottom-nav" aria-label="Navigation principale">
-    <button type="button" class="nav-btn active" data-go="home">Accueil</button>
-    <button type="button" class="nav-btn" data-go="services">Services</button>
-    <button type="button" class="nav-btn" data-go="profiles">Profils</button>
-    <button type="button" class="nav-btn" data-go="member">Membre</button>
-  </nav>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://zttelfvmhqieyqbsmsdm.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const ADMIN_URL = "https://excellenchouse.netlify.app/";
 
     const PAYMENT_INFO = {
       phone: "0166434549",
@@ -942,17 +877,50 @@
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
-        html: `<h4>1. Contact</h4><p>EXCELLENCE HOUSE — ${PAYMENT_INFO.address}. Paiement &amp; WhatsApp : ${PAYMENT_INFO.phone}.</p><h4>2. 18+</h4><p>Accès strictement réservé aux majeurs (18 ans et plus).</p>`
+        html: `
+          <h4>1. Objet &amp; périmètre</h4>
+          <p>EXCELLENCE HOUSE (${PAYMENT_INFO.address}) propose la présentation de services (appartements meublés, tables de boissons, massages, profils Escortes &amp; Bizzi Girls), la prise de réservations, la gestion d'abonnements et l'assistance à la mise en relation.</p>
+          <h4>2. Majorité légale (18+)</h4>
+          <p>L'accès à la plateforme et l'inscription sont strictement réservés aux personnes majeures (18 ans et plus). Toute fausse déclaration d'âge entraîne la suspension ou la suppression immédiate du compte.</p>
+          <h4>3. Comptes membres &amp; modération</h4>
+          <p>Chaque utilisateur est responsable de la confidentialité de ses identifiants et de l'exactitude des informations fournies. L'administration se réserve le droit de vérifier, suspendre ou supprimer tout profil ne respectant pas le cadre légal ou les règles de courtoisie.</p>
+          <h4>4. Réservations, créneaux &amp; abonnements</h4>
+          <p>Les demandes de réservation (matinée, après-midi, soirée/nuit) et d'abonnements (hebdomadaire, mensuel, annuel) sont soumises à confirmation. Les paiements s'effectuent via les canaux indiqués (MTN MoMo, Celtiis Cash, Sebpay) avec référence de transaction à communiquer au <strong>${PAYMENT_INFO.phone}</strong>.</p>
+          <h4>5. Mise en relation &amp; responsabilité</h4>
+          <p>EXCELLENCE HOUSE agit comme intermédiaire d'information et de mise en relation encadrée. Les modalités finales d'exécution et de comportement relèvent de la responsabilité des parties concernées, dans le respect des lois en vigueur au Bénin.</p>
+          <h4>6. Propriété intellectuelle &amp; support</h4>
+          <p>Les marques, visuels, textes et interfaces de la plateforme restent la propriété d'EXCELLENCE HOUSE. Pour toute réclamation : WhatsApp / appel au <strong>${PAYMENT_INFO.phone}</strong>.</p>
+        `
       },
       privacy: {
-        title: "Confidentialité",
-        html: `<p>Les numéros WhatsApp ne sont pas affichés publiquement. Les photos sont stockées dans Supabase Storage.</p>`
+        title: "Politique de confidentialité",
+        html: `
+          <h4>1. Données collectées</h4>
+          <p>Lors de l'inscription et de l'utilisation du service, nous pouvons collecter : adresse e-mail (authentification), pseudo, ville, rôle, type de service, genre, date de naissance (contrôle 18+), photos (avatar et photo complète), références de paiement, preuves éventuelles et numéro WhatsApp.</p>
+          <h4>2. Protection du numéro WhatsApp &amp; visibilité</h4>
+          <p>Les numéros WhatsApp ne sont pas affichés publiquement sur les fiches clients ou profils. Lorsqu'un membre consulte la liste des autres clients, seules les informations non sensibles sont présentées et le numéro WhatsApp reste masqué.</p>
+          <h4>3. Stockage &amp; sécurité (Supabase)</h4>
+          <p>Les comptes, profils, réservations et fichiers médias (buckets <em>Avatar</em>, <em>full-body-photos</em> et <em>payment-proofs</em>) sont hébergés sur Supabase avec contrôle d'accès (RLS) et liens signés lorsque nécessaire. Aucun mot de passe n'est stocké en clair.</p>
+          <h4>4. Finalités du traitement</h4>
+          <p>Vos données servent à gérer votre compte, vérifier l'éligibilité 18+, traiter vos réservations et abonnements, prévenir les fraudes et assurer le suivi administratif par l'équipe.</p>
+          <h4>5. Conservation &amp; droits des utilisateurs</h4>
+          <p>Les données sont conservées tant que le compte est actif ou nécessaire aux obligations de suivi et de lutte contre la fraude. Vous pouvez demander la mise à jour ou la suppression de votre compte et de vos médias via l'espace membre ou auprès de l'administrateur (<strong>${PAYMENT_INFO.phone}</strong>).</p>
+          <h4>6. Cookies, cache &amp; mises à jour</h4>
+          <p>Le navigateur peut utiliser le stockage local et le cache applicatif (PWA) pour accélérer l'affichage. Cette politique peut être mise à jour pour refléter l'évolution technique ou réglementaire du service.</p>
+        `
       }
     };
 
     let activeCity = "Parakou";
     let currentUser = null;
     let servicesCache = [...DEFAULT_SERVICES];
+    let clientsCache = new Map();
+    let selectedClientForContact = null;
+    let avatarPreviewUrl = null;
+    let signupPreviewUrl = null;
+
+    const adminFooterLink = document.getElementById("adminFooterLink");
+    if (adminFooterLink) adminFooterLink.href = ADMIN_URL;
 
     function getMaxAdultBirthDate() {
       const today = new Date();
@@ -992,14 +960,75 @@
       window.open(`${PAYMENT_INFO.whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
     };
 
+    window.openClientDetail = async (clientId) => {
+      const modal = document.getElementById("clientDetailModal");
+      const avatarEl = document.getElementById("clientDetailAvatar");
+      const nameEl = document.getElementById("clientDetailName");
+      const metaEl = document.getElementById("clientDetailMeta");
+      const bodyEl = document.getElementById("clientDetailBody");
+      const waBtn = document.getElementById("clientDetailWhatsappBtn");
+
+      const { data: c, error } = await sb
+        .from("profiles")
+        .select("id, display_name, city, role, service_type, gender, account_status, avatar_path, created_at")
+        .eq("id", clientId)
+        .single();
+
+      const client = (!error && c) ? c : clientsCache.get(clientId);
+      if (!client) return;
+
+      selectedClientForContact = client;
+
+      const label = String(client.display_name || "Client").toUpperCase();
+      const roleText = ROLE_LABELS[client.role] || client.role || "Client";
+      const serviceText = client.service_type ? String(client.service_type).toUpperCase() : "Non précisé";
+      const statusText = client.account_status || "pending";
+      const cityText = client.city || activeCity;
+      const genderText = client.gender || "Non précisé";
+      const joinedText = client.created_at ? new Date(client.created_at).toLocaleDateString("fr-FR") : "—";
+
+      const photoUrl = client.avatar_path ? await resolveMediaUrl("avatar", client.avatar_path) : null;
+      if (photoUrl) avatarEl.src = photoUrl;
+      else avatarEl.removeAttribute("src");
+
+      nameEl.textContent = label + (client.id === currentUser?.id ? " (VOUS)" : "");
+      metaEl.textContent = `${roleText} • ${cityText}`;
+
+      bodyEl.innerHTML = `
+        <div><strong>Pseudo :</strong> ${label}</div>
+        <div><strong>Ville :</strong> ${cityText}</div>
+        <div><strong>Rôle :</strong> ${roleText}</div>
+        <div><strong>Service :</strong> ${serviceText}</div>
+        <div><strong>Genre :</strong> ${genderText}</div>
+        <div><strong>Statut :</strong> ${statusText}</div>
+        <div><strong>Inscription :</strong> ${joinedText}</div>
+        <div style="margin-top:8px;color:var(--muted);">WhatsApp : masqué pour confidentialité</div>
+      `;
+
+      const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le membre ${label} (${cityText}).`);
+      waBtn.href = `${PAYMENT_INFO.whatsappUrl}?text=${msg}`;
+
+      modal.classList.remove("hidden");
+    };
+
+    document.getElementById("clientDetailFollowBtn").addEventListener("click", () => {
+      if (!selectedClientForContact) return;
+      const c = selectedClientForContact;
+      document.getElementById("unlockTargetId").value = c.id;
+      document.getElementById("unlockPanel").classList.remove("hidden");
+      document.getElementById("clientDetailModal").classList.add("hidden");
+      showView("profiles");
+      document.getElementById("unlockPanel").scrollIntoView({ behavior: "smooth" });
+    });
+
     function showView(name) {
-      ["home", "services", "profiles", "member", "admin"].forEach((v) => {
+      ["home", "services", "profiles", "member"].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
       });
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.go === name));
+      document.querySelectorAll(".top-nav .nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.go === name));
       if (name === "profiles") loadProfiles("profilesGrid", 36);
-      if (name === "admin") loadAdminRequests();
       if (name === "member") renderMemberState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderServices() {
@@ -1011,7 +1040,7 @@
           </div>
           <div class="cta-row">
             <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
-            <button type="button" class="btn btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
+            <button type="button" class="btn btn-accent-gold btn-reserve" onclick="openSubscriptionModal()">ABONNEMENT</button>
           </div>
         </div>
       `).join("");
@@ -1108,47 +1137,23 @@
       if (signed) avatarImg.src = signed; else avatarImg.removeAttribute("src");
 
       clientsPanel.classList.remove("hidden");
-      const { data: clients } = await sb.from("profiles").select("id, display_name, city").eq("role", "client").limit(50);
-      document.getElementById("otherClientsGrid").innerHTML = (clients || []).map((c) => `<div class="card"><div class="card-title">${c.display_name || "Client"} ${c.id === currentUser.id ? "(Vous)" : ""}</div><div class="card-meta">${c.city || activeCity}</div></div>`).join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
-    }
+      const { data: clients } = await sb
+        .from("profiles")
+        .select("id, display_name, city, role, service_type, gender, account_status, avatar_path, created_at")
+        .eq("role", "client")
+        .limit(50);
 
-    async function loadAdminRequests() {
-      const tbody = document.getElementById("adminRequestsBody");
-      const { data, error } = await sb.from("contact_unlock_requests").select("id, plan_id, payment_reference, status").order("created_at", { ascending: false }).limit(50);
-      tbody.innerHTML = error ? `<tr><td colspan="5">Accès refusé.</td></tr>` : (data || []).map((r) => `<tr><td>${r.id.slice(0, 8)}</td><td>${r.plan_id}</td><td>${r.payment_reference}</td><td>${r.status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="reviewRequest('${r.id}','approved')">Valider</button><button type="button" class="btn btn-sm" onclick="reviewRequest('${r.id}','rejected')">Refuser</button></td></tr>`).join("") || `<tr><td colspan="5">Aucune demande.</td></tr>`;
-      await Promise.all([loadAdminAccounts(), loadAdminServices(), loadAdminBookings()]);
-    }
+      clientsCache = new Map((clients || []).map((c) => [c.id, c]));
 
-    async function loadAdminAccounts() {
-      const tbody = document.getElementById("adminProfilesBody");
-      const roleFilter = document.getElementById("adminRoleFilter").value;
-      let q = sb.from("profiles").select("id, display_name, city, role, account_status, avatar_path").limit(100);
-      if (roleFilter !== "all") q = q.eq("role", roleFilter);
-      const { data, error } = await q;
-      if (error) { tbody.innerHTML = `<tr><td colspan="5">${error.message}</td></tr>`; return; }
-      const rows = await Promise.all((data || []).map(async (p) => {
-        const url = p.avatar_path ? await resolveMediaUrl("avatar", p.avatar_path) : null;
-        return `<tr><td>${url ? `<img src="${url}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" />` : "—"}</td><td><strong>${p.display_name || "Sans nom"}</strong><div style="font-size:11px;color:var(--muted)">${p.city || activeCity} • ${p.id.slice(0, 8)}</div></td><td>${ROLE_LABELS[p.role] || p.role}</td><td>${p.account_status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="updateAccountStatus('${p.id}','verified')">Vérifier</button><button type="button" class="btn btn-sm" onclick="updateAccountStatus('${p.id}','suspended')">Suspendre</button><button type="button" class="btn btn-sm" onclick="deleteAccountProfile('${p.id}')">Supprimer</button></td></tr>`;
-      }));
-      tbody.innerHTML = rows.join("") || `<tr><td colspan="5">Aucun compte.</td></tr>`;
+      document.getElementById("otherClientsGrid").innerHTML = (clients || []).map((c) => `
+        <button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')">
+          <div>
+            <div class="card-title">${String(c.display_name || "Client").toUpperCase()} ${c.id === currentUser.id ? "(VOUS)" : ""}</div>
+            <div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div>
+          </div>
+        </button>
+      `).join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
     }
-
-    async function loadAdminServices() {
-      const { data } = await sb.from("services").select("id, slug, label, description, city, is_active").order("sort_order", { ascending: true });
-      document.getElementById("adminServicesBody").innerHTML = (data || []).map((s) => `<tr><td><strong class="service-title">${String(s.label || "").toUpperCase()}</strong></td><td>${s.city || "Parakou"}</td><td>${s.is_active ? "Actif" : "Inactif"}</td><td class="actions-cell"><button type="button" class="btn btn-sm" onclick="toggleAdminService('${s.id}', ${!s.is_active})">${s.is_active ? "Désactiver" : "Activer"}</button><button type="button" class="btn btn-sm" onclick="deleteAdminService('${s.id}')">Supprimer</button></td></tr>`).join("") || `<tr><td colspan="4">Aucun service.</td></tr>`;
-    }
-
-    async function loadAdminBookings() {
-      const { data } = await sb.from("bookings").select("id, service_type, booking_date, time_slot, status").limit(50);
-      document.getElementById("adminBookingsBody").innerHTML = (data || []).map((b) => `<tr><td class="service-title">${String(b.service_type || "").toUpperCase()}</td><td>${b.booking_date}</td><td>${b.time_slot}</td><td>${b.status}</td><td class="actions-cell"><button type="button" class="btn btn-sm btn-gold" onclick="updateBookingStatus('${b.id}','confirmed')">Confirmer</button><button type="button" class="btn btn-sm" onclick="updateBookingStatus('${b.id}','cancelled')">Annuler</button></td></tr>`).join("") || `<tr><td colspan="5">Aucune réservation.</td></tr>`;
-    }
-
-    window.updateAccountStatus = async (id, account_status) => { const { error } = await sb.from("profiles").update({ account_status }).eq("id", id); if (error) alert(error.message); else loadAdminAccounts(); };
-    window.deleteAccountProfile = async (id) => { if (!confirm("Supprimer ce profil ?")) return; const { error } = await sb.from("profiles").delete().eq("id", id); if (error) alert(error.message); else loadAdminAccounts(); };
-    window.toggleAdminService = async (id, is_active) => { const { error } = await sb.from("services").update({ is_active }).eq("id", id); if (error) alert(error.message); else { await loadAdminServices(); await loadServicesCatalog(); } };
-    window.deleteAdminService = async (id) => { if (!confirm("Supprimer ce service ?")) return; const { error } = await sb.from("services").delete().eq("id", id); if (error) alert(error.message); else { await loadAdminServices(); await loadServicesCatalog(); } };
-    window.updateBookingStatus = async (id, status) => { const { error } = await sb.from("bookings").update({ status }).eq("id", id); if (error) alert(error.message); else loadAdminBookings(); };
-    window.reviewRequest = async (id, status) => { const { data: { user } } = await sb.auth.getUser(); await sb.from("contact_unlock_requests").update({ status, reviewed_by: user?.id || null, reviewed_at: new Date().toISOString() }).eq("id", id); loadAdminRequests(); };
 
     const tabLoginBtn = document.getElementById("tabLoginBtn");
     const tabSignupBtn = document.getElementById("tabSignupBtn");
@@ -1246,19 +1251,69 @@
       showView("profiles");
     });
 
-    document.getElementById("saveAvatarBtn").addEventListener("click", async () => {
+    const updateAvatarInput = document.getElementById("updateAvatarInput");
+    const saveAvatarBtn = document.getElementById("saveAvatarBtn");
+
+    async function handleAvatarAutoUpload(file) {
       const statusEl = document.getElementById("memberStatus");
-      const file = document.getElementById("updateAvatarInput").files[0];
-      if (!file) return setNotice(statusEl, "Choisissez d'abord une image.", "err");
+      const avatarImg = document.getElementById("memberAvatarImg");
+      if (!file) return;
+      if (!currentUser) {
+        return setNotice(statusEl, "Connectez-vous d'abord pour enregistrer votre photo.", "err");
+      }
+
+      if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
+      avatarPreviewUrl = URL.createObjectURL(file);
+      avatarImg.src = avatarPreviewUrl;
+      setNotice(statusEl, "Aperçu affiché, enregistrement en cours...", "");
+
       try {
         const newPath = await uploadUserMedia("avatar", file, "avatar");
-        const { error } = await sb.from("profiles").update({ avatar_path: newPath }).eq("id", currentUser.id);
+        const { error } = await sb
+          .from("profiles")
+          .update({ avatar_path: newPath })
+          .eq("id", currentUser.id);
+
         if (error) return setNotice(statusEl, error.message, "err");
-        setNotice(statusEl, "Photo de profil mise à jour !", "ok");
-        await renderMemberState();
+
+        setNotice(statusEl, "Photo enregistrée sur votre profil.", "ok");
+        const signed = await resolveMediaUrl("avatar", newPath);
+        if (signed) {
+          avatarImg.src = signed;
+          if (avatarPreviewUrl) {
+            URL.revokeObjectURL(avatarPreviewUrl);
+            avatarPreviewUrl = null;
+          }
+        }
+        await Promise.all([
+          loadProfiles("featuredProfilesGrid", 6),
+          loadProfiles("profilesGrid", 36)
+        ]);
       } catch (err) {
         setNotice(statusEl, err.message || "Erreur lors de l'envoi.", "err");
       }
+    }
+
+    updateAvatarInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      handleAvatarAutoUpload(file);
+    });
+
+    saveAvatarBtn.addEventListener("click", () => {
+      const file = updateAvatarInput.files?.[0];
+      if (!file) {
+        return setNotice(document.getElementById("memberStatus"), "Choisissez d'abord une image.", "err");
+      }
+      handleAvatarAutoUpload(file);
+    });
+
+    document.getElementById("signupAvatarFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (signupPreviewUrl) URL.revokeObjectURL(signupPreviewUrl);
+      signupPreviewUrl = URL.createObjectURL(file);
+      const memberImg = document.getElementById("memberAvatarImg");
+      if (memberImg) memberImg.src = signupPreviewUrl;
     });
 
     document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
@@ -1271,38 +1326,6 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
-    document.getElementById("exitAdminBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
-
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("adminModalStatus");
-      const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("adminEmail").value.trim(), password: document.getElementById("adminPassword").value });
-      if (error) return setNotice(statusEl, error.message, "err");
-      const { data: adminProfile } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
-      if (adminProfile?.role !== "admin") {
-        await sb.auth.signOut();
-        return setNotice(statusEl, "Accès refusé : ce compte n'a pas le rôle administrateur.", "err");
-      }
-      currentUser = data.user;
-      document.getElementById("adminModal").classList.add("hidden");
-      showView("admin");
-    });
-
-    document.getElementById("adminServiceForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("adminServiceStatus");
-      const { error } = await sb.from("services").insert({
-        label: document.getElementById("adminServiceLabel").value.trim().toUpperCase(),
-        slug: document.getElementById("adminServiceSlug").value.trim().toLowerCase().replace(/\s+/g, "_"),
-        city: document.getElementById("adminServiceCity").value.trim() || "Parakou",
-        description: document.getElementById("adminServiceDesc").value.trim(),
-        is_active: true
-      });
-      if (error) return setNotice(statusEl, error.message, "err");
-      document.getElementById("adminServiceForm").reset();
-      setNotice(statusEl, "Service enregistré.", "ok");
-      await Promise.all([loadAdminServices(), loadServicesCatalog()]);
-    });
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1352,10 +1375,7 @@
 
     document.getElementById("openSubscriptionBtn").addEventListener("click", openSubscriptionModal);
     document.getElementById("closeSubModalBtn").addEventListener("click", () => document.getElementById("subscriptionModal").classList.add("hidden"));
-    document.getElementById("adminFooterLink").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("adminModal").classList.remove("hidden"); });
-    document.getElementById("closeAdminModalBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("hidden"));
-    document.getElementById("adminRoleFilter").addEventListener("change", loadAdminAccounts);
-    document.getElementById("resetServiceFormBtn").addEventListener("click", () => document.getElementById("adminServiceForm").reset());
+    document.getElementById("closeClientDetailBtn").addEventListener("click", () => document.getElementById("clientDetailModal").classList.add("hidden"));
 
     document.querySelectorAll(".password-toggle").forEach((btn) => btn.addEventListener("click", () => {
       const input = document.getElementById(btn.dataset.target);
@@ -1386,7 +1406,10 @@
       const now = Date.now();
       clickTimes = clickTimes.filter((t) => now - t < 3000);
       clickTimes.push(now);
-      if (clickTimes.length >= 5) { clickTimes = []; document.getElementById("adminModal").classList.remove("hidden"); }
+      if (clickTimes.length >= 5) {
+        clickTimes = [];
+        window.open(ADMIN_URL, "_blank", "noopener,noreferrer");
+      }
     });
 
     (async () => {
@@ -1395,7 +1418,6 @@
       currentUser = session?.user || null;
       await renderMemberState();
       await loadProfiles("featuredProfilesGrid", 6);
-      if (location.hash === "#admin") document.getElementById("adminModal").classList.remove("hidden");
     })();
   </script>
 </body>
