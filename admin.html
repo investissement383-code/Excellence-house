@@ -145,7 +145,7 @@
 
     table {
       width: 100%;
-      min-width: 840px;
+      min-width: 900px;
       border-collapse: collapse;
       font-size: 13.5px;
       color: var(--text);
@@ -188,10 +188,7 @@
       line-height: 1.4;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
+    tbody tr:last-child td { border-bottom: none; }
     th:last-child, td:last-child { border-right: none; }
 
     .avatar {
@@ -310,6 +307,7 @@
                 <th>#</th>
                 <th>Avatar</th>
                 <th>Pseudo</th>
+                <th>Âge</th>
                 <th>WhatsApp</th>
                 <th>Ville</th>
                 <th>Rôle</th>
@@ -389,6 +387,20 @@
       el.classList.remove("hidden");
     }
 
+    function computeAge(birthDateStr) {
+      if (!birthDateStr) return "—";
+      const match = String(birthDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return "—";
+      const y = Number(match[1]);
+      const m = Number(match[2]);
+      const d = Number(match[3]);
+      const today = new Date();
+      let age = today.getFullYear() - y;
+      const diff = today.getMonth() + 1 - m;
+      if (diff < 0 || (diff === 0 && today.getDate() < d)) age--;
+      return age >= 0 && age < 130 ? `${age} ans` : "—";
+    }
+
     function normalizePath(bucketKey, raw) {
       if (!raw) return null;
       if (/^https?:\/\//i.test(raw)) return raw;
@@ -460,7 +472,7 @@
       notice.classList.add("hidden");
 
       const [profilesRes, contactsRes, bookingsRes, requestsRes] = await Promise.all([
-        sb.from("profiles").select("id, display_name, city, role, service_type, account_status, avatar_path, created_at").order("created_at", { ascending: false }).limit(100),
+        sb.from("profiles").select("id, display_name, birth_date, city, role, service_type, account_status, avatar_path, created_at").order("created_at", { ascending: false }).limit(100),
         sb.from("profile_contacts").select("profile_id, whatsapp_number"),
         sb.from("bookings").select("id, client_id, service_type, booking_date, time_slot, status, created_at").order("created_at", { ascending: false }).limit(100),
         sb.from("contact_unlock_requests").select("id, client_id, plan_id, payment_method, payment_reference, note, status, created_at").order("created_at", { ascending: false }).limit(100)
@@ -481,6 +493,7 @@
           ? `<img src="${avatarUrl}" alt="" class="avatar" onerror="this.remove()" />`
           : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">EH</div>`;
 
+        const ageText = computeAge(p.birth_date);
         const rawWa = contactsMap.get(p.id) || "";
         const waHref = formatWhatsappHref(rawWa);
         const waCell = waHref
@@ -493,6 +506,7 @@
             <td><strong>${index + 1}</strong></td>
             <td>${avatarCell}</td>
             <td><strong>${p.display_name || "—"}</strong></td>
+            <td><strong>${ageText}</strong></td>
             <td>${waCell}</td>
             <td>${p.city || "—"}</td>
             <td>${p.role || "—"}</td>
@@ -507,7 +521,7 @@
           </tr>
         `;
       }));
-      document.getElementById("profilesBody").innerHTML = profileRows.join("") || `<tr><td colspan="9" style="text-align:center;">Aucun profil inscrit.</td></tr>`;
+      document.getElementById("profilesBody").innerHTML = profileRows.join("") || `<tr><td colspan="10" style="text-align:center;">Aucun profil inscrit.</td></tr>`;
 
       document.getElementById("bookingsBody").innerHTML = bookings.map((b, index) => {
         const st = b.status || "pending";
