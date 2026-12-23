@@ -767,27 +767,50 @@
     </footer>
   </div>
 
-  <!-- MODALE MOT DE PASSE OUBLIÉ (ENVOI LIEN) + NOUVEAU MOT DE PASSE -->
+  <!-- MODALE MOT DE PASSE OUBLIÉ (OTP + NOUVEAU MOT DE PASSE) -->
   <div id="recoveryModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">RÉINITIALISATION DU MOT DE PASSE</h3>
 
+      <!-- Étape 1 : Envoi du code -->
       <form id="sendRecoveryLinkForm">
         <div class="field">
           <label for="recoveryEmail">Adresse e-mail du compte</label>
-          <input id="recoveryEmail" type="email" required placeholder="votre@email.com" />
+          <input id="recoveryEmail" type="email" required placeholder="votre@email.com" autocomplete="email" />
         </div>
         <div class="cta-row">
-          <button type="submit" class="btn btn-gold" style="flex:1">Envoyer le lien par e-mail</button>
+          <button type="submit" class="btn btn-gold" style="flex:1">Envoyer le code par e-mail</button>
           <button type="button" class="btn close-recovery-btn">Fermer</button>
         </div>
       </form>
 
-      <form id="setNewPasswordForm" class="hidden" style="margin-top:14px; border-top:2px solid var(--border); padding-top:14px;">
+      <!-- Étape 2 : Vérification du code OTP -->
+      <form id="verifyRecoveryOtpForm" class="hidden">
+        <div class="field">
+          <label for="recoveryOtpCode">Code reçu par e-mail</label>
+          <input
+            id="recoveryOtpCode"
+            type="text"
+            inputmode="numeric"
+            maxlength="10"
+            required
+            placeholder="Collez le code reçu (ex: 37217575)"
+            autocomplete="one-time-code"
+          />
+        </div>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold" style="flex:1">Vérifier le code</button>
+          <button type="button" id="backToRecoveryEmailBtn" class="btn">Changer d'e-mail</button>
+          <button type="button" class="btn close-recovery-btn">Fermer</button>
+        </div>
+      </form>
+
+      <!-- Étape 3 : Nouveau mot de passe -->
+      <form id="setNewPasswordForm" class="hidden">
         <div class="field">
           <label for="recoveryNewPassword">Nouveau mot de passe</label>
           <div class="password-row">
-            <input id="recoveryNewPassword" type="password" required minlength="6" placeholder="Minimum 6 caractères" />
+            <input id="recoveryNewPassword" type="password" required minlength="6" placeholder="Minimum 6 caractères" autocomplete="new-password" />
             <button type="button" class="password-toggle" data-target="recoveryNewPassword">Afficher</button>
           </div>
         </div>
@@ -1427,11 +1450,13 @@
 
     const recoveryModal = document.getElementById("recoveryModal");
     const sendRecoveryLinkForm = document.getElementById("sendRecoveryLinkForm");
+    const verifyRecoveryOtpForm = document.getElementById("verifyRecoveryOtpForm");
     const setNewPasswordForm = document.getElementById("setNewPasswordForm");
     const recoveryStatus = document.getElementById("recoveryStatus");
 
     function openRecoveryModal(mode = "email") {
       sendRecoveryLinkForm.classList.toggle("hidden", mode !== "email");
+      verifyRecoveryOtpForm.classList.toggle("hidden", mode !== "otp");
       setNewPasswordForm.classList.toggle("hidden", mode !== "password");
       recoveryStatus.classList.add("hidden");
       recoveryModal.classList.remove("hidden");
@@ -1440,6 +1465,11 @@
     document.getElementById("forgotPasswordBtn").addEventListener("click", () => {
       const loginEmail = document.getElementById("loginEmail").value.trim();
       if (loginEmail) document.getElementById("recoveryEmail").value = loginEmail;
+      document.getElementById("recoveryOtpCode").value = "";
+      openRecoveryModal("email");
+    });
+
+    document.getElementById("backToRecoveryEmailBtn").addEventListener("click", () => {
       openRecoveryModal("email");
     });
 
@@ -1458,7 +1488,28 @@
         redirectTo: `${window.location.origin}/`
       });
       if (error) return setNotice(recoveryStatus, error.message, "err");
-      setNotice(recoveryStatus, "Lien de réinitialisation envoyé. Cliquez dessus dans votre boîte mail pour ouvrir le changement de mot de passe.", "ok");
+      document.getElementById("recoveryOtpCode").value = "";
+      openRecoveryModal("otp");
+      document.getElementById("recoveryOtpCode").focus();
+      setNotice(recoveryStatus, "Code envoyé par e-mail. Collez-le ci-dessus puis cliquez sur « Vérifier le code ».", "ok");
+    });
+
+    verifyRecoveryOtpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("recoveryEmail").value.trim();
+      const token = document.getElementById("recoveryOtpCode").value.replace(/\s+/g, "");
+      if (!token) return setNotice(recoveryStatus, "Veuillez coller le code reçu par e-mail.", "err");
+
+      const { error } = await sb.auth.verifyOtp({
+        email,
+        token,
+        type: "recovery"
+      });
+      if (error) return setNotice(recoveryStatus, `Code invalide ou expiré : ${error.message}`, "err");
+
+      openRecoveryModal("password");
+      document.getElementById("recoveryNewPassword").focus();
+      setNotice(recoveryStatus, "Code validé. Saisissez maintenant votre nouveau mot de passe.", "ok");
     });
 
     setNewPasswordForm.addEventListener("submit", async (e) => {
@@ -1469,6 +1520,7 @@
       currentUser = data?.user || currentUser;
       setNotice(recoveryStatus, "Mot de passe mis à jour avec succès.", "ok");
       await renderMemberState();
+      setTimeout(() => recoveryModal.classList.add("hidden"), 1200);
     });
 
     sb.auth.onAuthStateChange(async (event, session) => {
