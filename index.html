@@ -646,7 +646,7 @@
               </div>
             </div>
             <div style="margin-bottom: 12px; text-align:center;">
-              <button type="button" id="forgotPasswordBtn" class="link-btn">Mot de passe oublié ?</button>
+              <button type="button" id="forgotPasswordBtn" class="link-btn">Mot de passe oublié ? (Code par e-mail)</button>
             </div>
             <button type="submit" class="btn btn-gold" style="width:100%">Se connecter</button>
             <div id="loginStatus" class="notice hidden"></div>
@@ -764,6 +764,44 @@
         <button type="button" class="link-btn" data-legal="privacy">Politique de confidentialité</button>
       </div>
     </footer>
+  </div>
+
+  <!-- MODALE MOT DE PASSE OUBLIÉ (CODE OTP PAR MAIL) -->
+  <div id="recoveryModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">RÉINITIALISATION PAR CODE E-MAIL</h3>
+
+      <form id="sendRecoveryCodeForm">
+        <div class="field">
+          <label for="recoveryEmail">Adresse e-mail du compte</label>
+          <input id="recoveryEmail" type="email" required placeholder="votre@email.com" />
+        </div>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold" style="flex:1">Envoyer le code par e-mail</button>
+          <button type="button" class="btn close-recovery-btn">Fermer</button>
+        </div>
+      </form>
+
+      <form id="verifyRecoveryOtpForm" class="hidden" style="margin-top:14px; border-top:2px solid var(--border); padding-top:14px;">
+        <div class="field">
+          <label for="recoveryCode">Code reçu par e-mail (OTP)</label>
+          <input id="recoveryCode" type="text" required inputmode="numeric" autocomplete="one-time-code" placeholder="Ex: 123456" />
+        </div>
+        <div class="field">
+          <label for="recoveryNewPassword">Nouveau mot de passe</label>
+          <div class="password-row">
+            <input id="recoveryNewPassword" type="password" required minlength="6" placeholder="Minimum 6 caractères" />
+            <button type="button" class="password-toggle" data-target="recoveryNewPassword">Afficher</button>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-gold" style="flex:1">Valider le code &amp; changer le mot de passe</button>
+          <button type="button" class="btn close-recovery-btn">Fermer</button>
+        </div>
+      </form>
+
+      <div id="recoveryStatus" class="notice hidden"></div>
+    </div>
   </div>
 
   <!-- MODALE DÉTAIL CLIENT -->
@@ -1390,13 +1428,48 @@
       if (memberImg) memberImg.src = signupPreviewUrl;
     });
 
-    document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("loginStatus");
-      const email = document.getElementById("loginEmail").value.trim();
-      if (!email) return setNotice(statusEl, "Saisissez votre adresse e-mail.", "err");
+    const recoveryModal = document.getElementById("recoveryModal");
+    const sendRecoveryCodeForm = document.getElementById("sendRecoveryCodeForm");
+    const verifyRecoveryOtpForm = document.getElementById("verifyRecoveryOtpForm");
+    const recoveryStatus = document.getElementById("recoveryStatus");
+
+    document.getElementById("forgotPasswordBtn").addEventListener("click", () => {
+      const loginEmail = document.getElementById("loginEmail").value.trim();
+      if (loginEmail) document.getElementById("recoveryEmail").value = loginEmail;
+      verifyRecoveryOtpForm.classList.add("hidden");
+      recoveryStatus.classList.add("hidden");
+      recoveryModal.classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".close-recovery-btn").forEach((btn) => {
+      btn.addEventListener("click", () => recoveryModal.classList.add("hidden"));
+    });
+
+    sendRecoveryCodeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("recoveryEmail").value.trim();
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
-      if (error) return setNotice(statusEl, error.message, "err");
-      setNotice(statusEl, "E-mail de réinitialisation envoyé.", "ok");
+      if (error) return setNotice(recoveryStatus, error.message, "err");
+      verifyRecoveryOtpForm.classList.remove("hidden");
+      setNotice(recoveryStatus, "Code envoyé par e-mail. Saisissez le code puis votre nouveau mot de passe.", "ok");
+    });
+
+    verifyRecoveryOtpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("recoveryEmail").value.trim();
+      const token = document.getElementById("recoveryCode").value.trim();
+      const password = document.getElementById("recoveryNewPassword").value;
+
+      const { data, error: otpErr } = await sb.auth.verifyOtp({ email, token, type: "recovery" });
+      if (otpErr) return setNotice(recoveryStatus, otpErr.message, "err");
+
+      const { error: updErr } = await sb.auth.updateUser({ password });
+      if (updErr) return setNotice(recoveryStatus, updErr.message, "err");
+
+      currentUser = data?.user || currentUser;
+      setNotice(recoveryStatus, "Mot de passe mis à jour avec succès.", "ok");
+      document.getElementById("loginEmail").value = email;
+      await renderMemberState();
     });
 
     document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
