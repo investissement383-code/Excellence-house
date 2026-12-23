@@ -472,14 +472,19 @@
       notice.classList.add("hidden");
 
       const [profilesRes, contactsRes, bookingsRes, requestsRes] = await Promise.all([
-        sb.from("profiles").select("id, display_name, birth_date, city, role, service_type, account_status, avatar_path, created_at").order("created_at", { ascending: false }).limit(100),
-        sb.from("profile_contacts").select("profile_id, whatsapp_number"),
+        sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(100),
+        sb.from("profile_contacts").select("*"),
         sb.from("bookings").select("id, client_id, service_type, booking_date, time_slot, status, created_at").order("created_at", { ascending: false }).limit(100),
         sb.from("contact_unlock_requests").select("id, client_id, plan_id, payment_method, payment_reference, note, status, created_at").order("created_at", { ascending: false }).limit(100)
       ]);
 
       const profiles = profilesRes.data || [];
-      const contactsMap = new Map((contactsRes.data || []).map((c) => [c.profile_id, c.whatsapp_number]));
+      const contactsMap = new Map(
+        (contactsRes.data || []).map((c) => [
+          c.profile_id || c.user_id || c.id,
+          c.whatsapp_number || c.whatsapp || c.phone || ""
+        ])
+      );
       const bookings = bookingsRes.data || [];
       const requests = requestsRes.data || [];
 
@@ -494,7 +499,7 @@
           : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">EH</div>`;
 
         const ageText = computeAge(p.birth_date);
-        const rawWa = contactsMap.get(p.id) || "";
+        const rawWa = contactsMap.get(p.id) || p.whatsapp_number || p.whatsapp || p.phone || "";
         const waHref = formatWhatsappHref(rawWa);
         const waCell = waHref
           ? `<a class="btn btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${rawWa}</a>`
