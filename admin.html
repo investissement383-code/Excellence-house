@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Administration — EXCELLENCE HOUSE</title>
+  <title>Admin — EXCELLENCE HOUSE</title>
+  <meta name="theme-color" content="#2563eb" />
   <style>
     :root {
       --bg: #070c17;
       --surface: #0e172a;
       --surface-2: #16223b;
-      --blue: #3b82f6;
+      --blue: #2563eb;
       --blue-bright: #60a5fa;
       --gold: #d4af37;
       --border: #60a5fa;
-      --glow: 0 0 14px rgba(96, 165, 250, 0.24);
-      --text: #f1f5f9;
-      --muted: #9fb0c9;
+      --glow: 0 0 14px rgba(96, 165, 250, 0.26);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --danger: #e05252;
       --ok: #38b778;
-      --warn: #eab308;
     }
 
     * { box-sizing: border-box; }
@@ -31,110 +31,100 @@
       min-height: 100vh;
     }
 
-    .admin-shell { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
 
-    .admin-header {
+    .top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 14px 16px;
       background: var(--surface);
       border: 2px solid var(--border);
       box-shadow: var(--glow);
       border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .admin-title { margin: 0; font-size: 18px; letter-spacing: 0.06em; color: var(--blue-bright); text-transform: uppercase; }
-    .admin-sub { font-size: 12px; color: var(--muted); }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .title { margin: 0; font-size: 18px; color: var(--blue-bright); letter-spacing: 0.04em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .btn {
       border: 2px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 9px 13px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--glow);
+      gap: 6px;
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.18);
     }
 
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-active { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #93c5fd; color: #fff; }
-    .btn-ok { border-color: var(--ok); color: #8ff0be; background: rgba(56, 183, 120, 0.14); }
-    .btn-warn { border-color: var(--warn); color: #fde047; background: rgba(234, 179, 8, 0.14); }
-    .btn-danger { border-color: var(--danger); color: #ff9c9c; background: rgba(224, 82, 82, 0.14); }
+    .btn-gold {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd;
+      color: #fff;
+    }
+
+    .btn-ok { border-color: var(--ok); color: #a7f3d0; }
+    .btn-err { border-color: var(--danger); color: #fecaca; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
     .panel {
       background: var(--surface);
       border: 2px solid var(--border);
       box-shadow: var(--glow);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tabs .btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd;
+      color: #fff;
+      box-shadow: var(--glow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
-      text-align: left;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-    th { color: var(--blue-bright); text-transform: uppercase; font-size: 12px; letter-spacing: 0.04em; }
-
-    .wa-link { color: #8ff0be; text-decoration: none; font-weight: 600; }
-    .wa-link:hover { text-decoration: underline; }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 2px solid var(--border);
+    .stat {
       background: var(--surface-2);
-    }
-    .badge.verified, .badge.approved, .badge.confirmed { border-color: var(--ok); color: #8ff0be; background: rgba(56, 183, 120, 0.16); }
-    .badge.suspended, .badge.rejected, .badge.cancelled { border-color: var(--danger); color: #ff9c9c; background: rgba(224, 82, 82, 0.16); }
-    .badge.pending { border-color: var(--warn); color: #fde047; background: rgba(234, 179, 8, 0.16); }
-
-    .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .notice {
-      padding: 12px 14px;
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
       border-radius: 12px;
-      font-size: 13px;
-      margin-top: 12px;
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      line-height: 1.45;
+      padding: 14px;
     }
-    .notice.err { border-color: var(--danger); color: #ff9c9c; box-shadow: 0 0 12px rgba(224, 82, 82, 0.28); }
-    .notice.ok { border-color: var(--ok); color: #8ff0be; box-shadow: 0 0 12px rgba(56, 183, 120, 0.28); }
-    .hidden { display: none !important; }
+
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
-    .field input {
+    .field input, .field select {
       background: var(--surface-2);
       border: 2px solid var(--border);
       color: var(--text);
@@ -143,25 +133,125 @@
       font-size: 14px;
       width: 100%;
     }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      box-shadow: var(--glow);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    thead th {
+      background: #13223e;
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 12px;
+      border-bottom: 2px solid var(--border);
+      border-right: 2px solid rgba(96, 165, 250, 0.45);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 2px solid var(--border);
+      background: rgba(14, 23, 42, 0.96);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(22, 34, 59, 0.92);
+    }
+
+    tbody tr:hover {
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    tbody td {
+      padding: 12px;
+      border-bottom: 2px solid rgba(96, 165, 250, 0.72);
+      border-right: 2px solid rgba(96, 165, 250, 0.35);
+      vertical-align: middle;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    th:last-child, td:last-child { border-right: none; }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: rgba(37, 99, 235, 0.18);
+      color: #bfdbfe;
+      text-transform: uppercase;
+    }
+    .badge.verified, .badge.confirmed, .badge.approved {
+      border-color: var(--ok);
+      color: #a7f3d0;
+      background: rgba(56, 183, 120, 0.16);
+    }
+    .badge.suspended, .badge.cancelled, .badge.rejected {
+      border-color: var(--danger);
+      color: #fecaca;
+      background: rgba(224, 82, 82, 0.16);
+    }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+    }
+    .notice.err { border-color: var(--danger); color: #fecaca; }
+    .notice.ok { border-color: var(--ok); color: #a7f3d0; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="admin-shell">
-    <header class="admin-header">
+  <div class="wrap">
+    <header class="top">
       <div>
-        <h1 class="admin-title">EXCELLENCE HOUSE — Administration</h1>
-        <div id="adminSessionInfo" class="admin-sub">Vérification de session en cours...</div>
+        <h1 class="title">ADMINISTRATION — EXCELLENCE HOUSE</h1>
+        <div id="adminIdentity" class="sub">Vérification de session en cours…</div>
       </div>
-      <div class="actions-cell">
-        <a class="btn btn-sm" href="https://excellenchouse.netlify.app/">Retour au site</a>
-        <button type="button" id="refreshAllBtn" class="btn btn-sm">Actualiser</button>
-        <button type="button" id="logoutAdminBtn" class="btn btn-sm btn-danger hidden">Déconnexion</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="/">Retour au site</a>
+        <button type="button" id="refreshBtn" class="btn hidden">Actualiser</button>
+        <button type="button" id="logoutBtn" class="btn btn-err hidden">Déconnexion</button>
       </div>
     </header>
 
-    <!-- Connexion Admin si non connecté -->
-    <section id="adminLoginPanel" class="panel">
-      <h2 style="margin-top:0; color:var(--blue-bright);">Connexion Administrateur</h2>
+    <section id="authBox" class="panel" style="max-width:460px; margin:24px auto;">
+      <h2 style="margin:0 0 12px; font-size:17px; color:var(--blue-bright);">Connexion Administrateur</h2>
       <form id="adminLoginForm">
         <div class="field">
           <label for="adminEmail">Adresse e-mail</label>
@@ -171,17 +261,42 @@
           <label for="adminPassword">Mot de passe</label>
           <input id="adminPassword" type="password" required minlength="6" placeholder="Mot de passe" />
         </div>
-        <button type="submit" class="btn btn-active">Se connecter</button>
+        <button type="submit" class="btn btn-gold" style="width:100%">Se connecter</button>
+        <div id="authNotice" class="notice hidden"></div>
       </form>
-      <div id="adminBanner" class="notice hidden"></div>
     </section>
 
-    <!-- Tableau de bord Admin -->
-    <section id="adminDashboard" class="hidden">
+    <section id="deniedBox" class="panel hidden" style="max-width:520px; margin:24px auto; text-align:center;">
+      <h2 style="margin:0 0 8px; color:#fecaca;">Accès refusé</h2>
+      <p style="color:var(--muted); margin:0 0 14px;">
+        Ce compte n'a pas le rôle <strong>ADMIN</strong>. Connectez-vous avec un compte administrateur autorisé.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn btn-gold" href="/">Retour à l'accueil</a>
+        <button type="button" id="deniedLogoutBtn" class="btn">Changer de compte</button>
+      </div>
+    </section>
+
+    <section id="adminApp" class="hidden">
+      <div class="stats">
+        <div class="stat">
+          <div id="statProfiles" class="stat-val">0</div>
+          <div class="stat-lbl">Profils inscrits</div>
+        </div>
+        <div class="stat">
+          <div id="statBookings" class="stat-val">0</div>
+          <div class="stat-lbl">Réservations</div>
+        </div>
+        <div class="stat">
+          <div id="statRequests" class="stat-val">0</div>
+          <div class="stat-lbl">Demandes / Abonnements</div>
+        </div>
+      </div>
+
       <div class="tabs">
-        <button type="button" class="btn btn-active" data-tab="profiles">Profils (Tableau)</button>
+        <button type="button" class="btn active" data-tab="profiles">Profils (Tableau)</button>
         <button type="button" class="btn" data-tab="bookings">Réservations</button>
-        <button type="button" class="btn" data-tab="subscriptions">Abonnements &amp; Preuves</button>
+        <button type="button" class="btn" data-tab="requests">Abonnements &amp; Preuves</button>
       </div>
 
       <div id="tab-profiles" class="panel">
@@ -189,16 +304,19 @@
           <table>
             <thead>
               <tr>
-                <th>Membre</th>
+                <th>#</th>
+                <th>Avatar</th>
+                <th>Pseudo</th>
                 <th>Âge</th>
                 <th>WhatsApp</th>
-                <th>Service / Rôle</th>
                 <th>Ville</th>
+                <th>Rôle</th>
+                <th>Service</th>
                 <th>Statut</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="profilesTbody"></tbody>
+            <tbody id="profilesBody"></tbody>
           </table>
         </div>
       </div>
@@ -208,35 +326,40 @@
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>Service</th>
-                <th>Date / Créneau</th>
+                <th>Date</th>
+                <th>Créneau</th>
+                <th>Client ID</th>
                 <th>Statut</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="bookingsTbody"></tbody>
+            <tbody id="bookingsBody"></tbody>
           </table>
         </div>
       </div>
 
-      <div id="tab-subscriptions" class="panel hidden">
+      <div id="tab-requests" class="panel hidden">
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>Formule</th>
-                <th>Paiement / Réf.</th>
-                <th>Preuve</th>
+                <th>Moyen</th>
+                <th>Référence</th>
+                <th>Note / Preuve</th>
                 <th>Statut</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="subscriptionsTbody"></tbody>
+            <tbody id="requestsBody"></tbody>
           </table>
         </div>
       </div>
 
-      <div id="dashboardBanner" class="notice hidden"></div>
+      <div id="adminNotice" class="notice hidden"></div>
     </section>
   </div>
 
@@ -245,6 +368,11 @@
     const SUPABASE_URL = "https://zttelfvmhqieyqbsmsdm.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const BUCKETS = {
+      avatar: "Avatar",
+      paymentProofs: "payment-proofs"
+    };
 
     const STATUS_LABELS = {
       pending: "EN ATTENTE",
@@ -256,15 +384,6 @@
       cancelled: "ANNULÉ"
     };
 
-    const ROLE_LABELS = {
-      client: "CLIENT",
-      escorte_fille: "ESCORTE FEMME",
-      bizzi_girl: "BIZZI GIRL",
-      escorte_homme: "ESCORTE HOMME",
-      residence: "RÉSIDENCE / BAR",
-      admin: "ADMIN"
-    };
-
     const BOOKING_STATUS_MAP = {
       approved: "confirmed",
       confirmed: "confirmed",
@@ -273,52 +392,28 @@
       cancelled: "cancelled"
     };
 
+    const authBox = document.getElementById("authBox");
+    const deniedBox = document.getElementById("deniedBox");
+    const adminApp = document.getElementById("adminApp");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const adminIdentity = document.getElementById("adminIdentity");
+
+    function showNotice(el, msg, type = "") {
+      el.textContent = msg;
+      el.className = `notice ${type}`.trim();
+      el.classList.remove("hidden");
+    }
+
     function formatStatusLabel(status) {
       const key = String(status || "").trim().toLowerCase();
       return STATUS_LABELS[key] || (status ? String(status).toUpperCase() : "INCONNU");
     }
 
-    function statusBadgeClass(status) {
-      const key = String(status || "").trim().toLowerCase();
-      if (["verified", "approved", "confirmed"].includes(key)) return `badge ${key}`;
-      if (["suspended", "rejected", "cancelled"].includes(key)) return `badge ${key}`;
-      return "badge pending";
-    }
-
-    function computeAge(birthDateStr) {
-      if (!birthDateStr) return "—";
-      const d = new Date(birthDateStr);
-      if (Number.isNaN(d.getTime())) return "—";
-      const today = new Date();
-      let age = today.getFullYear() - d.getFullYear();
-      const diff = today.getMonth() - d.getMonth();
-      if (diff < 0 || (diff === 0 && today.getDate() < d.getDate())) age--;
-      return age > 0 ? `${age} ans` : "—";
-    }
-
-    function formatWhatsappCell(rawNumber) {
-      const cleaned = String(rawNumber || "").trim();
-      if (!cleaned) return "—";
-      let digits = cleaned.replace(/\D+/g, "");
-      if (!digits) return escapeHtml(cleaned);
-      if (digits.length === 8 || digits.length === 10) {
-        digits = `229${digits}`;
-      }
-      return `<a class="wa-link" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleaned)}</a>`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function localizeAdminError(rawMessage = "") {
       const msg = String(rawMessage || "").toLowerCase();
       if (msg.includes("bookings_status_check")) {
-        return "Statut de réservation refusé par la base de données (contrainte bookings_status_check). Vérifiez les valeurs autorisées dans Supabase.";
+        return "Statut de réservation refusé par la base de données (contrainte bookings_status_check).";
       }
       if (msg.includes("check constraint")) {
         return "Valeur refusée par une règle de contrôle de la base de données.";
@@ -335,230 +430,259 @@
       return rawMessage ? `Erreur : ${rawMessage}` : "Une erreur est survenue.";
     }
 
-    function showBanner(el, message, type = "") {
-      if (!el) return;
-      el.textContent = message;
-      el.className = `notice ${type}`.trim();
-      el.classList.remove("hidden");
+    function computeAge(birthDateStr) {
+      if (!birthDateStr) return "—";
+      const match = String(birthDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return "—";
+      const y = Number(match[1]);
+      const m = Number(match[2]);
+      const d = Number(match[3]);
+      const today = new Date();
+      let age = today.getFullYear() - y;
+      const diff = today.getMonth() + 1 - m;
+      if (diff < 0 || (diff === 0 && today.getDate() < d)) age--;
+      return age >= 0 && age < 130 ? `${age} ans` : "—";
     }
 
-    function hideBanner(el) {
-      if (el) el.classList.add("hidden");
+    function normalizePath(bucketKey, raw) {
+      if (!raw) return null;
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const clean = String(raw).replace(/^\/+/, "");
+      const prefix = `${BUCKETS[bucketKey]}/`;
+      return clean.startsWith(prefix) ? clean.slice(prefix.length) : clean;
     }
 
-    function switchTab(tabName) {
-      ["profiles", "bookings", "subscriptions"].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
-      });
-      document.querySelectorAll(".tabs .btn").forEach((btn) => {
-        btn.classList.toggle("btn-active", btn.dataset.tab === tabName);
-      });
+    async function resolveUrl(bucketKey, raw) {
+      if (!raw) return null;
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const path = normalizePath(bucketKey, raw);
+      const bucket = sb.storage.from(BUCKETS[bucketKey]);
+      const { data: signed, error } = await bucket.createSignedUrl(path, 3600);
+      if (!error && signed?.signedUrl) return signed.signedUrl;
+      const { data: pub } = bucket.getPublicUrl(path);
+      return pub?.publicUrl || null;
     }
 
-    document.querySelectorAll(".tabs .btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    function formatWhatsappHref(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return null;
+      const normalized = (digits.length === 8 || digits.length === 10) ? `229${digits}` : digits;
+      return `https://wa.me/${normalized}`;
+    }
 
-    async function loadContactsMap(profileIds) {
-      const map = new Map();
-      if (!Array.isArray(profileIds) || !profileIds.length) return map;
+    async function checkAdminAccess() {
+      const { data: { session } } = await sb.auth.getSession();
+      const user = session?.user || null;
 
-      const { data, error } = await sb
-        .from("profile_contacts")
-        .select("profile_id, whatsapp_number")
-        .in("profile_id", profileIds);
-
-      if (error) {
-        showBanner(
-          document.getElementById("dashboardBanner"),
-          `Lecture WhatsApp impossible : ${localizeAdminError(error.message)}`,
-          "err"
-        );
-        return map;
+      if (!user) {
+        authBox.classList.remove("hidden");
+        deniedBox.classList.add("hidden");
+        adminApp.classList.add("hidden");
+        refreshBtn.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        adminIdentity.textContent = "Non connecté";
+        return;
       }
 
-      for (const row of data || []) {
-        if (row?.profile_id && row?.whatsapp_number) {
-          map.set(row.profile_id, row.whatsapp_number);
-        }
-      }
-      return map;
-    }
-
-    async function loadProfilesTable() {
-      const tbody = document.getElementById("profilesTbody");
-      const { data, error } = await sb
+      const { data: profile, error } = await sb
         .from("profiles")
-        .select("id, display_name, birth_date, city, role, service_type, account_status")
-        .order("created_at", { ascending: false })
-        .limit(100);
+        .select("id, display_name, role")
+        .eq("id", user.id)
+        .single();
 
-      if (error) {
-        showBanner(document.getElementById("dashboardBanner"), localizeAdminError(error.message), "err");
+      if (error || profile?.role !== "admin") {
+        authBox.classList.add("hidden");
+        deniedBox.classList.remove("hidden");
+        adminApp.classList.add("hidden");
+        refreshBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        adminIdentity.textContent = `${user.email} • Rôle : ${profile?.role || "inconnu"}`;
         return;
       }
 
-      const profiles = data || [];
-      const contactsMap = await loadContactsMap(profiles.map((p) => p.id));
+      authBox.classList.add("hidden");
+      deniedBox.classList.add("hidden");
+      adminApp.classList.remove("hidden");
+      refreshBtn.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      adminIdentity.textContent = `${profile.display_name || "Admin"} (${user.email}) • ADMIN`;
 
-      tbody.innerHTML = profiles.map((p) => {
-        const status = p.account_status || "pending";
-        const service = String(p.service_type || ROLE_LABELS[p.role] || p.role || "—").toUpperCase();
-        const whatsapp = contactsMap.get(p.id) || "";
+      await loadAllData();
+    }
+
+    async function loadAllData() {
+      const notice = document.getElementById("adminNotice");
+      notice.classList.add("hidden");
+
+      const [profilesRes, contactsRes, bookingsRes, requestsRes] = await Promise.all([
+        sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(100),
+        sb.from("profile_contacts").select("profile_id, whatsapp_number"),
+        sb.from("bookings").select("id, client_id, service_type, booking_date, time_slot, status, created_at").order("created_at", { ascending: false }).limit(100),
+        sb.from("contact_unlock_requests").select("id, client_id, plan_id, payment_method, payment_reference, note, status, created_at").order("created_at", { ascending: false }).limit(100)
+      ]);
+
+      const profiles = profilesRes.data || [];
+      const contactsMap = new Map(
+        (contactsRes.data || [])
+          .filter((c) => c?.profile_id && c?.whatsapp_number)
+          .map((c) => [c.profile_id, String(c.whatsapp_number).trim()])
+      );
+      const bookings = bookingsRes.data || [];
+      const requests = requestsRes.data || [];
+
+      document.getElementById("statProfiles").textContent = profiles.length;
+      document.getElementById("statBookings").textContent = bookings.length;
+      document.getElementById("statRequests").textContent = requests.length;
+
+      const profileRows = await Promise.all(profiles.map(async (p, index) => {
+        const avatarUrl = p.avatar_path ? await resolveUrl("avatar", p.avatar_path) : null;
+        const avatarCell = avatarUrl
+          ? `<img src="${avatarUrl}" alt="" class="avatar" onerror="this.remove()" />`
+          : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">EH</div>`;
+
+        const ageText = computeAge(p.birth_date);
+        const rawWa = contactsMap.get(p.id) || p.whatsapp_number || p.whatsapp || p.phone || "";
+        const waHref = formatWhatsappHref(rawWa);
+        const waCell = waHref
+          ? `<a class="btn btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${rawWa}</a>`
+          : "—";
+
+        const st = p.account_status || "pending";
         return `
           <tr>
-            <td><strong>${escapeHtml(p.display_name || "Membre")}</strong></td>
-            <td>${computeAge(p.birth_date)}</td>
-            <td>${formatWhatsappCell(whatsapp)}</td>
-            <td>${escapeHtml(service)}</td>
-            <td>${escapeHtml(p.city || "Parakou")}</td>
-            <td><span class="${statusBadgeClass(status)}">${formatStatusLabel(status)}</span></td>
-            <td class="actions-cell">
-              <button type="button" class="btn btn-sm btn-ok" onclick="updateProfileStatus('${p.id}', 'verified')">Valider</button>
-              <button type="button" class="btn btn-sm btn-warn" onclick="updateProfileStatus('${p.id}', 'suspended')">Suspendre</button>
+            <td><strong>${index + 1}</strong></td>
+            <td>${avatarCell}</td>
+            <td><strong>${p.display_name || "—"}</strong></td>
+            <td><strong>${ageText}</strong></td>
+            <td>${waCell}</td>
+            <td>${p.city || "—"}</td>
+            <td>${p.role || "—"}</td>
+            <td>${p.service_type || "—"}</td>
+            <td><span class="badge ${st}">${formatStatusLabel(st)}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setProfileStatus('${p.id}','verified')">Valider</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setProfileStatus('${p.id}','suspended')">Suspendre</button>
+              </div>
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="7">Aucun profil trouvé.</td></tr>`;
+      }));
+      document.getElementById("profilesBody").innerHTML = profileRows.join("") || `<tr><td colspan="10" style="text-align:center;">Aucun profil inscrit.</td></tr>`;
+
+      document.getElementById("bookingsBody").innerHTML = bookings.map((b, index) => {
+        const st = b.status || "pending";
+        return `
+          <tr>
+            <td><strong>${index + 1}</strong></td>
+            <td>${b.service_type || "—"}</td>
+            <td>${b.booking_date || "—"}</td>
+            <td>${b.time_slot || "—"}</td>
+            <td><code>${String(b.client_id || "").slice(0, 8)}</code></td>
+            <td><span class="badge ${st}">${formatStatusLabel(st)}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setBookingStatus('${b.id}','confirmed')">Confirmer</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setBookingStatus('${b.id}','cancelled')">Annuler</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7" style="text-align:center;">Aucune réservation.</td></tr>`;
+
+      const requestRows = await Promise.all(requests.map(async (r, index) => {
+        let proofLink = r.note || "—";
+        if (typeof r.note === "string" && r.note.startsWith("proof:")) {
+          const proofPath = r.note.slice("proof:".length);
+          const url = await resolveUrl("paymentProofs", proofPath);
+          if (url) proofLink = `<a class="btn btn-sm" href="${url}" target="_blank" rel="noopener noreferrer">Voir preuve</a>`;
+        }
+        const st = r.status || "pending";
+        return `
+          <tr>
+            <td><strong>${index + 1}</strong></td>
+            <td>${r.plan_id || "—"}</td>
+            <td>${r.payment_method || "—"}</td>
+            <td>${r.payment_reference || "—"}</td>
+            <td>${proofLink}</td>
+            <td><span class="badge ${st}">${formatStatusLabel(st)}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-ok" onclick="setRequestStatus('${r.id}','approved')">Approuver</button>
+                <button type="button" class="btn btn-sm btn-err" onclick="setRequestStatus('${r.id}','rejected')">Refuser</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }));
+      document.getElementById("requestsBody").innerHTML = requestRows.join("") || `<tr><td colspan="7" style="text-align:center;">Aucune demande.</td></tr>`;
+
+      const errors = [];
+      if (profilesRes.error) errors.push(`Profils : ${localizeAdminError(profilesRes.error.message)}`);
+      if (contactsRes.error) errors.push(`WhatsApp (profile_contacts) : ${localizeAdminError(contactsRes.error.message)}`);
+      if (bookingsRes.error) errors.push(`Réservations : ${localizeAdminError(bookingsRes.error.message)}`);
+      if (requestsRes.error) errors.push(`Demandes : ${localizeAdminError(requestsRes.error.message)}`);
+      if (errors.length) {
+        showNotice(notice, `Lecture partielle — ${errors.join(" | ")}`, "err");
+      }
     }
 
-    window.updateProfileStatus = async (id, nextStatus) => {
-      const banner = document.getElementById("dashboardBanner");
-      hideBanner(banner);
-      const { error } = await sb.from("profiles").update({ account_status: nextStatus }).eq("id", id);
-      if (error) return showBanner(banner, localizeAdminError(error.message), "err");
-      showBanner(banner, `Statut du profil mis à jour : ${formatStatusLabel(nextStatus)}.`, "ok");
-      await loadProfilesTable();
+    window.setProfileStatus = async (id, account_status) => {
+      const notice = document.getElementById("adminNotice");
+      const { error } = await sb.from("profiles").update({ account_status }).eq("id", id);
+      if (error) return showNotice(notice, localizeAdminError(error.message), "err");
+      showNotice(notice, `Statut profil mis à jour : ${formatStatusLabel(account_status)}`, "ok");
+      await loadAllData();
     };
 
-    async function loadBookingsTable() {
-      const tbody = document.getElementById("bookingsTbody");
-      const { data, error } = await sb
-        .from("bookings")
-        .select("id, service_type, booking_date, time_slot, status")
-        .order("created_at", { ascending: false })
-        .limit(100);
-
-      if (error) {
-        showBanner(document.getElementById("dashboardBanner"), localizeAdminError(error.message), "err");
-        return;
-      }
-
-      tbody.innerHTML = (data || []).map((b) => {
-        const status = b.status || "pending";
-        return `
-          <tr>
-            <td>${escapeHtml(String(b.service_type || "—").toUpperCase())}</td>
-            <td>${escapeHtml(b.booking_date || "—")} • ${escapeHtml(b.time_slot || "—")}</td>
-            <td><span class="${statusBadgeClass(status)}">${formatStatusLabel(status)}</span></td>
-            <td class="actions-cell">
-              <button type="button" class="btn btn-sm btn-ok" onclick="updateBookingStatus('${b.id}', 'confirmed')">Valider</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="updateBookingStatus('${b.id}', 'cancelled')">Refuser</button>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="4">Aucune réservation trouvée.</td></tr>`;
-    }
-
-    window.updateBookingStatus = async (id, nextStatus) => {
-      const banner = document.getElementById("dashboardBanner");
-      hideBanner(banner);
-      const normalized = BOOKING_STATUS_MAP[String(nextStatus || "").toLowerCase()] || "pending";
+    window.setBookingStatus = async (id, status) => {
+      const notice = document.getElementById("adminNotice");
+      const normalized = BOOKING_STATUS_MAP[String(status || "").toLowerCase()] || "pending";
       const { error } = await sb.from("bookings").update({ status: normalized }).eq("id", id);
-      if (error) return showBanner(banner, localizeAdminError(error.message), "err");
-      showBanner(banner, `Réservation mise à jour : ${formatStatusLabel(normalized)}.`, "ok");
-      await loadBookingsTable();
+      if (error) return showNotice(notice, localizeAdminError(error.message), "err");
+      showNotice(notice, `Réservation mise à jour : ${formatStatusLabel(normalized)}`, "ok");
+      await loadAllData();
     };
 
-    async function loadSubscriptionsTable() {
-      const tbody = document.getElementById("subscriptionsTbody");
-      const { data, error } = await sb
-        .from("contact_unlock_requests")
-        .select("id, plan_id, payment_method, payment_reference, note, status")
-        .order("created_at", { ascending: false })
-        .limit(100);
-
-      if (error) {
-        showBanner(document.getElementById("dashboardBanner"), localizeAdminError(error.message), "err");
-        return;
-      }
-
-      tbody.innerHTML = (data || []).map((r) => {
-        const status = r.status || "pending";
-        const proofText = r.note && r.note.startsWith("proof:") ? r.note.slice(6) : (r.note || "—");
-        return `
-          <tr>
-            <td>${escapeHtml(r.plan_id || "—")}</td>
-            <td>${escapeHtml(r.payment_method || "—")} • ${escapeHtml(r.payment_reference || "—")}</td>
-            <td>${escapeHtml(proofText)}</td>
-            <td><span class="${statusBadgeClass(status)}">${formatStatusLabel(status)}</span></td>
-            <td class="actions-cell">
-              <button type="button" class="btn btn-sm btn-ok" onclick="updateRequestStatus('${r.id}', 'approved')">Valider</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="updateRequestStatus('${r.id}', 'rejected')">Rejeter</button>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="5">Aucune demande trouvée.</td></tr>`;
-    }
-
-    window.updateRequestStatus = async (id, nextStatus) => {
-      const banner = document.getElementById("dashboardBanner");
-      hideBanner(banner);
-      const { error } = await sb.from("contact_unlock_requests").update({ status: nextStatus }).eq("id", id);
-      if (error) return showBanner(banner, localizeAdminError(error.message), "err");
-      showBanner(banner, `Demande mise à jour : ${formatStatusLabel(nextStatus)}.`, "ok");
-      await loadSubscriptionsTable();
+    window.setRequestStatus = async (id, status) => {
+      const notice = document.getElementById("adminNotice");
+      const { error } = await sb.from("contact_unlock_requests").update({ status }).eq("id", id);
+      if (error) return showNotice(notice, localizeAdminError(error.message), "err");
+      showNotice(notice, `Demande mise à jour : ${formatStatusLabel(status)}`, "ok");
+      await loadAllData();
     };
-
-    async function refreshAll() {
-      await Promise.all([loadProfilesTable(), loadBookingsTable(), loadSubscriptionsTable()]);
-    }
-
-    document.getElementById("refreshAllBtn").addEventListener("click", refreshAll);
 
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const banner = document.getElementById("adminBanner");
-      hideBanner(banner);
-      const { data, error } = await sb.auth.signInWithPassword({
+      const notice = document.getElementById("authNotice");
+      const { error } = await sb.auth.signInWithPassword({
         email: document.getElementById("adminEmail").value.trim(),
         password: document.getElementById("adminPassword").value
       });
-      if (error) return showBanner(banner, localizeAdminError(error.message), "err");
-      await syncAuth(data.session);
+      if (error) return showNotice(notice, localizeAdminError(error.message), "err");
+      await checkAdminAccess();
     });
 
-    document.getElementById("logoutAdminBtn").addEventListener("click", async () => {
+    async function signOutAdmin() {
       await sb.auth.signOut();
-      await syncAuth(null);
-    });
-
-    async function syncAuth(session) {
-      const user = session?.user || null;
-      const loginPanel = document.getElementById("adminLoginPanel");
-      const dashboard = document.getElementById("adminDashboard");
-      const logoutBtn = document.getElementById("logoutAdminBtn");
-      const sessionInfo = document.getElementById("adminSessionInfo");
-
-      if (!user) {
-        loginPanel.classList.remove("hidden");
-        dashboard.classList.add("hidden");
-        logoutBtn.classList.add("hidden");
-        sessionInfo.textContent = "Non connecté";
-        return;
-      }
-
-      loginPanel.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-      logoutBtn.classList.remove("hidden");
-      sessionInfo.textContent = `Connecté : ${user.email}`;
-      await refreshAll();
+      await checkAdminAccess();
     }
 
-    (async () => {
-      const { data: { session } } = await sb.auth.getSession();
-      await syncAuth(session);
-    })();
+    logoutBtn.addEventListener("click", signOutAdmin);
+    document.getElementById("deniedLogoutBtn").addEventListener("click", signOutAdmin);
+    refreshBtn.addEventListener("click", loadAllData);
+
+    document.querySelectorAll(".tabs [data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        ["profiles", "bookings", "requests"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+      });
+    });
+
+    checkAdminAccess();
   </script>
 </body>
 </html>
