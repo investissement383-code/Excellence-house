@@ -335,10 +335,11 @@
         <div id="featuredProfilesGrid" class="grid"></div>
       </section>
 
-      <!-- SERVICES / RÉSERVATION -->
+      <!-- SERVICES / RÉSERVATION WHATSAPP -->
       <section id="view-services" class="hidden">
         <div class="panel">
           <h2 class="uppercase-heading">RÉSERVER UN SERVICE</h2>
+          <p class="section-sub" style="margin-bottom:14px;">La réservation est envoyée directement sur le WhatsApp de l'administrateur (0166434549).</p>
           <form id="bookingForm">
             <div class="field">
               <label for="serviceType">Type de service</label>
@@ -747,7 +748,7 @@
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
-        html: `<h4>1. Objet &amp; périmètre</h4><p>EXCELLENCE HOUSE (${PAYMENT_INFO.address}) propose la présentation de services, la prise de réservations, la gestion d'abonnements et l'assistance à la mise en relation.</p><h4>2. Majorité légale (18+)</h4><p>L'accès à la plateforme et l'inscription sont strictement réservés aux personnes majeures (18 ans et plus).</p><h4>3. Comptes membres &amp; modération</h4><p>L'administration se réserve le droit de vérifier, suspendre ou supprimer tout profil.</p>`
+        html: `<h4>1. Objet &amp; périmètre</h4><p>EXCELLENCE HOUSE (${PAYMENT_INFO.address}) propose la présentation de services, l'orientation des réservations vers WhatsApp, la gestion d'abonnements et l'assistance à la mise en relation.</p><h4>2. Majorité légale (18+)</h4><p>L'accès à la plateforme et l'inscription sont strictement réservés aux personnes majeures (18 ans et plus).</p><h4>3. Comptes membres &amp; modération</h4><p>L'administration se réserve le droit de vérifier, suspendre ou supprimer tout profil.</p>`
       },
       privacy: {
         title: "Politique de confidentialité",
@@ -1006,14 +1007,6 @@
         selectEl.innerHTML = servicesCache.map((s) => `<option value="${escapeHtml(s.slug || s.id)}">${escapeHtml(String(s.label || "").toUpperCase())}</option>`).join("");
       }
       renderServices();
-    }
-
-    async function resolveBookingCityId(cityName) {
-      const { data: exactMatch, error: exactErr } = await sb.from("cities").select("id").ilike("name", cityName).limit(1).maybeSingle();
-      if (!exactErr && exactMatch?.id != null) return exactMatch.id;
-      const { data: anyCity, error: anyErr } = await sb.from("cities").select("id").limit(1).maybeSingle();
-      if (!anyErr && anyCity?.id != null) return anyCity.id;
-      return null;
     }
 
     async function uploadUserMedia(bucketKey, file, label) {
@@ -1381,7 +1374,7 @@
       showView("home");
     });
 
-    function buildBookingWhatsappUrl({ serviceLabel, bookingDate, timeSlot, city, userEmail, bookingId }) {
+    function buildBookingWhatsappUrl({ serviceLabel, bookingDate, timeSlot, city, userEmail }) {
       const slotText = SLOT_LABELS[timeSlot] || timeSlot;
       const lines = [
         "Bonjour Admin EXCELLENCE HOUSE, nouvelle réservation :",
@@ -1389,70 +1382,34 @@
         `• Ville : ${city}`,
         `• Date : ${bookingDate}`,
         `• Créneau : ${slotText}`,
-        `• Membre : ${userEmail || "Connecté"}`
+        `• Membre : ${userEmail || "Visiteur"}`
       ];
-      if (bookingId) lines.push(`• Réf : ${String(bookingId).slice(0, 8)}`);
       return `${PAYMENT_INFO.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
     }
 
-    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+    // Réservation orientée 100 % WhatsApp (aucune écriture vers bookings / page admin)
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("bookingStatus");
-      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
-
-      const { data: { session } } = await sb.auth.getSession();
-      const activeUser = session?.user || currentUser;
-      if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
-      currentUser = activeUser;
-
       const serviceSelect = document.getElementById("serviceType");
       const serviceSlug = serviceSelect.value;
       const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex]?.textContent?.trim() || serviceSlug;
       const bookingDate = document.getElementById("bookingDate").value;
       const timeSlot = document.getElementById("timeSlot").value;
 
-      if (submitBtn) submitBtn.disabled = true;
+      const waUrl = buildBookingWhatsappUrl({
+        serviceLabel,
+        bookingDate,
+        timeSlot,
+        city: activeCity,
+        userEmail: currentUser?.email || "Visiteur"
+      });
 
-      try {
-        const cityId = await resolveBookingCityId(activeCity);
-        const payload = {
-          client_id: activeUser.id,
-          service_type: serviceSlug,
-          booking_date: bookingDate,
-          time_slot: timeSlot,
-          status: "pending"
-        };
-        if (cityId !== null) payload.city_id = cityId;
+      statusEl.innerHTML = `Redirection WhatsApp prête. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp (0166434549)</a>`;
+      statusEl.className = "notice ok";
+      statusEl.classList.remove("hidden");
 
-        const { data: inserted, error } = await sb
-          .from("bookings")
-          .insert(payload)
-          .select("id");
-
-        const waUrl = buildBookingWhatsappUrl({
-          serviceLabel,
-          bookingDate,
-          timeSlot,
-          city: activeCity,
-          userEmail: activeUser.email,
-          bookingId: inserted?.[0]?.id
-        });
-
-        if (error) {
-          statusEl.innerHTML = `Enregistrement Supabase à vérifier (${escapeHtml(localizeAuthError(error.message))}). <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp (0166434549)</a>`;
-          statusEl.className = "notice err";
-          statusEl.classList.remove("hidden");
-          return;
-        }
-
-        statusEl.innerHTML = `Réservation enregistrée. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp (0166434549)</a>`;
-        statusEl.className = "notice ok";
-        statusEl.classList.remove("hidden");
-
-        window.location.assign(waUrl);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
+      window.location.href = waUrl;
     });
 
     document.getElementById("subscriptionForm").addEventListener("submit", async (e) => {
