@@ -821,7 +821,12 @@
       const { error } = await sb.rpc("upsert_my_profile_contact", {
         p_whatsapp: cleanWa
       });
-      if (error) return { ok: false, reason: error.message };
+      if (error) {
+        return {
+          ok: false,
+          reason: `${error.code || "RPC"}: ${error.message}`
+        };
+      }
       return { ok: true };
     }
 
@@ -1220,7 +1225,7 @@
         if (whatsapp) {
           const waRes = await syncProfileContact(user.id, whatsapp);
           if (!waRes.ok) {
-            return setNotice(statusEl, `Profil créé, mais WhatsApp non enregistré (profile_contacts) : ${localizeAuthError(waRes.reason)}`, "err");
+            return setNotice(statusEl, `Profil créé, mais WhatsApp non enregistré (profile_contacts) : ${waRes.reason}`, "err");
           }
           sessionStorage.removeItem(PENDING_WA_KEY);
         }
