@@ -362,8 +362,9 @@
     }
 
     .plan-card.selected {
-      border-color: #93c5fd;
-      box-shadow: var(--glow);
+      border-color: var(--gold);
+      background: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
     }
 
     .plan-price { font-size: 20px; font-weight: 800; color: var(--gold); }
@@ -767,7 +768,7 @@
     </footer>
   </div>
 
-  <!-- MODALE MOT DE PASSE OUBLIÉ (OTP + NOUVEAU MOT DE PASSE) -->
+  <!-- MODALE MOT DE PASSE OUBLIÉ (OTP 8 CHIFFRES + NOUVEAU MOT DE PASSE) -->
   <div id="recoveryModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">RÉINITIALISATION DU MOT DE PASSE</h3>
@@ -787,14 +788,15 @@
       <!-- Étape 2 : Vérification du code OTP -->
       <form id="verifyRecoveryOtpForm" class="hidden">
         <div class="field">
-          <label for="recoveryOtpCode">Code reçu par e-mail</label>
+          <label for="recoveryOtpCode">Code OTP à 8 chiffres reçu par e-mail</label>
           <input
             id="recoveryOtpCode"
             type="text"
             inputmode="numeric"
-            maxlength="10"
+            maxlength="8"
+            pattern="[0-9]{8}"
             required
-            placeholder="Collez le code reçu (ex: 37217575)"
+            placeholder="Collez le code à 8 chiffres (ex: 37217575)"
             autocomplete="one-time-code"
           />
         </div>
@@ -875,7 +877,7 @@
           <strong>HEBDOMADAIRE</strong>
           <div class="plan-price">3 500 FCFA</div>
           <div class="card-meta" style="margin:0;">Accès 7 jours • Réservations prioritaires</div>
-          <button type="button" class="btn btn-sm btn-gold select-plan-btn" data-plan="abonnement_hebdomadaire">Choisir</button>
+          <button type="button" class="btn btn-sm btn-gold select-plan-btn" data-plan="abonnement_hebdomadaire">Sélectionné ✓</button>
         </div>
 
         <div class="plan-card" data-plan="abonnement_mensuel">
@@ -891,6 +893,10 @@
           <div class="card-meta" style="margin:0;">Accès 365 jours • Tarif VIP complet</div>
           <button type="button" class="btn btn-sm select-plan-btn" data-plan="abonnement_annuel">Choisir</button>
         </div>
+      </div>
+
+      <div id="selectedPlanSummary" class="notice ok" style="margin-bottom:12px;">
+        Formule sélectionnée : <strong>HEBDOMADAIRE (3 500 FCFA)</strong>
       </div>
 
       <form id="subscriptionForm">
@@ -970,6 +976,12 @@
       admin: "ADMIN"
     };
 
+    const PLAN_LABELS = {
+      abonnement_hebdomadaire: "HEBDOMADAIRE (3 500 FCFA)",
+      abonnement_mensuel: "MENSUEL (10 000 FCFA)",
+      abonnement_annuel: "ANNUEL (80 000 FCFA)"
+    };
+
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
@@ -1015,6 +1027,20 @@
     let avatarPreviewUrl = null;
     let signupPreviewUrl = null;
 
+    function localizeAuthError(rawMessage = "") {
+      const msg = String(rawMessage || "").toLowerCase();
+      if (msg.includes("invalid login credentials")) return "Adresse e-mail ou mot de passe incorrect.";
+      if (msg.includes("error sending recovery email")) return "Impossible d'envoyer l'e-mail de récupération pour le moment. Réessayez dans quelques minutes.";
+      if (msg.includes("email rate limit exceeded") || msg.includes("rate limit")) return "Trop de tentatives. Patientez quelques minutes avant de réessayer.";
+      if (msg.includes("token has expired") || msg.includes("otp_expired") || msg.includes("expired")) return "Ce code a expiré. Demandez un nouveau code.";
+      if (msg.includes("invalid") && (msg.includes("otp") || msg.includes("token"))) return "Code de vérification invalide.";
+      if (msg.includes("user already registered") || msg.includes("already registered")) return "Un compte existe déjà avec cette adresse e-mail.";
+      if (msg.includes("email not confirmed")) return "Veuillez confirmer votre adresse e-mail avant de vous connecter.";
+      if (msg.includes("password should be at least") || msg.includes("weak password")) return "Le mot de passe est trop court (minimum 6 caractères).";
+      if (msg.includes("network") || msg.includes("failed to fetch")) return "Problème de connexion réseau. Vérifiez votre accès internet.";
+      return rawMessage ? `Erreur : ${rawMessage}` : "Une erreur est survenue. Veuillez réessayer.";
+    }
+
     function getMaxAdultBirthDate() {
       const today = new Date();
       return new Date(today.getFullYear() - 18, today.getMonth(), today.getDate()).toISOString().split("T")[0];
@@ -1041,7 +1067,27 @@
       el.classList.remove("hidden");
     }
 
-    window.openSubscriptionModal = () => document.getElementById("subscriptionModal").classList.remove("hidden");
+    function selectSubscriptionPlan(plan) {
+      if (!PLAN_LABELS[plan]) return;
+      document.getElementById("selectedSubPlan").value = plan;
+      document.querySelectorAll(".plan-card").forEach((card) => card.classList.toggle("selected", card.dataset.plan === plan));
+      document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+        const isSelected = btn.dataset.plan === plan;
+        btn.classList.toggle("btn-gold", isSelected);
+        btn.textContent = isSelected ? "Sélectionné ✓" : "Choisir";
+      });
+      const summary = document.getElementById("selectedPlanSummary");
+      if (summary) {
+        summary.innerHTML = `Formule sélectionnée : <strong>${PLAN_LABELS[plan]}</strong>`;
+        summary.classList.remove("hidden");
+      }
+    }
+
+    window.openSubscriptionModal = () => {
+      document.getElementById("subStatus").classList.add("hidden");
+      selectSubscriptionPlan(document.getElementById("selectedSubPlan").value || "abonnement_hebdomadaire");
+      document.getElementById("subscriptionModal").classList.remove("hidden");
+    };
 
     window.contactAdminForProfile = (profileId, encodedName, encodedService, encodedCity) => {
       const name = decodeURIComponent(encodedName || "Profil membre");
@@ -1308,7 +1354,7 @@
       e.preventDefault();
       const statusEl = document.getElementById("loginStatus");
       const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
-      if (error) return setNotice(statusEl, error.message, "err");
+      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       currentUser = data.user;
       statusEl.classList.add("hidden");
       await renderMemberState();
@@ -1330,7 +1376,7 @@
       const whatsapp = document.getElementById("signupWhatsapp").value.trim();
 
       const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) return setNotice(statusEl, error.message, "err");
+      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
 
       let user = data.user;
       let session = data.session;
@@ -1349,7 +1395,7 @@
         if (avFile) avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
         if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
       } catch (upErr) {
-        return setNotice(statusEl, `Erreur d'envoi photo : ${upErr.message}`, "err");
+        return setNotice(statusEl, `Erreur d'envoi photo : ${localizeAuthError(upErr.message)}`, "err");
       }
 
       const { error: upErr } = await sb.from("profiles").upsert({
@@ -1368,7 +1414,7 @@
       if (upErr) {
         const msg = String(upErr.message || "").toLowerCase().includes("profiles_adult_check")
           ? "Inscription refusée : vous devez avoir au moins 18 ans."
-          : upErr.message;
+          : localizeAuthError(upErr.message);
         return setNotice(statusEl, msg, "err");
       }
 
@@ -1405,7 +1451,7 @@
           .update({ avatar_path: newPath })
           .eq("id", currentUser.id);
 
-        if (error) return setNotice(statusEl, error.message, "err");
+        if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
 
         setNotice(statusEl, "Photo enregistrée sur votre profil.", "ok");
         const signed = await resolveMediaUrl("avatar", newPath);
@@ -1422,7 +1468,7 @@
           renderMemberState()
         ]);
       } catch (err) {
-        setNotice(statusEl, err.message || "Erreur lors de l'envoi.", "err");
+        setNotice(statusEl, localizeAuthError(err.message) || "Erreur lors de l'envoi.", "err");
       }
     }
 
@@ -1481,31 +1527,38 @@
       btn.addEventListener("click", () => recoveryModal.classList.add("hidden"));
     });
 
+    const recoveryOtpInput = document.getElementById("recoveryOtpCode");
+    if (recoveryOtpInput) {
+      recoveryOtpInput.addEventListener("input", () => {
+        recoveryOtpInput.value = recoveryOtpInput.value.replace(/\D+/g, "").slice(0, 8);
+      });
+    }
+
     sendRecoveryLinkForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("recoveryEmail").value.trim();
       const { error } = await sb.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/`
       });
-      if (error) return setNotice(recoveryStatus, error.message, "err");
+      if (error) return setNotice(recoveryStatus, localizeAuthError(error.message), "err");
       document.getElementById("recoveryOtpCode").value = "";
       openRecoveryModal("otp");
       document.getElementById("recoveryOtpCode").focus();
-      setNotice(recoveryStatus, "Code envoyé par e-mail. Collez-le ci-dessus puis cliquez sur « Vérifier le code ».", "ok");
+      setNotice(recoveryStatus, "Code à 8 chiffres envoyé par e-mail. Collez-le ci-dessus puis cliquez sur « Vérifier le code ».", "ok");
     });
 
     verifyRecoveryOtpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("recoveryEmail").value.trim();
-      const token = document.getElementById("recoveryOtpCode").value.replace(/\s+/g, "");
-      if (!token) return setNotice(recoveryStatus, "Veuillez coller le code reçu par e-mail.", "err");
+      const token = document.getElementById("recoveryOtpCode").value.replace(/\D+/g, "").slice(0, 8);
+      if (token.length < 6) return setNotice(recoveryStatus, "Veuillez coller le code reçu par e-mail.", "err");
 
       const { error } = await sb.auth.verifyOtp({
         email,
         token,
         type: "recovery"
       });
-      if (error) return setNotice(recoveryStatus, `Code invalide ou expiré : ${error.message}`, "err");
+      if (error) return setNotice(recoveryStatus, localizeAuthError(error.message), "err");
 
       openRecoveryModal("password");
       document.getElementById("recoveryNewPassword").focus();
@@ -1516,7 +1569,7 @@
       e.preventDefault();
       const password = document.getElementById("recoveryNewPassword").value;
       const { data, error } = await sb.auth.updateUser({ password });
-      if (error) return setNotice(recoveryStatus, error.message, "err");
+      if (error) return setNotice(recoveryStatus, localizeAuthError(error.message), "err");
       currentUser = data?.user || currentUser;
       setNotice(recoveryStatus, "Mot de passe mis à jour avec succès.", "ok");
       await renderMemberState();
@@ -1553,46 +1606,55 @@
       if (cityId !== null) payload.city_id = cityId;
 
       const { error } = await sb.from("bookings").insert(payload);
-      if (error) return setNotice(statusEl, error.message, "err");
+      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Réservation envoyée.", "ok");
     });
 
     document.getElementById("subscriptionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("subStatus");
-      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
+      const { data: { session } } = await sb.auth.getSession();
+      const activeUser = session?.user || currentUser;
+      if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
+      currentUser = activeUser;
+
       let proofPath = null;
       const proofFile = document.getElementById("subProofFile").files[0];
       if (proofFile) {
         try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "sub-proof"); }
-        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${upErr.message}`, "err"); }
+        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${localizeAuthError(upErr.message)}`, "err"); }
       }
-      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: currentUser.id, target_profile_id: currentUser.id, plan_id: document.getElementById("selectedSubPlan").value, payment_method: document.getElementById("subPaymentMethod").value, payment_reference: document.getElementById("subPaymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : "abonnement", status: "pending" });
-      if (error) return setNotice(statusEl, error.message, "err");
+      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: activeUser.id, target_profile_id: activeUser.id, plan_id: document.getElementById("selectedSubPlan").value, payment_method: document.getElementById("subPaymentMethod").value, payment_reference: document.getElementById("subPaymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : "abonnement", status: "pending" });
+      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Demande d'abonnement envoyée à l'administrateur.", "ok");
     });
 
     document.getElementById("unlockForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("unlockStatus");
-      if (!currentUser) return setNotice(statusEl, "Connexion requise.", "err");
+      const { data: { session } } = await sb.auth.getSession();
+      const activeUser = session?.user || currentUser;
+      if (!activeUser) return setNotice(statusEl, "Connexion requise.", "err");
+      currentUser = activeUser;
+
       let proofPath = null;
       const proofFile = document.getElementById("proofFile").files[0];
       if (proofFile) {
         try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "proof"); }
-        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${upErr.message}`, "err"); }
+        catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${localizeAuthError(upErr.message)}`, "err"); }
       }
-      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: currentUser.id, target_profile_id: document.getElementById("unlockTargetId").value, plan_id: document.getElementById("unlockPlan").value, payment_method: document.getElementById("paymentMethod").value, payment_reference: document.getElementById("paymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : null, status: "pending" });
-      if (error) return setNotice(statusEl, error.message, "err");
+      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: activeUser.id, target_profile_id: document.getElementById("unlockTargetId").value, plan_id: document.getElementById("unlockPlan").value, payment_method: document.getElementById("paymentMethod").value, payment_reference: document.getElementById("paymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : null, status: "pending" });
+      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
     });
 
-    document.querySelectorAll(".select-plan-btn").forEach((btn) => btn.addEventListener("click", () => {
-      const plan = btn.dataset.plan;
-      document.getElementById("selectedSubPlan").value = plan;
-      document.querySelectorAll(".plan-card").forEach((c) => c.classList.toggle("selected", c.dataset.plan === plan));
-      document.querySelectorAll(".select-plan-btn").forEach((b) => b.classList.toggle("btn-gold", b.dataset.plan === plan));
-    }));
+    document.getElementById("subscriptionModal").addEventListener("click", (e) => {
+      const btn = e.target.closest(".select-plan-btn");
+      if (!btn) return;
+      e.preventDefault();
+      selectSubscriptionPlan(btn.dataset.plan);
+    });
+    selectSubscriptionPlan(document.getElementById("selectedSubPlan").value || "abonnement_hebdomadaire");
 
     document.getElementById("openSubscriptionBtn").addEventListener("click", openSubscriptionModal);
     document.getElementById("closeSubModalBtn").addEventListener("click", () => document.getElementById("subscriptionModal").classList.add("hidden"));
