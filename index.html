@@ -1398,6 +1398,8 @@
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("bookingStatus");
+      const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+
       const { data: { session } } = await sb.auth.getSession();
       const activeUser = session?.user || currentUser;
       if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
@@ -1409,39 +1411,50 @@
       const bookingDate = document.getElementById("bookingDate").value;
       const timeSlot = document.getElementById("timeSlot").value;
 
-      const cityId = await resolveBookingCityId(activeCity);
-      const payload = {
-        client_id: activeUser.id,
-        service_type: serviceSlug,
-        booking_date: bookingDate,
-        time_slot: timeSlot,
-        status: "pending"
-      };
-      if (cityId !== null) payload.city_id = cityId;
+      if (submitBtn) submitBtn.disabled = true;
 
-      const { data: inserted, error } = await sb
-        .from("bookings")
-        .insert(payload)
-        .select("id")
-        .single();
+      try {
+        const cityId = await resolveBookingCityId(activeCity);
+        const payload = {
+          client_id: activeUser.id,
+          service_type: serviceSlug,
+          booking_date: bookingDate,
+          time_slot: timeSlot,
+          status: "pending"
+        };
+        if (cityId !== null) payload.city_id = cityId;
 
-      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
+        const { data: inserted, error } = await sb
+          .from("bookings")
+          .insert(payload)
+          .select("id")
+          .single();
 
-      const waUrl = buildBookingWhatsappUrl({
-        serviceLabel,
-        bookingDate,
-        timeSlot,
-        city: activeCity,
-        userEmail: activeUser.email,
-        bookingId: inserted?.id
-      });
+        if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
 
-      statusEl.innerHTML = `Réservation enregistrée. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp (0166434549)</a>`;
-      statusEl.className = "notice ok";
-      statusEl.classList.remove("hidden");
+        const waUrl = buildBookingWhatsappUrl({
+          serviceLabel,
+          bookingDate,
+          timeSlot,
+          city: activeCity,
+          userEmail: activeUser.email,
+          bookingId: inserted?.id
+        });
 
-      const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (!popup) window.location.assign(waUrl);
+        statusEl.innerHTML = `Réservation enregistrée. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp (0166434549)</a>`;
+        statusEl.className = "notice ok";
+        statusEl.classList.remove("hidden");
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        if (isMobile) {
+          window.location.href = waUrl;
+        } else {
+          const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!popup) window.location.href = waUrl;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     document.getElementById("subscriptionForm").addEventListener("submit", async (e) => {
