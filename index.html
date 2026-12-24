@@ -38,20 +38,11 @@
       min-height: 100vh;
     }
 
-    .app-shell {
-      max-width: 960px;
-      margin: 0 auto;
-      padding-bottom: 32px;
-    }
+    .app-shell { max-width: 960px; margin: 0 auto; padding-bottom: 32px; }
 
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 35;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      position: sticky; top: 0; z-index: 35;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px;
       background: rgba(7, 12, 23, 0.97);
       border-bottom: 2px solid var(--border);
@@ -60,310 +51,149 @@
     }
 
     .brand-trigger {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      color: var(--blue-bright);
-      text-align: left;
-      user-select: none;
+      display: flex; align-items: center; gap: 11px;
+      background: transparent; border: 0; padding: 0; cursor: pointer;
+      color: var(--blue-bright); text-align: left; user-select: none;
     }
 
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.45));
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--blue-bright);
-      letter-spacing: 0.04em;
-    }
+    .brand-logo { width: 40px; height: 40px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.45)); }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.08em; color: var(--text); line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--blue-bright); letter-spacing: 0.04em; }
 
     .city-select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 2px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      outline: none;
+      background: var(--surface-2); color: var(--text);
+      border: 2px solid var(--border); box-shadow: var(--glow);
+      border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
     }
 
     .top-nav {
-      position: sticky;
-      top: 66px;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 8px 12px;
-      background: rgba(10, 18, 34, 0.97);
-      border-bottom: 2px solid var(--border);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 66px; z-index: 30;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 8px 12px; background: rgba(10, 18, 34, 0.97);
+      border-bottom: 2px solid var(--border); backdrop-filter: blur(8px);
     }
 
     .nav-btn {
-      background: var(--surface);
-      border: 2px solid rgba(96, 165, 250, 0.55);
-      border-radius: 10px;
-      color: var(--muted);
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface); border: 2px solid rgba(96, 165, 250, 0.55);
+      border-radius: 10px; color: var(--muted); padding: 9px 6px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .nav-btn.active {
-      color: #ffffff;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: var(--blue-bright);
-      box-shadow: var(--glow);
+      color: #ffffff; background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: var(--blue-bright); box-shadow: var(--glow);
     }
 
     .main-view { padding: 16px; }
 
     .hero {
       background: linear-gradient(145deg, #102040, #0b1324);
-      border: 2px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 20px;
-      text-align: center;
+      border: 2px solid var(--border); box-shadow: var(--glow);
+      border-radius: 18px; padding: 22px; margin-bottom: 20px; text-align: center;
     }
 
     .pill {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: var(--blue-soft);
-      color: var(--blue-bright);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      border: 2px solid var(--border); background: var(--blue-soft);
+      color: var(--blue-bright); font-size: 12px; font-weight: 600; margin-bottom: 12px;
     }
 
     h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; }
     h1 span { color: var(--blue-bright); }
     .lead { margin: 0 auto 16px; max-width: 660px; color: var(--muted); line-height: 1.5; font-size: 14px; }
-
     .cta-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 
     .btn {
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--glow);
+      border: 2px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; box-shadow: var(--glow);
     }
 
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-gold {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border-color: #93c5fd;
-    }
+    .btn-gold { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: #93c5fd; }
     .btn-accent-gold {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: var(--gold-soft);
+      border-color: var(--gold); color: var(--gold); background: var(--gold-soft);
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
     }
 
-    .card-title,
-    .service-title,
-    .uppercase-heading,
-    .btn-reserve {
-      text-transform: uppercase !important;
-      letter-spacing: 0.05em;
+    .card-title, .service-title, .uppercase-heading, .btn-reserve {
+      text-transform: uppercase !important; letter-spacing: 0.05em;
     }
 
     .section-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-      margin: 24px 0 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 8px; margin: 24px 0 14px;
     }
 
     .section-head h2, .section-head h3 { margin: 0; font-size: 18px; text-align: center; color: var(--text); }
     .section-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 
     .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 16px;
-      padding: 14px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: center;
+      background: var(--surface); border: 2px solid var(--border); box-shadow: var(--glow);
+      border-radius: 16px; padding: 14px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; text-align: center;
     }
 
-    .client-card-btn {
-      cursor: pointer;
-      text-align: center;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .client-card-btn:hover {
-      border-color: #93c5fd;
-      transform: translateY(-1px);
-    }
+    .client-card-btn { cursor: pointer; text-align: center; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .client-card-btn:hover { border-color: #93c5fd; transform: translateY(-1px); }
 
     .client-avatar-img {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--blue-bright);
-      background: var(--surface-2);
-      margin: 0 auto 6px;
-      display: block;
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--blue-bright); background: var(--surface-2); margin: 0 auto 6px; display: block;
     }
 
     .client-avatar-fallback {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--blue-bright);
-      border: 2px solid var(--blue-bright);
-      background: var(--surface-2);
-      margin: 0 auto 6px;
+      width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: var(--blue-bright); border: 2px solid var(--blue-bright);
+      background: var(--surface-2); margin: 0 auto 6px;
     }
 
     .profile-photo {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: var(--surface-2);
-      border: 2px solid var(--border);
+      width: 100%; height: 210px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;
+      background: var(--surface-2); border: 2px solid var(--border);
     }
 
     .photo-fallback {
-      width: 100%;
-      height: 210px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: linear-gradient(145deg, #132547, #0b1324);
-      border: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: var(--blue-bright);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      padding: 12px;
+      width: 100%; height: 210px; border-radius: 12px; margin-bottom: 10px;
+      background: linear-gradient(145deg, #132547, #0b1324); border: 2px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: var(--blue-bright); font-size: 12px; font-weight: 700; text-align: center; padding: 12px;
     }
 
     .card-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
     .card-meta { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 
     .panel {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
+      background: var(--surface); border: 2px solid var(--border); box-shadow: var(--glow);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
     }
 
     .panel h2, .panel h3 { text-align: center; }
 
     .payment-box {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.55;
-      text-align: left;
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 13px; line-height: 1.55; text-align: left;
     }
 
     .contact-box {
-      background: rgba(37, 99, 235, 0.12);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
+      background: rgba(37, 99, 235, 0.12); border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 13px; line-height: 1.5; text-align: center;
     }
 
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
 
     .plan-card {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
     }
 
     .plan-card.selected {
-      border-color: var(--gold);
-      background: rgba(37, 99, 235, 0.18);
+      border-color: var(--gold); background: rgba(37, 99, 235, 0.18);
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
     }
 
@@ -372,48 +202,27 @@
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
     .field input, .field select, .field textarea {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      box-shadow: 0 0 8px rgba(96, 165, 250, 0.16);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      width: 100%;
+      background: var(--surface-2); border: 2px solid var(--border);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.16); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; width: 100%;
     }
 
     .password-row { display: flex; gap: 8px; align-items: center; }
 
     .password-toggle {
-      flex-shrink: 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      color: var(--blue-bright);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      flex-shrink: 0; padding: 10px 12px; border-radius: 10px;
+      border: 2px solid var(--border); background: var(--surface-2);
+      color: var(--blue-bright); font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
     .link-btn {
-      background: transparent;
-      border: 0;
-      color: var(--blue-bright);
-      padding: 0;
-      font-size: 13px;
-      text-decoration: underline;
-      cursor: pointer;
+      background: transparent; border: 0; color: var(--blue-bright);
+      padding: 0; font-size: 13px; text-decoration: underline; cursor: pointer;
     }
 
     .notice {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 10px;
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      text-align: center;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 10px;
+      background: var(--surface-2); border: 2px solid var(--border); text-align: center;
     }
 
     .notice.err { border-color: var(--danger); color: #ff9c9c; box-shadow: 0 0 12px rgba(224, 82, 82, 0.28); }
@@ -421,42 +230,23 @@
     .hidden { display: none !important; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(3, 7, 15, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 60; background: rgba(3, 7, 15, 0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
 
     .modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 16px;
-      padding: 20px;
+      width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto;
+      background: var(--surface); border: 2px solid var(--border); box-shadow: var(--glow);
+      border-radius: 16px; padding: 20px;
     }
 
     .legal-copy { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: left; }
     .legal-copy h4 { color: var(--blue-bright); margin: 14px 0 6px; font-size: 14px; text-align: left; }
 
     .site-footer {
-      margin: 24px 16px 12px;
-      padding-top: 14px;
-      border-top: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
+      margin: 24px 16px 12px; padding-top: 14px; border-top: 2px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted); text-align: center;
     }
 
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
@@ -708,17 +498,17 @@
             </div>
             <div class="field">
               <label for="signupWhatsapp">Numéro WhatsApp (protégé)</label>
-              <input id="signupWhatsapp" type="tel" placeholder="" autocomplete="off" />
+              <input id="signupWhatsapp" type="tel" required placeholder="Ex: 0193790297" autocomplete="off" />
             </div>
             <div class="field">
-              <label for="signupAvatarFile">Photo de profil (bucket Avatar)</label>
-              <input id="signupAvatarFile" type="file" accept="image/*" />
+              <label for="signupAvatarFile">Photo de profil (bucket Avatar — obligatoire)</label>
+              <input id="signupAvatarFile" type="file" accept="image/*" required />
             </div>
             <div class="field">
               <label for="signupFullPhotoFile">Photo complète (bucket full-body-photos)</label>
               <input id="signupFullPhotoFile" type="file" accept="image/*" />
             </div>
-            <button type="submit" class="btn btn-gold" style="width:100%">Créer mon compte</button>
+            <button type="submit" id="signupSubmitBtn" class="btn btn-gold" style="width:100%">Créer mon compte</button>
             <div id="signupStatus" class="notice hidden"></div>
           </form>
         </div>
@@ -768,12 +558,10 @@
     </footer>
   </div>
 
-  <!-- MODALE MOT DE PASSE OUBLIÉ (OTP 8 CHIFFRES + NOUVEAU MOT DE PASSE) -->
+  <!-- MODALE MOT DE PASSE OUBLIÉ -->
   <div id="recoveryModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">RÉINITIALISATION DU MOT DE PASSE</h3>
-
-      <!-- Étape 1 : Envoi du code -->
       <form id="sendRecoveryLinkForm">
         <div class="field">
           <label for="recoveryEmail">Adresse e-mail du compte</label>
@@ -784,21 +572,10 @@
           <button type="button" class="btn close-recovery-btn">Fermer</button>
         </div>
       </form>
-
-      <!-- Étape 2 : Vérification du code OTP -->
       <form id="verifyRecoveryOtpForm" class="hidden">
         <div class="field">
           <label for="recoveryOtpCode">Code OTP à 8 chiffres reçu par e-mail</label>
-          <input
-            id="recoveryOtpCode"
-            type="text"
-            inputmode="numeric"
-            maxlength="8"
-            pattern="[0-9]{8}"
-            required
-            placeholder="Collez le code à 8 chiffres (ex: 37217575)"
-            autocomplete="one-time-code"
-          />
+          <input id="recoveryOtpCode" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required placeholder="Collez le code à 8 chiffres" autocomplete="one-time-code" />
         </div>
         <div class="cta-row">
           <button type="submit" class="btn btn-gold" style="flex:1">Vérifier le code</button>
@@ -806,8 +583,6 @@
           <button type="button" class="btn close-recovery-btn">Fermer</button>
         </div>
       </form>
-
-      <!-- Étape 3 : Nouveau mot de passe -->
       <form id="setNewPasswordForm" class="hidden">
         <div class="field">
           <label for="recoveryNewPassword">Nouveau mot de passe</label>
@@ -821,7 +596,6 @@
           <button type="button" class="btn close-recovery-btn">Fermer</button>
         </div>
       </form>
-
       <div id="recoveryStatus" class="notice hidden"></div>
     </div>
   </div>
@@ -830,37 +604,22 @@
   <div id="clientDetailModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:14px;">
-        <img id="clientDetailAvatar" src="" alt="Photo client"
-             onerror="this.removeAttribute('src')"
-             style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);background:var(--surface-2);" />
+        <img id="clientDetailAvatar" src="" alt="Photo client" onerror="this.removeAttribute('src')" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);background:var(--surface-2);" />
         <div>
           <h3 id="clientDetailName" style="margin:0;color:var(--blue-bright);">—</h3>
           <div id="clientDetailMeta" class="card-meta" style="margin:2px 0 0;">—</div>
         </div>
       </div>
-
       <div id="clientDetailBody" class="payment-box" style="margin-bottom:12px;"></div>
-
       <div class="contact-box">
-        <div style="font-weight:700;color:var(--blue-bright);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">
-          Entrer en contact
-        </div>
-        <div style="color:var(--muted);margin-bottom:10px;">
-          La mise en relation passe directement par l'administrateur <strong>EXCELLENCE HOUSE</strong> (0166434549).
-        </div>
+        <div style="font-weight:700;color:var(--blue-bright);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Entrer en contact</div>
+        <div style="color:var(--muted);margin-bottom:10px;">La mise en relation passe directement par l'administrateur <strong>EXCELLENCE HOUSE</strong> (0166434549).</div>
         <div class="cta-row">
-          <a id="clientDetailWhatsappBtn" class="btn btn-gold" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">
-            WhatsApp Admin (0166434549)
-          </a>
-          <button type="button" id="clientDetailFollowBtn" class="btn btn-accent-gold">
-            Suivi / Preuve (1 000 FCFA)
-          </button>
+          <a id="clientDetailWhatsappBtn" class="btn btn-gold" href="https://wa.me/2290166434549" target="_blank" rel="noopener noreferrer">WhatsApp Admin (0166434549)</a>
+          <button type="button" id="clientDetailFollowBtn" class="btn btn-accent-gold">Suivi / Preuve (1 000 FCFA)</button>
         </div>
       </div>
-
-      <div class="cta-row">
-        <button type="button" id="closeClientDetailBtn" class="btn">Fermer</button>
-      </div>
+      <div class="cta-row"><button type="button" id="closeClientDetailBtn" class="btn">Fermer</button></div>
     </div>
   </div>
 
@@ -868,10 +627,7 @@
   <div id="subscriptionModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 class="uppercase-heading" style="margin-top:0; color:var(--blue-bright);">ABONNEMENTS EXCELLENCE HOUSE</h3>
-      <p class="section-sub" style="margin-bottom:14px;">
-        Choisissez votre formule puis envoyez votre référence de paiement sur le <strong>0166434549</strong>.
-      </p>
-
+      <p class="section-sub" style="margin-bottom:14px;">Choisissez votre formule puis envoyez votre référence de paiement sur le <strong>0166434549</strong>.</p>
       <div class="plans-grid">
         <div class="plan-card selected" data-plan="abonnement_hebdomadaire">
           <strong>HEBDOMADAIRE</strong>
@@ -879,14 +635,12 @@
           <div class="card-meta" style="margin:0;">Accès 7 jours • Réservations prioritaires</div>
           <button type="button" class="btn btn-sm btn-gold select-plan-btn" data-plan="abonnement_hebdomadaire">Sélectionné ✓</button>
         </div>
-
         <div class="plan-card" data-plan="abonnement_mensuel">
           <strong>MENSUEL</strong>
           <div class="plan-price">10 000 FCFA</div>
           <div class="card-meta" style="margin:0;">Accès 30 jours • Avantages membres</div>
           <button type="button" class="btn btn-sm select-plan-btn" data-plan="abonnement_mensuel">Choisir</button>
         </div>
-
         <div class="plan-card" data-plan="abonnement_annuel">
           <strong>ANNUEL</strong>
           <div class="plan-price">80 000 FCFA</div>
@@ -894,11 +648,7 @@
           <button type="button" class="btn btn-sm select-plan-btn" data-plan="abonnement_annuel">Choisir</button>
         </div>
       </div>
-
-      <div id="selectedPlanSummary" class="notice ok" style="margin-bottom:12px;">
-        Formule sélectionnée : <strong>HEBDOMADAIRE (3 500 FCFA)</strong>
-      </div>
-
+      <div id="selectedPlanSummary" class="notice ok" style="margin-bottom:12px;">Formule sélectionnée : <strong>HEBDOMADAIRE (3 500 FCFA)</strong></div>
       <form id="subscriptionForm">
         <input type="hidden" id="selectedSubPlan" value="abonnement_hebdomadaire" />
         <div class="field">
@@ -932,9 +682,7 @@
     <div class="modal-card">
       <h3 id="legalTitle" style="margin-top:0; color:var(--blue-bright); text-align:center;">Mentions légales</h3>
       <div id="legalContent" class="legal-copy"></div>
-      <div class="cta-row" style="margin-top:16px;">
-        <button type="button" id="closeLegalModalBtn" class="btn btn-gold">Fermer</button>
-      </div>
+      <div class="cta-row" style="margin-top:16px;"><button type="button" id="closeLegalModalBtn" class="btn btn-gold">Fermer</button></div>
     </div>
   </div>
 
@@ -945,6 +693,7 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const ADMIN_URL = "https://excellenchouse.netlify.app/admin.html";
+    const PENDING_WA_KEY = "eh_pending_whatsapp";
 
     const PAYMENT_INFO = {
       phone: "0166434549",
@@ -968,12 +717,8 @@
     ];
 
     const ROLE_LABELS = {
-      client: "Client",
-      escorte_fille: "ESCORTE FEMME",
-      bizzi_girl: "BIZZI GIRL",
-      escorte_homme: "ESCORTE HOMME",
-      residence: "RÉSIDENCE / BAR",
-      admin: "ADMIN"
+      client: "Client", escorte_fille: "ESCORTE FEMME", bizzi_girl: "BIZZI GIRL",
+      escorte_homme: "ESCORTE HOMME", residence: "RÉSIDENCE / BAR", admin: "ADMIN"
     };
 
     const PLAN_LABELS = {
@@ -985,37 +730,11 @@
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
-        html: `
-          <h4>1. Objet &amp; périmètre</h4>
-          <p>EXCELLENCE HOUSE (${PAYMENT_INFO.address}) propose la présentation de services (appartements meublés, tables de boissons, massages, profils Escortes &amp; Bizzi Girls), la prise de réservations, la gestion d'abonnements et l'assistance à la mise en relation.</p>
-          <h4>2. Majorité légale (18+)</h4>
-          <p>L'accès à la plateforme et l'inscription sont strictement réservés aux personnes majeures (18 ans et plus). Toute fausse déclaration d'âge entraîne la suspension ou la suppression immédiate du compte.</p>
-          <h4>3. Comptes membres &amp; modération</h4>
-          <p>Chaque utilisateur est responsable de la confidentialité de ses identifiants et de l'exactitude des informations fournies. L'administration se réserve le droit de vérifier, suspendre ou supprimer tout profil ne respectant pas le cadre légal ou les règles de courtoisie.</p>
-          <h4>4. Réservations, créneaux &amp; abonnements</h4>
-          <p>Les demandes de réservation (matinée, après-midi, soirée/nuit) et d'abonnements (hebdomadaire, mensuel, annuel) sont soumises à confirmation. Les paiements s'effectuent via les canaux indiqués (MTN MoMo, Celtiis Cash, Sebpay) avec référence de transaction à communiquer au <strong>${PAYMENT_INFO.phone}</strong>.</p>
-          <h4>5. Mise en relation &amp; responsabilité</h4>
-          <p>EXCELLENCE HOUSE agit comme intermédiaire d'information et de mise en relation encadrée. Les modalités finales d'exécution et de comportement relèvent de la responsabilité des parties concernées, dans le respect des lois en vigueur au Bénin.</p>
-          <h4>6. Propriété intellectuelle &amp; support</h4>
-          <p>Les marques, visuels, textes et interfaces de la plateforme restent la propriété d'EXCELLENCE HOUSE. Pour toute réclamation : WhatsApp / appel au <strong>${PAYMENT_INFO.phone}</strong>.</p>
-        `
+        html: `<h4>1. Objet &amp; périmètre</h4><p>EXCELLENCE HOUSE (${PAYMENT_INFO.address}) propose la présentation de services, la prise de réservations, la gestion d'abonnements et l'assistance à la mise en relation.</p><h4>2. Majorité légale (18+)</h4><p>L'accès à la plateforme et l'inscription sont strictement réservés aux personnes majeures (18 ans et plus).</p><h4>3. Comptes membres &amp; modération</h4><p>L'administration se réserve le droit de vérifier, suspendre ou supprimer tout profil.</p>`
       },
       privacy: {
         title: "Politique de confidentialité",
-        html: `
-          <h4>1. Données collectées</h4>
-          <p>Lors de l'inscription et de l'utilisation du service, nous pouvons collecter : adresse e-mail (authentification), pseudo, ville, rôle, type de service, genre, date de naissance (contrôle 18+), photos (avatar et photo complète), références de paiement, preuves éventuelles et numéro WhatsApp.</p>
-          <h4>2. Protection du numéro WhatsApp &amp; visibilité</h4>
-          <p>Les numéros WhatsApp ne sont pas affichés publiquement sur les fiches clients ou profils. Lorsqu'un membre consulte la liste des autres clients, seules les informations non sensibles sont présentées et le numéro WhatsApp reste masqué.</p>
-          <h4>3. Stockage &amp; sécurité (Supabase)</h4>
-          <p>Les comptes, profils, réservations et fichiers médias (buckets <em>Avatar</em>, <em>full-body-photos</em> et <em>payment-proofs</em>) sont hébergés sur Supabase avec contrôle d'accès (RLS) et liens signés lorsque nécessaire. Aucun mot de passe n'est stocké en clair.</p>
-          <h4>4. Finalités du traitement</h4>
-          <p>Vos données servent à gérer votre compte, vérifier l'éligibilité 18+, traiter vos réservations et abonnements, prévenir les fraudes et assurer le suivi administratif par l'équipe.</p>
-          <h4>5. Conservation &amp; droits des utilisateurs</h4>
-          <p>Les données sont conservées tant que le compte est actif ou nécessaire aux obligations de suivi et de lutte contre la fraude. Vous pouvez demander la mise à jour ou la suppression de votre compte et de vos médias via l'espace membre ou auprès de l'administrateur (<strong>${PAYMENT_INFO.phone}</strong>).</p>
-          <h4>6. Cookies, cache &amp; mises à jour</h4>
-          <p>Le navigateur peut utiliser le stockage local et le cache applicatif (PWA) pour accélérer l'affichage. Cette politique peut être mise à jour pour refléter l'évolution technique ou réglementaire du service.</p>
-        `
+        html: `<h4>1. Données collectées</h4><p>E-mail, pseudo, ville, rôle, service, date de naissance, photos, références de paiement et numéro WhatsApp.</p><h4>2. Protection du numéro WhatsApp</h4><p>Les numéros WhatsApp sont stockés dans <code>profile_contacts</code> et ne sont pas affichés publiquement sur les fiches clients.</p>`
       }
     };
 
@@ -1030,15 +749,16 @@
     function localizeAuthError(rawMessage = "") {
       const msg = String(rawMessage || "").toLowerCase();
       if (msg.includes("invalid login credentials")) return "Adresse e-mail ou mot de passe incorrect.";
-      if (msg.includes("error sending recovery email")) return "Impossible d'envoyer l'e-mail de récupération pour le moment. Réessayez dans quelques minutes.";
-      if (msg.includes("email rate limit exceeded") || msg.includes("rate limit")) return "Trop de tentatives. Patientez quelques minutes avant de réessayer.";
-      if (msg.includes("token has expired") || msg.includes("otp_expired") || msg.includes("expired")) return "Ce code a expiré. Demandez un nouveau code.";
+      if (msg.includes("error sending recovery email")) return "Impossible d'envoyer l'e-mail de récupération pour le moment.";
+      if (msg.includes("email rate limit exceeded") || msg.includes("rate limit")) return "Trop de tentatives. Patientez quelques minutes.";
+      if (msg.includes("token has expired") || msg.includes("otp_expired") || msg.includes("expired")) return "Ce code a expiré.";
       if (msg.includes("invalid") && (msg.includes("otp") || msg.includes("token"))) return "Code de vérification invalide.";
       if (msg.includes("user already registered") || msg.includes("already registered")) return "Un compte existe déjà avec cette adresse e-mail.";
       if (msg.includes("email not confirmed")) return "Veuillez confirmer votre adresse e-mail avant de vous connecter.";
       if (msg.includes("password should be at least") || msg.includes("weak password")) return "Le mot de passe est trop court (minimum 6 caractères).";
-      if (msg.includes("network") || msg.includes("failed to fetch")) return "Problème de connexion réseau. Vérifiez votre accès internet.";
-      return rawMessage ? `Erreur : ${rawMessage}` : "Une erreur est survenue. Veuillez réessayer.";
+      if (msg.includes("row-level security") || msg.includes("permission denied")) return "Accès refusé par les règles de sécurité Supabase (RLS).";
+      if (msg.includes("network") || msg.includes("failed to fetch")) return "Problème de connexion réseau.";
+      return rawMessage ? `Erreur : ${rawMessage}` : "Une erreur est survenue.";
     }
 
     function getMaxAdultBirthDate() {
@@ -1067,6 +787,19 @@
       el.classList.remove("hidden");
     }
 
+    async function syncProfileContact(userId, rawWhatsapp) {
+      const cleanWa = String(rawWhatsapp || "").trim();
+      if (!userId || !cleanWa) return { ok: false, reason: "missing" };
+      const { error } = await sb
+        .from("profile_contacts")
+        .upsert(
+          { profile_id: userId, whatsapp_number: cleanWa },
+          { onConflict: "profile_id" }
+        );
+      if (error) return { ok: false, reason: error.message };
+      return { ok: true };
+    }
+
     function selectSubscriptionPlan(plan) {
       if (!PLAN_LABELS[plan]) return;
       document.getElementById("selectedSubPlan").value = plan;
@@ -1077,10 +810,7 @@
         btn.textContent = isSelected ? "Sélectionné ✓" : "Choisir";
       });
       const summary = document.getElementById("selectedPlanSummary");
-      if (summary) {
-        summary.innerHTML = `Formule sélectionnée : <strong>${PLAN_LABELS[plan]}</strong>`;
-        summary.classList.remove("hidden");
-      }
+      if (summary) summary.innerHTML = `Formule sélectionnée : <strong>${PLAN_LABELS[plan]}</strong>`;
     }
 
     window.openSubscriptionModal = () => {
@@ -1115,7 +845,6 @@
 
       const client = (!error && c) ? c : clientsCache.get(clientId);
       if (!client) return;
-
       selectedClientForContact = client;
 
       const label = String(client.display_name || "Client").toUpperCase();
@@ -1127,8 +856,7 @@
       const joinedText = client.created_at ? new Date(client.created_at).toLocaleDateString("fr-FR") : "—";
 
       const photoUrl = client.avatar_path ? await resolveMediaUrl("avatar", client.avatar_path) : null;
-      if (photoUrl) avatarEl.src = photoUrl;
-      else avatarEl.removeAttribute("src");
+      if (photoUrl) avatarEl.src = photoUrl; else avatarEl.removeAttribute("src");
 
       nameEl.textContent = label + (client.id === currentUser?.id ? " (VOUS)" : "");
       metaEl.textContent = `${roleText} • ${cityText}`;
@@ -1144,16 +872,13 @@
         <div style="margin-top:8px;color:var(--muted);">WhatsApp : masqué pour confidentialité</div>
       `;
 
-      const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le membre ${label} (${cityText}).`);
-      waBtn.href = `${PAYMENT_INFO.whatsappUrl}?text=${msg}`;
-
+      waBtn.href = `${PAYMENT_INFO.whatsappUrl}?text=${encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le membre ${label} (${cityText}).`)}`;
       modal.classList.remove("hidden");
     };
 
     document.getElementById("clientDetailFollowBtn").addEventListener("click", () => {
       if (!selectedClientForContact) return;
-      const c = selectedClientForContact;
-      document.getElementById("unlockTargetId").value = c.id;
+      document.getElementById("unlockTargetId").value = selectedClientForContact.id;
       document.getElementById("unlockPanel").classList.remove("hidden");
       document.getElementById("clientDetailModal").classList.add("hidden");
       showView("profiles");
@@ -1188,11 +913,7 @@
 
     async function loadServicesCatalog() {
       const { data, error } = await sb.from("services").select("id, slug, label, description, city, is_active, sort_order").order("sort_order", { ascending: true });
-      if (!error && Array.isArray(data) && data.length) {
-        servicesCache = data.filter((s) => s.is_active !== false);
-      } else {
-        servicesCache = [...DEFAULT_SERVICES];
-      }
+      servicesCache = (!error && Array.isArray(data) && data.length) ? data.filter((s) => s.is_active !== false) : [...DEFAULT_SERVICES];
       const selectEl = document.getElementById("serviceType");
       if (selectEl) {
         selectEl.innerHTML = servicesCache.map((s) => `<option value="${s.slug || s.id}">${String(s.label || "").toUpperCase()}</option>`).join("");
@@ -1201,27 +922,10 @@
     }
 
     async function resolveBookingCityId(cityName) {
-      const { data: exactMatch, error: exactErr } = await sb
-        .from("cities")
-        .select("id")
-        .ilike("name", cityName)
-        .limit(1)
-        .maybeSingle();
-
-      if (!exactErr && exactMatch?.id !== undefined && exactMatch?.id !== null) {
-        return exactMatch.id;
-      }
-
-      const { data: anyCity, error: anyErr } = await sb
-        .from("cities")
-        .select("id")
-        .limit(1)
-        .maybeSingle();
-
-      if (!anyErr && anyCity?.id !== undefined && anyCity?.id !== null) {
-        return anyCity.id;
-      }
-
+      const { data: exactMatch, error: exactErr } = await sb.from("cities").select("id").ilike("name", cityName).limit(1).maybeSingle();
+      if (!exactErr && exactMatch?.id != null) return exactMatch.id;
+      const { data: anyCity, error: anyErr } = await sb.from("cities").select("id").limit(1).maybeSingle();
+      if (!anyErr && anyCity?.id != null) return anyCity.id;
       return null;
     }
 
@@ -1301,12 +1005,7 @@
       if (signed) avatarImg.src = signed; else avatarImg.removeAttribute("src");
 
       clientsPanel.classList.remove("hidden");
-      const { data: clients } = await sb
-        .from("profiles")
-        .select("id, display_name, city, role, service_type, gender, account_status, avatar_path, created_at")
-        .eq("role", "client")
-        .limit(50);
-
+      const { data: clients } = await sb.from("profiles").select("id, display_name, city, role, service_type, gender, account_status, avatar_path, created_at").eq("role", "client").limit(50);
       clientsCache = new Map((clients || []).map((c) => [c.id, c]));
 
       const clientCards = await Promise.all((clients || []).map(async (c) => {
@@ -1316,26 +1015,16 @@
         const avatarHtml = avatarUrl
           ? `<img src="${avatarUrl}" alt="${label}" class="client-avatar-img" onerror="this.remove()" />`
           : `<div class="client-avatar-fallback">${initials}</div>`;
-
-        return `
-          <button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')">
-            <div>
-              ${avatarHtml}
-              <div class="card-title">${label} ${c.id === currentUser.id ? "(VOUS)" : ""}</div>
-              <div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div>
-            </div>
-          </button>
-        `;
+        return `<button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')"><div>${avatarHtml}<div class="card-title">${label} ${c.id === currentUser.id ? "(VOUS)" : ""}</div><div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div></div></button>`;
       }));
-
-      document.getElementById("otherClientsGrid").innerHTML =
-        clientCards.join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
+      document.getElementById("otherClientsGrid").innerHTML = clientCards.join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
     }
 
     const tabLoginBtn = document.getElementById("tabLoginBtn");
     const tabSignupBtn = document.getElementById("tabSignupBtn");
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
+    const signupSubmitBtn = document.getElementById("signupSubmitBtn");
 
     function switchAuthTab(mode) {
       const isLogin = mode === "login";
@@ -1353,9 +1042,17 @@
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("loginStatus");
-      const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value });
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+      });
       if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       currentUser = data.user;
+      const pendingWa = sessionStorage.getItem(PENDING_WA_KEY);
+      if (pendingWa && currentUser?.id) {
+        const synced = await syncProfileContact(currentUser.id, pendingWa);
+        if (synced.ok) sessionStorage.removeItem(PENDING_WA_KEY);
+      }
       statusEl.classList.add("hidden");
       await renderMemberState();
       await loadProfiles("featuredProfilesGrid", 6);
@@ -1367,6 +1064,11 @@
       const birthDate = document.getElementById("signupBirthDate").value;
       if (!isAtLeast18(birthDate)) return setNotice(statusEl, "Inscription refusée : vous devez avoir au moins 18 ans.", "err");
 
+      const avFile = document.getElementById("signupAvatarFile").files?.[0];
+      if (!avFile) {
+        return setNotice(statusEl, "Veuillez sélectionner une photo de profil (bucket Avatar) avant de créer votre compte.", "err");
+      }
+
       const email = document.getElementById("signupEmail").value.trim();
       const password = document.getElementById("signupPassword").value;
       const username = document.getElementById("signupUsername").value.trim();
@@ -1375,57 +1077,75 @@
       const serviceType = document.getElementById("signupServiceType").value;
       const whatsapp = document.getElementById("signupWhatsapp").value.trim();
 
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
+      signupSubmitBtn.disabled = true;
+      signupSubmitBtn.textContent = "Création en cours…";
 
-      let user = data.user;
-      let session = data.session;
-      if (user && !session) {
-        const signInRes = await sb.auth.signInWithPassword({ email, password });
-        if (!signInRes.error && signInRes.data?.session) { session = signInRes.data.session; user = signInRes.data.user; }
-      }
-      if (!user || !session) return setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous.", "ok");
-
-      currentUser = user;
-      let avatarPath = null;
-      let fullPath = null;
       try {
-        const avFile = document.getElementById("signupAvatarFile").files[0];
-        const fullFile = document.getElementById("signupFullPhotoFile").files[0];
-        if (avFile) avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
-        if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
-      } catch (upErr) {
-        return setNotice(statusEl, `Erreur d'envoi photo : ${localizeAuthError(upErr.message)}`, "err");
+        if (whatsapp) sessionStorage.setItem(PENDING_WA_KEY, whatsapp);
+
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
+
+        let user = data.user;
+        let session = data.session;
+        if (user && !session) {
+          const signInRes = await sb.auth.signInWithPassword({ email, password });
+          if (!signInRes.error && signInRes.data?.session) {
+            session = signInRes.data.session;
+            user = signInRes.data.user;
+          }
+        }
+        if (!user || !session) {
+          return setNotice(statusEl, "Compte créé. Confirmez votre e-mail puis connectez-vous : votre numéro WhatsApp sera enregistré dès la connexion.", "ok");
+        }
+
+        currentUser = user;
+        let avatarPath = null;
+        let fullPath = null;
+        try {
+          const fullFile = document.getElementById("signupFullPhotoFile").files?.[0];
+          avatarPath = await uploadUserMedia("avatar", avFile, "avatar");
+          if (fullFile) fullPath = await uploadUserMedia("fullBody", fullFile, "full");
+        } catch (upErr) {
+          return setNotice(statusEl, `Erreur d'envoi photo : ${localizeAuthError(upErr.message)}`, "err");
+        }
+
+        const { error: upErr } = await sb.from("profiles").upsert({
+          id: user.id,
+          display_name: username || email.split("@")[0],
+          city,
+          role,
+          service_type: serviceType,
+          birth_date: birthDate,
+          gender: role === "escorte_homme" ? "homme" : "femme",
+          avatar_path: avatarPath,
+          full_photo_path: fullPath,
+          account_status: "pending"
+        }, { onConflict: "id" });
+
+        if (upErr) {
+          const msg = String(upErr.message || "").toLowerCase().includes("profiles_adult_check")
+            ? "Inscription refusée : vous devez avoir au moins 18 ans."
+            : localizeAuthError(upErr.message);
+          return setNotice(statusEl, msg, "err");
+        }
+
+        if (whatsapp) {
+          const waRes = await syncProfileContact(user.id, whatsapp);
+          if (!waRes.ok) {
+            return setNotice(statusEl, `Profil créé, mais WhatsApp non enregistré (profile_contacts) : ${localizeAuthError(waRes.reason)}`, "err");
+          }
+          sessionStorage.removeItem(PENDING_WA_KEY);
+        }
+
+        setNotice(statusEl, `Bienvenue ${username} (${city}) ! Numéro WhatsApp enregistré.`, "ok");
+        await renderMemberState();
+        await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36)]);
+        showView("profiles");
+      } finally {
+        signupSubmitBtn.disabled = false;
+        signupSubmitBtn.textContent = "Créer mon compte";
       }
-
-      const { error: upErr } = await sb.from("profiles").upsert({
-        id: user.id,
-        display_name: username || email.split("@")[0],
-        city,
-        role,
-        service_type: serviceType,
-        birth_date: birthDate,
-        gender: role === "escorte_homme" ? "homme" : "femme",
-        avatar_path: avatarPath,
-        full_photo_path: fullPath,
-        account_status: "pending"
-      }, { onConflict: "id" });
-
-      if (upErr) {
-        const msg = String(upErr.message || "").toLowerCase().includes("profiles_adult_check")
-          ? "Inscription refusée : vous devez avoir au moins 18 ans."
-          : localizeAuthError(upErr.message);
-        return setNotice(statusEl, msg, "err");
-      }
-
-      if (whatsapp) {
-        await sb.from("profile_contacts").upsert({ profile_id: user.id, whatsapp_number: whatsapp }, { onConflict: "profile_id" });
-      }
-
-      setNotice(statusEl, `Bienvenue ${username} (${city}) !`, "ok");
-      await renderMemberState();
-      await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36)]);
-      showView("profiles");
     });
 
     const updateAvatarInput = document.getElementById("updateAvatarInput");
@@ -1435,9 +1155,7 @@
       const statusEl = document.getElementById("memberStatus");
       const avatarImg = document.getElementById("memberAvatarImg");
       if (!file) return;
-      if (!currentUser) {
-        return setNotice(statusEl, "Connectez-vous d'abord pour enregistrer votre photo.", "err");
-      }
+      if (!currentUser) return setNotice(statusEl, "Connectez-vous d'abord pour enregistrer votre photo.", "err");
 
       if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
       avatarPreviewUrl = URL.createObjectURL(file);
@@ -1446,42 +1164,24 @@
 
       try {
         const newPath = await uploadUserMedia("avatar", file, "avatar");
-        const { error } = await sb
-          .from("profiles")
-          .update({ avatar_path: newPath })
-          .eq("id", currentUser.id);
-
+        const { error } = await sb.from("profiles").update({ avatar_path: newPath }).eq("id", currentUser.id);
         if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
-
         setNotice(statusEl, "Photo enregistrée sur votre profil.", "ok");
         const signed = await resolveMediaUrl("avatar", newPath);
         if (signed) {
           avatarImg.src = signed;
-          if (avatarPreviewUrl) {
-            URL.revokeObjectURL(avatarPreviewUrl);
-            avatarPreviewUrl = null;
-          }
+          if (avatarPreviewUrl) { URL.revokeObjectURL(avatarPreviewUrl); avatarPreviewUrl = null; }
         }
-        await Promise.all([
-          loadProfiles("featuredProfilesGrid", 6),
-          loadProfiles("profilesGrid", 36),
-          renderMemberState()
-        ]);
+        await Promise.all([loadProfiles("featuredProfilesGrid", 6), loadProfiles("profilesGrid", 36), renderMemberState()]);
       } catch (err) {
         setNotice(statusEl, localizeAuthError(err.message) || "Erreur lors de l'envoi.", "err");
       }
     }
 
-    updateAvatarInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      handleAvatarAutoUpload(file);
-    });
-
+    updateAvatarInput.addEventListener("change", (e) => handleAvatarAutoUpload(e.target.files?.[0]));
     saveAvatarBtn.addEventListener("click", () => {
       const file = updateAvatarInput.files?.[0];
-      if (!file) {
-        return setNotice(document.getElementById("memberStatus"), "Choisissez d'abord une image.", "err");
-      }
+      if (!file) return setNotice(document.getElementById("memberStatus"), "Choisissez d'abord une image.", "err");
       handleAvatarAutoUpload(file);
     });
 
@@ -1515,17 +1215,9 @@
       openRecoveryModal("email");
     });
 
-    document.getElementById("backToRecoveryEmailBtn").addEventListener("click", () => {
-      openRecoveryModal("email");
-    });
-
-    document.getElementById("openChangePasswordBtn").addEventListener("click", () => {
-      openRecoveryModal("password");
-    });
-
-    document.querySelectorAll(".close-recovery-btn").forEach((btn) => {
-      btn.addEventListener("click", () => recoveryModal.classList.add("hidden"));
-    });
+    document.getElementById("backToRecoveryEmailBtn").addEventListener("click", () => openRecoveryModal("email"));
+    document.getElementById("openChangePasswordBtn").addEventListener("click", () => openRecoveryModal("password"));
+    document.querySelectorAll(".close-recovery-btn").forEach((btn) => btn.addEventListener("click", () => recoveryModal.classList.add("hidden")));
 
     const recoveryOtpInput = document.getElementById("recoveryOtpCode");
     if (recoveryOtpInput) {
@@ -1537,14 +1229,12 @@
     sendRecoveryLinkForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("recoveryEmail").value.trim();
-      const { error } = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/`
-      });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/` });
       if (error) return setNotice(recoveryStatus, localizeAuthError(error.message), "err");
       document.getElementById("recoveryOtpCode").value = "";
       openRecoveryModal("otp");
       document.getElementById("recoveryOtpCode").focus();
-      setNotice(recoveryStatus, "Code à 8 chiffres envoyé par e-mail. Collez-le ci-dessus puis cliquez sur « Vérifier le code ».", "ok");
+      setNotice(recoveryStatus, "Code à 8 chiffres envoyé par e-mail.", "ok");
     });
 
     verifyRecoveryOtpForm.addEventListener("submit", async (e) => {
@@ -1552,14 +1242,8 @@
       const email = document.getElementById("recoveryEmail").value.trim();
       const token = document.getElementById("recoveryOtpCode").value.replace(/\D+/g, "").slice(0, 8);
       if (token.length < 6) return setNotice(recoveryStatus, "Veuillez coller le code reçu par e-mail.", "err");
-
-      const { error } = await sb.auth.verifyOtp({
-        email,
-        token,
-        type: "recovery"
-      });
+      const { error } = await sb.auth.verifyOtp({ email, token, type: "recovery" });
       if (error) return setNotice(recoveryStatus, localizeAuthError(error.message), "err");
-
       openRecoveryModal("password");
       document.getElementById("recoveryNewPassword").focus();
       setNotice(recoveryStatus, "Code validé. Saisissez maintenant votre nouveau mot de passe.", "ok");
@@ -1578,6 +1262,13 @@
 
     sb.auth.onAuthStateChange(async (event, session) => {
       currentUser = session?.user || null;
+      if (event === "SIGNED_IN" && currentUser?.id) {
+        const pendingWa = sessionStorage.getItem(PENDING_WA_KEY);
+        if (pendingWa) {
+          const synced = await syncProfileContact(currentUser.id, pendingWa);
+          if (synced.ok) sessionStorage.removeItem(PENDING_WA_KEY);
+        }
+      }
       if (event === "PASSWORD_RECOVERY") {
         showView("member");
         openRecoveryModal("password");
@@ -1594,7 +1285,6 @@
       const activeUser = session?.user || currentUser;
       if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
       currentUser = activeUser;
-
       const cityId = await resolveBookingCityId(activeCity);
       const payload = {
         client_id: activeUser.id,
@@ -1604,7 +1294,6 @@
         status: "pending"
       };
       if (cityId !== null) payload.city_id = cityId;
-
       const { error } = await sb.from("bookings").insert(payload);
       if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Réservation envoyée.", "ok");
@@ -1617,14 +1306,19 @@
       const activeUser = session?.user || currentUser;
       if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
       currentUser = activeUser;
-
       let proofPath = null;
-      const proofFile = document.getElementById("subProofFile").files[0];
+      const proofFile = document.getElementById("subProofFile").files?.[0];
       if (proofFile) {
         try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "sub-proof"); }
         catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${localizeAuthError(upErr.message)}`, "err"); }
       }
-      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: activeUser.id, target_profile_id: activeUser.id, plan_id: document.getElementById("selectedSubPlan").value, payment_method: document.getElementById("subPaymentMethod").value, payment_reference: document.getElementById("subPaymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : "abonnement", status: "pending" });
+      const { error } = await sb.from("contact_unlock_requests").insert({
+        client_id: activeUser.id, target_profile_id: activeUser.id,
+        plan_id: document.getElementById("selectedSubPlan").value,
+        payment_method: document.getElementById("subPaymentMethod").value,
+        payment_reference: document.getElementById("subPaymentRef").value.trim(),
+        note: proofPath ? `proof:${proofPath}` : "abonnement", status: "pending"
+      });
       if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Demande d'abonnement envoyée à l'administrateur.", "ok");
     });
@@ -1636,14 +1330,19 @@
       const activeUser = session?.user || currentUser;
       if (!activeUser) return setNotice(statusEl, "Connexion requise.", "err");
       currentUser = activeUser;
-
       let proofPath = null;
-      const proofFile = document.getElementById("proofFile").files[0];
+      const proofFile = document.getElementById("proofFile").files?.[0];
       if (proofFile) {
         try { proofPath = await uploadUserMedia("paymentProofs", proofFile, "proof"); }
         catch (upErr) { return setNotice(statusEl, `Erreur preuve : ${localizeAuthError(upErr.message)}`, "err"); }
       }
-      const { error } = await sb.from("contact_unlock_requests").insert({ client_id: activeUser.id, target_profile_id: document.getElementById("unlockTargetId").value, plan_id: document.getElementById("unlockPlan").value, payment_method: document.getElementById("paymentMethod").value, payment_reference: document.getElementById("paymentRef").value.trim(), note: proofPath ? `proof:${proofPath}` : null, status: "pending" });
+      const { error } = await sb.from("contact_unlock_requests").insert({
+        client_id: activeUser.id, target_profile_id: document.getElementById("unlockTargetId").value,
+        plan_id: document.getElementById("unlockPlan").value,
+        payment_method: document.getElementById("paymentMethod").value,
+        payment_reference: document.getElementById("paymentRef").value.trim(),
+        note: proofPath ? `proof:${proofPath}` : null, status: "pending"
+      });
       if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
       setNotice(statusEl, "Demande transmise à l'administrateur.", "ok");
     });
