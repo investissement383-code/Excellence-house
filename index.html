@@ -535,6 +535,17 @@
             <button type="button" id="logoutBtn" class="btn">Déconnexion</button>
           </div>
           <div id="memberStatus" class="notice hidden"></div>
+
+          <div class="panel" style="margin-top:16px; margin-bottom:0;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; color:var(--gold);">
+                Mes notifications
+                <span id="memberNotificationsBadge" class="pill" style="margin:0 0 0 6px;">À jour</span>
+              </h3>
+              <button type="button" id="markAllNotificationsReadBtn" class="btn btn-sm">Tout marquer comme lu</button>
+            </div>
+            <div id="memberNotificationsList"><div class="card-meta">Chargement…</div></div>
+          </div>
         </div>
 
         <div id="otherClientsPanel" class="panel hidden">
@@ -727,6 +738,12 @@
       abonnement_annuel: "ANNUEL (80 000 FCFA)"
     };
 
+    const SLOT_LABELS = {
+      matinee: "La matinée",
+      apres_midi: "L'après-midi",
+      soiree_nuit: "La soirée/nuit"
+    };
+
     const LEGAL_TEXTS = {
       terms: {
         title: "Conditions d'utilisation",
@@ -745,6 +762,16 @@
     let selectedClientForContact = null;
     let avatarPreviewUrl = null;
     let signupPreviewUrl = null;
+    let notificationsChannel = null;
+
+    function escapeHtml(value = "") {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function localizeAuthError(rawMessage = "") {
       const msg = String(rawMessage || "").toLowerCase();
@@ -790,15 +817,75 @@
     async function syncProfileContact(userId, rawWhatsapp) {
       const cleanWa = String(rawWhatsapp || "").trim();
       if (!userId || !cleanWa) return { ok: false, reason: "missing" };
-      const { error } = await sb
-        .from("profile_contacts")
-        .upsert(
-          { profile_id: userId, whatsapp_number: cleanWa },
-          { onConflict: "profile_id" }
-        );
+      const { error } = await sb.rpc("upsert_my_profile_contact", {
+        p_whatsapp: cleanWa
+      });
       if (error) return { ok: false, reason: error.message };
       return { ok: true };
     }
+
+    async function loadUserNotifications() {
+      const listEl = document.getElementById("memberNotificationsList");
+      const badgeEl = document.getElementById("memberNotificationsBadge");
+      if (!listEl || !currentUser) return;
+
+      const { data, error } = await sb
+        .from("notifications")
+        .select("id, title, message, is_read, created_at")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false })
+        .limit(20);
+
+      if (error) {
+        listEl.innerHTML = `<div class="card-meta">Notifications indisponibles (table/RLS à vérifier).</div>`;
+        return;
+      }
+
+      const items = data || [];
+      const unread = items.filter((n) => !n.is_read).length;
+      if (badgeEl) badgeEl.textContent = unread > 0 ? `${unread} nouvelle(s)` : "À jour";
+
+      listEl.innerHTML = items.length
+        ? items.map((n) => `
+          <div class="payment-box" style="margin-bottom:8px; ${n.is_read ? "opacity:0.75;" : "border-color:var(--gold);"}">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <strong>${escapeHtml(n.title || "Notification")}</strong>
+              <span class="card-meta">${n.created_at ? new Date(n.created_at).toLocaleString("fr-FR") : ""}</span>
+            </div>
+            <div style="margin-top:4px;color:var(--muted);">${escapeHtml(n.message || "")}</div>
+          </div>
+        `).join("")
+        : `<div class="card-meta">Aucune notification pour le moment.</div>`;
+    }
+
+    async function subscribeUserNotifications() {
+      if (notificationsChannel) {
+        await sb.removeChannel(notificationsChannel);
+        notificationsChannel = null;
+      }
+      if (!currentUser?.id) return;
+
+      notificationsChannel = sb
+        .channel(`eh-notif-${currentUser.id}`)
+        .on(
+          "postgres_changes",
+          { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${currentUser.id}` },
+          async (payload) => {
+            await loadUserNotifications();
+            const st = document.getElementById("memberStatus");
+            if (st && payload?.new?.title) {
+              setNotice(st, `${payload.new.title} : ${payload.new.message || ""}`, "ok");
+            }
+          }
+        )
+        .subscribe();
+    }
+
+    document.getElementById("markAllNotificationsReadBtn")?.addEventListener("click", async () => {
+      if (!currentUser?.id) return;
+      await sb.from("notifications").update({ is_read: true }).eq("user_id", currentUser.id).eq("is_read", false);
+      await loadUserNotifications();
+    });
 
     function selectSubscriptionPlan(plan) {
       if (!PLAN_LABELS[plan]) return;
@@ -862,13 +949,13 @@
       metaEl.textContent = `${roleText} • ${cityText}`;
 
       bodyEl.innerHTML = `
-        <div><strong>Pseudo :</strong> ${label}</div>
-        <div><strong>Ville :</strong> ${cityText}</div>
-        <div><strong>Rôle :</strong> ${roleText}</div>
-        <div><strong>Service :</strong> ${serviceText}</div>
-        <div><strong>Genre :</strong> ${genderText}</div>
-        <div><strong>Statut :</strong> ${statusText}</div>
-        <div><strong>Inscription :</strong> ${joinedText}</div>
+        <div><strong>Pseudo :</strong> ${escapeHtml(label)}</div>
+        <div><strong>Ville :</strong> ${escapeHtml(cityText)}</div>
+        <div><strong>Rôle :</strong> ${escapeHtml(roleText)}</div>
+        <div><strong>Service :</strong> ${escapeHtml(serviceText)}</div>
+        <div><strong>Genre :</strong> ${escapeHtml(genderText)}</div>
+        <div><strong>Statut :</strong> ${escapeHtml(statusText)}</div>
+        <div><strong>Inscription :</strong> ${escapeHtml(joinedText)}</div>
         <div style="margin-top:8px;color:var(--muted);">WhatsApp : masqué pour confidentialité</div>
       `;
 
@@ -899,8 +986,8 @@
       document.getElementById("homeServicesGrid").innerHTML = servicesCache.map((s) => `
         <div class="card">
           <div>
-            <div class="card-title service-title">${String(s.label || "").toUpperCase()}</div>
-            <div class="card-meta">${s.description || ""} • ${s.city || activeCity}</div>
+            <div class="card-title service-title">${escapeHtml(String(s.label || "").toUpperCase())}</div>
+            <div class="card-meta">${escapeHtml(s.description || "")} • ${escapeHtml(s.city || activeCity)}</div>
           </div>
           <div class="cta-row">
             <button type="button" class="btn btn-gold btn-reserve" data-go="services">RÉSERVER</button>
@@ -916,7 +1003,7 @@
       servicesCache = (!error && Array.isArray(data) && data.length) ? data.filter((s) => s.is_active !== false) : [...DEFAULT_SERVICES];
       const selectEl = document.getElementById("serviceType");
       if (selectEl) {
-        selectEl.innerHTML = servicesCache.map((s) => `<option value="${s.slug || s.id}">${String(s.label || "").toUpperCase()}</option>`).join("");
+        selectEl.innerHTML = servicesCache.map((s) => `<option value="${escapeHtml(s.slug || s.id)}">${escapeHtml(String(s.label || "").toUpperCase())}</option>`).join("");
       }
       renderServices();
     }
@@ -970,7 +1057,7 @@
         .limit(limitCount);
 
       if (error || !data || !data.length) {
-        container.innerHTML = `<div class="card"><div class="photo-fallback">EXCELLENCE HOUSE • ${activeCity}</div><div class="card-title service-title">ESCORTE FEMME &amp; BIZZI GIRL</div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('general','Profil%20du%20jour','ESCORTE%20FEMME','${encodeURIComponent(activeCity)}')">Entrer en contact</button></div>`;
+        container.innerHTML = `<div class="card"><div class="photo-fallback">EXCELLENCE HOUSE • ${escapeHtml(activeCity)}</div><div class="card-title service-title">ESCORTE FEMME &amp; BIZZI GIRL</div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('general','Profil%20du%20jour','ESCORTE%20FEMME','${encodeURIComponent(activeCity)}')">Entrer en contact</button></div>`;
         return;
       }
 
@@ -978,9 +1065,9 @@
         const photoUrl = (await resolveMediaUrl("fullBody", p.full_photo_path)) || (await resolveMediaUrl("avatar", p.avatar_path));
         const serviceLabel = String(p.service_type || ROLE_LABELS[p.role] || "ESCORTE FEMME").toUpperCase();
         const media = photoUrl
-          ? `<img src="${photoUrl}" alt="${p.display_name || "Profil"}" class="profile-photo" />`
-          : `<div class="photo-fallback">${serviceLabel}<br>${p.display_name || "Profil"}</div>`;
-        return `<div class="card"><div>${media}<div class="card-title">${p.display_name || "Profil membre"}</div><div class="card-meta">Service : <strong class="service-title">${serviceLabel}</strong> • ${p.city || activeCity}</div></div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${p.id}','${encodeURIComponent(p.display_name || "Profil")}','${encodeURIComponent(serviceLabel)}','${encodeURIComponent(p.city || activeCity)}')">Entrer en contact</button></div>`;
+          ? `<img src="${photoUrl}" alt="${escapeHtml(p.display_name || "Profil")}" class="profile-photo" />`
+          : `<div class="photo-fallback">${escapeHtml(serviceLabel)}<br>${escapeHtml(p.display_name || "Profil")}</div>`;
+        return `<div class="card"><div>${media}<div class="card-title">${escapeHtml(p.display_name || "Profil membre")}</div><div class="card-meta">Service : <strong class="service-title">${escapeHtml(serviceLabel)}</strong> • ${escapeHtml(p.city || activeCity)}</div></div><button type="button" class="btn btn-gold" onclick="contactAdminForProfile('${escapeHtml(p.id)}','${encodeURIComponent(p.display_name || "Profil")}','${encodeURIComponent(serviceLabel)}','${encodeURIComponent(p.city || activeCity)}')">Entrer en contact</button></div>`;
       }));
       container.innerHTML = cards.join("");
     }
@@ -993,6 +1080,10 @@
         guestCard.classList.remove("hidden");
         dashCard.classList.add("hidden");
         clientsPanel.classList.add("hidden");
+        if (notificationsChannel) {
+          await sb.removeChannel(notificationsChannel);
+          notificationsChannel = null;
+        }
         return;
       }
       guestCard.classList.add("hidden");
@@ -1004,6 +1095,9 @@
       const signed = profile?.avatar_path ? await resolveMediaUrl("avatar", profile.avatar_path) : null;
       if (signed) avatarImg.src = signed; else avatarImg.removeAttribute("src");
 
+      await loadUserNotifications();
+      await subscribeUserNotifications();
+
       clientsPanel.classList.remove("hidden");
       const { data: clients } = await sb.from("profiles").select("id, display_name, city, role, service_type, gender, account_status, avatar_path, created_at").eq("role", "client").limit(50);
       clientsCache = new Map((clients || []).map((c) => [c.id, c]));
@@ -1013,9 +1107,9 @@
         const initials = label.slice(0, 2) || "EH";
         const avatarUrl = c.avatar_path ? await resolveMediaUrl("avatar", c.avatar_path) : null;
         const avatarHtml = avatarUrl
-          ? `<img src="${avatarUrl}" alt="${label}" class="client-avatar-img" onerror="this.remove()" />`
-          : `<div class="client-avatar-fallback">${initials}</div>`;
-        return `<button type="button" class="card client-card-btn" onclick="openClientDetail('${c.id}')"><div>${avatarHtml}<div class="card-title">${label} ${c.id === currentUser.id ? "(VOUS)" : ""}</div><div class="card-meta">${c.city || activeCity} • Infos &amp; contact</div></div></button>`;
+          ? `<img src="${avatarUrl}" alt="${escapeHtml(label)}" class="client-avatar-img" onerror="this.remove()" />`
+          : `<div class="client-avatar-fallback">${escapeHtml(initials)}</div>`;
+        return `<button type="button" class="card client-card-btn" onclick="openClientDetail('${escapeHtml(c.id)}')"><div>${avatarHtml}<div class="card-title">${escapeHtml(label)} ${c.id === currentUser.id ? "(VOUS)" : ""}</div><div class="card-meta">${escapeHtml(c.city || activeCity)} • Infos &amp; contact</div></div></button>`;
       }));
       document.getElementById("otherClientsGrid").innerHTML = clientCards.join("") || `<div class="card-meta">Aucun autre client visible.</div>`;
     }
@@ -1276,7 +1370,30 @@
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); currentUser = null; await renderMemberState(); showView("home"); });
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (notificationsChannel) {
+        await sb.removeChannel(notificationsChannel);
+        notificationsChannel = null;
+      }
+      await sb.auth.signOut();
+      currentUser = null;
+      await renderMemberState();
+      showView("home");
+    });
+
+    function buildBookingWhatsappUrl({ serviceLabel, bookingDate, timeSlot, city, userEmail, bookingId }) {
+      const slotText = SLOT_LABELS[timeSlot] || timeSlot;
+      const lines = [
+        "Bonjour Admin EXCELLENCE HOUSE, nouvelle réservation :",
+        `• Service : ${serviceLabel}`,
+        `• Ville : ${city}`,
+        `• Date : ${bookingDate}`,
+        `• Créneau : ${slotText}`,
+        `• Membre : ${userEmail || "Connecté"}`
+      ];
+      if (bookingId) lines.push(`• Réf : ${String(bookingId).slice(0, 8)}`);
+      return `${PAYMENT_INFO.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1285,18 +1402,46 @@
       const activeUser = session?.user || currentUser;
       if (!activeUser) return setNotice(statusEl, "Connectez-vous d'abord dans l'onglet Membre.", "err");
       currentUser = activeUser;
+
+      const serviceSelect = document.getElementById("serviceType");
+      const serviceSlug = serviceSelect.value;
+      const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex]?.textContent?.trim() || serviceSlug;
+      const bookingDate = document.getElementById("bookingDate").value;
+      const timeSlot = document.getElementById("timeSlot").value;
+
       const cityId = await resolveBookingCityId(activeCity);
       const payload = {
         client_id: activeUser.id,
-        service_type: document.getElementById("serviceType").value,
-        booking_date: document.getElementById("bookingDate").value,
-        time_slot: document.getElementById("timeSlot").value,
+        service_type: serviceSlug,
+        booking_date: bookingDate,
+        time_slot: timeSlot,
         status: "pending"
       };
       if (cityId !== null) payload.city_id = cityId;
-      const { error } = await sb.from("bookings").insert(payload);
+
+      const { data: inserted, error } = await sb
+        .from("bookings")
+        .insert(payload)
+        .select("id")
+        .single();
+
       if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
-      setNotice(statusEl, "Réservation envoyée.", "ok");
+
+      const waUrl = buildBookingWhatsappUrl({
+        serviceLabel,
+        bookingDate,
+        timeSlot,
+        city: activeCity,
+        userEmail: activeUser.email,
+        bookingId: inserted?.id
+      });
+
+      statusEl.innerHTML = `Réservation enregistrée. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp (0166434549)</a>`;
+      statusEl.className = "notice ok";
+      statusEl.classList.remove("hidden");
+
+      const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!popup) window.location.assign(waUrl);
     });
 
     document.getElementById("subscriptionForm").addEventListener("submit", async (e) => {
