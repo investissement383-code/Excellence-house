@@ -1427,10 +1427,7 @@
         const { data: inserted, error } = await sb
           .from("bookings")
           .insert(payload)
-          .select("id")
-          .single();
-
-        if (error) return setNotice(statusEl, localizeAuthError(error.message), "err");
+          .select("id");
 
         const waUrl = buildBookingWhatsappUrl({
           serviceLabel,
@@ -1438,20 +1435,21 @@
           timeSlot,
           city: activeCity,
           userEmail: activeUser.email,
-          bookingId: inserted?.id
+          bookingId: inserted?.[0]?.id
         });
+
+        if (error) {
+          statusEl.innerHTML = `Enregistrement Supabase à vérifier (${escapeHtml(localizeAuthError(error.message))}). <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp (0166434549)</a>`;
+          statusEl.className = "notice err";
+          statusEl.classList.remove("hidden");
+          return;
+        }
 
         statusEl.innerHTML = `Réservation enregistrée. <a class="link-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp (0166434549)</a>`;
         statusEl.className = "notice ok";
         statusEl.classList.remove("hidden");
 
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-        if (isMobile) {
-          window.location.href = waUrl;
-        } else {
-          const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
-          if (!popup) window.location.href = waUrl;
-        }
+        window.location.assign(waUrl);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
